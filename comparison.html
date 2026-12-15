@@ -10,8 +10,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-[#b59c82]/30">
@@ -41,14 +39,14 @@
     <!-- PAGE 3 HERO -->
     <section class="py-10 sm:py-12 space-y-4 max-w-3xl">
       <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#efeae0] text-[#6e5236] text-xs font-semibold">
-        PAGE 03 / 03 · GAP ANALYSIS, SATELLITE MAP &amp; MARGIN SIMULATOR
+        PAGE 03 / 03 · GAP ANALYSIS, 100-BRAND EXPLORER &amp; MARGIN SIMULATOR
       </span>
       <h1 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.16]">
         เปรียบเทียบ Soulmet กับตลาดไทย<br/>
-        <span class="text-[#6e5236] italic font-medium">ช่องว่างที่ทำเงินได้จริง แผนที่ดาวเทียม และแผน 3 ระยะ</span>
+        <span class="text-[#6e5236] italic font-medium">ช่องว่างที่ทำเงินได้จริง ฐานข้อมูล 100 แบรนด์ และแผน 3 ระยะ</span>
       </h1>
       <p class="text-sm sm:text-base text-[var(--muted)]">
-        เปรียบเทียบ Soulmet เทียบกับ 5 แบรนด์เจาะลึก + ฐานข้อมูลคู่แข่งในไทย <strong>100 แบรนด์จริง</strong> (ไทย 53, เอเชีย 6, สากล 41) ทั้งด้านราคาต่อ ml, ช่องว่างตลาด ฿590–฿890, แผนที่ดาวเทียม และตัวจำลองกำไรต่อชิ้น
+        เปรียบเทียบ Soulmet เทียบกับ 5 แบรนด์เจาะลึก + ฐานข้อมูลคู่แข่งในไทย <strong>100 แบรนด์จริง</strong> (ไทย 53, เอเชีย 6, สากล 41) ทั้งด้านราคาต่อ ml, ช่องว่างตลาด ฿590–฿890 และตัวจำลองกำไรต่อชิ้น
       </p>
     </section>
 
@@ -266,12 +264,12 @@
       <div class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="font-semibold text-sm text-[#1c1916]">2D Positioning &amp; Segment Bubble Chart (Soulmet vs. 5 Benchmarks)</div>
-            <p class="text-xs text-[var(--muted)]">แกน X = ราคาขาย (THB) · แกน Y = ระดับ Design/Editorial (1–10) · แตะหรือชี้ที่จุดเพื่อดูรายละเอียด</p>
+            <div class="font-semibold text-sm text-[#1c1916]">2D Perceptual &amp; Segment Bubble Map (ความหนาแน่น 100 แบรนด์ + 5 Verified Benchmarks)</div>
+            <p class="text-xs text-[var(--muted)]">พื้นที่ฟองแปรผันตรงตามจำนวนแบรนด์ (Area ∝ N) · แกน X = ราคากลางแบบสเกลลอการิทึม (฿100–฿10,000) · แกน Y = คะแนน Editorial จริงจากฐานข้อมูล</p>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full badge-assumption text-xs font-medium">Interactive Map</span>
+          <span class="px-2.5 py-0.5 rounded-full badge-verified text-xs font-medium">100-Brand Empirical Map</span>
         </div>
-        <div class="relative h-[290px] sm:h-[360px] w-full">
+        <div class="relative h-[350px] sm:h-[420px] w-full">
           <canvas id="compareBubbleChart"></canvas>
         </div>
       </div>
@@ -302,53 +300,11 @@
       </div>
     </section>
 
-    <!-- SECTION 3: INTERACTIVE SATELLITE STRATEGY MAP -->
-    <section id="map-section" class="pt-12 pb-6 border-t border-[var(--border)] space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div class="space-y-1">
-          <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">03 · Interactive Satellite Strategy Map</div>
-          <h2 class="font-editorial text-3xl font-semibold">แผนที่ดาวเทียมขยายตลาดจากฐานกรุงเทพฯ สู่ SEA และจีน</h2>
-        </div>
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          <button id="layerSat" class="px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium">Satellite View</button>
-          <button id="layerLight" class="px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]">Light Map</button>
-          <button id="resetMapBtn" class="px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#efeae0] text-[#1c1916]">Reset View</button>
-        </div>
-      </div>
-
-      <div class="editorial-surface rounded-3xl overflow-hidden shadow-sm">
-        <div class="px-5 py-3.5 bg-[#efeae0]/80 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[var(--muted)] font-medium mr-1">กรองเฟส:</span>
-            <button class="phase-btn px-3 py-1 rounded-full bg-[#1c1916] text-[#f7f4ee]" data-phase="all">ทุกเส้นทาง</button>
-            <button class="phase-btn px-3 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]" data-phase="p1">Phase 1–2 (TH)</button>
-            <button class="phase-btn px-3 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]" data-phase="p3a">Phase 3A (SEA)</button>
-            <button class="phase-btn px-3 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]" data-phase="p3b">Phase 3B (CN / ID)</button>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button class="hub-btn px-2.5 py-1 rounded-full bg-[#1c1916] text-[#f7f4ee]" data-hub="bkk">Bangkok</button>
-            <button class="hub-btn px-2.5 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]" data-hub="sg">Singapore</button>
-            <button class="hub-btn px-2.5 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]" data-hub="kl">Kuala Lumpur</button>
-            <button class="hub-btn px-2.5 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]" data-hub="hcm">Ho Chi Minh</button>
-            <button class="hub-btn px-2.5 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]" data-hub="jkt">Jakarta</button>
-            <button class="hub-btn px-2.5 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]" data-hub="sha">Shanghai / CBEC</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r border-[var(--border)]"><div id="strategy-map"></div></div>
-          <div class="lg:col-span-4 p-6 flex flex-col justify-between bg-[#fffdf9] space-y-4">
-            <div id="hubCard" class="space-y-3 text-xs"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: INTERACTIVE MARGIN SIMULATOR -->
+    <!-- SECTION 3: INTERACTIVE MARGIN SIMULATOR -->
     <section id="simulator" class="pt-12 pb-6 border-t border-[var(--border)] space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-1">
-          <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">04 · Unit Economics Simulator</div>
+          <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">03 · Unit Economics Simulator</div>
           <h2 class="font-editorial text-3xl font-semibold">ตัวจำลองกำไรต่อชิ้น (Margin Waterfall)</h2>
         </div>
         <div class="flex flex-wrap gap-1.5 text-xs">
@@ -405,10 +361,10 @@
       </div>
     </section>
 
-    <!-- SECTION 5: MEASURABLE 3-PHASE ROADMAP -->
+    <!-- SECTION 4: MEASURABLE 3-PHASE ROADMAP -->
     <section class="pt-12 pb-6 border-t border-[var(--border)] space-y-5">
       <div class="space-y-1">
-        <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">05 · Measurable Execution Roadmap</div>
+        <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">04 · Measurable Execution Roadmap</div>
         <h2 class="font-editorial text-3xl font-semibold">แผนปฏิบัติการ 3 ระยะพร้อมเกณฑ์วัดผล (Pass / Fail Gates)</h2>
       </div>
 
@@ -479,102 +435,6 @@
       benchGalleryBtn.className = 'px-4 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium';
       benchTableBtn.className = 'px-4 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]';
     });
-
-    // --- Interactive Satellite Strategy Map ---
-    (function initStrategyMap() {
-      if (typeof L === 'undefined') return;
-      const map = L.map('strategy-map', { zoomControl: true, scrollWheelZoom: false }).setView([14.5, 108.5], 4);
-      const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri', maxZoom: 18 });
-      const satLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, opacity: 0.85 });
-      const lightLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 });
-      satLayer.addTo(map);
-      satLabels.addTo(map);
-
-      const hubs = {
-        bkk: { name: 'Bangkok, Thailand — Soulmet HQ', coords: [13.7563, 100.5018], phase: 'Phase 1–2 · ฐานผลิตและตลาดหลัก', group: 'p1', color: '#1c1916', market: '$190.3M → $260.7M (2031) · CAGR 6.5%–7.8%', channel: 'IG (@soulmet.studio), Line OA, Shopee, TikTok Shop', reg: 'สคบ. ฉลากไทย (ไม่ต้องจด อย. สำหรับเครื่องหอมในบ้าน)', action: 'อุดรูรั่ว Bio IG และยกระดับสู่ Tier ฿590–890 ด้วย Good Prayer Gift Box' },
-        sg: { name: 'Singapore — Priority SEA Smoke-Test', coords: [1.3521, 103.8198], phase: 'Phase 3A · ตลาดส่งออกอันดับ 1 แนะนำ', group: 'p3a', color: '#26533e', market: 'กำลังซื้อสูง รับราคา ฿690–฿1,290 ได้ง่าย', channel: 'Shopee SG, Instagram Boutique, Pop-up Lifestyle', reg: 'HSA Cosmetic Notification (ไม่ติดข้อจำกัด Halal)', action: 'ทดสอบยิงโฆษณา/KOL ภาษาอังกฤษเพื่อวัด CTR และ Unit Economics หลังรวมค่าขนส่ง DG' },
-        kl: { name: 'Kuala Lumpur, Malaysia', coords: [3.1390, 101.6869], phase: 'Phase 3A · ตลาด SEA ลำดับที่ 2', group: 'p3a', color: '#26533e', market: 'วัฒนธรรมของขวัญแข็งแรง นิยมแบรนด์มินิมอลไทย', channel: 'Shopee MY, TikTok Shop MY, Concept Stores', reg: 'NPRA Notification + แนะนำสูตร Alcohol-Free / Halal-friendly', action: 'ชูจุดขายก้านไม้หอมสูตรไร้แอลกอฮอล์และ Diffuser Stone' },
-        hcm: { name: 'Ho Chi Minh City, Vietnam', coords: [10.8231, 106.6297], phase: 'Phase 3A · ตลาดคนรุ่นใหม่โตไว', group: 'p3a', color: '#26533e', market: 'คอนโดและไลฟ์สไตล์คนเมืองขยายตัวเร็ว', channel: 'TikTok Shop VN, Shopee VN, Local KOLs', reg: 'DAV Cosmetic Proclamation (ผ่านผู้นำเข้าท้องถิ่น)', action: 'ใช้คลิปสั้น 7–15 วินาทีสไตล์ Aesthetic + Bundle ของขวัญ' },
-        jkt: { name: 'Jakarta, Indonesia', coords: [-6.2088, 106.8456], phase: 'Phase 3B · ตลาดขนาดใหญ่ (เข้าผ่านตัวแทน)', group: 'p3b', color: '#6e5236', market: 'ประชากรและวอลุ่มใหญ่ที่สุดใน SEA', channel: 'Tokopedia, Shopee ID, TikTok Shop ID', reg: 'BPOM + บังคับ Halal Certification (ต้นทุนและเวลานานกว่า)', action: 'เก็บไว้เป็นเฟสถัดไปเมื่อมี Distributor ท้องถิ่นร่วมรับภาระจด BPOM และ Halal' },
-        sha: { name: 'Shanghai / Hangzhou, China (CBEC Hub)', coords: [31.2304, 121.4737], phase: 'Phase 3B · ตลาดจีนแบบ Cross-Border', group: 'p3b', color: '#6e5236', market: 'RMB 25B (2024) · ~14% CAGR (>80% ใช้ทุกวัน, ~40% ผู้ชาย)', channel: 'Xiaohongshu (RED), Douyin Global, Tmall Global', reg: 'CBEC Bonded Warehouse (เลี่ยงต้นทุนจด NMPA General Trade)', action: 'เล่าเรื่องวัฒนธรรมไทยร่วมสมัย (Good Prayer) แนวเดียวกับ To Summer (观夏)' }
-      };
-
-      const hubCard = document.getElementById('hubCard');
-      const hubBtns = Array.from(document.querySelectorAll('.hub-btn'));
-      const phaseBtns = Array.from(document.querySelectorAll('.phase-btn'));
-      const markers = {}, lines = {};
-
-      function renderHubCard(key) {
-        const h = hubs[key];
-        hubCard.innerHTML = `
-          <div class="inline-block px-3 py-1 rounded-full text-xs font-medium text-white" style="background:${h.color}">${h.phase}</div>
-          <h3 class="font-editorial text-2xl font-semibold text-[#1c1916]">${h.name}</h3>
-          <div class="space-y-2.5 pt-1">
-            <div class="p-3 rounded-xl bg-[#f7f4ee] border border-[#dfd8cb]"><div class="font-semibold text-[#6e5236]">Market Signal</div><div class="text-[#1c1916] mt-0.5">${h.market}</div></div>
-            <div class="p-3 rounded-xl bg-[#f7f4ee] border border-[#dfd8cb]"><div class="font-semibold text-[#6e5236]">Key Channels</div><div class="text-[#1c1916] mt-0.5">${h.channel}</div></div>
-            <div class="p-3 rounded-xl bg-[#f7f4ee] border border-[#dfd8cb]"><div class="font-semibold text-[#6e5236]">Regulatory &amp; Logistics</div><div class="text-[#1c1916] mt-0.5">${h.reg}</div></div>
-            <div class="p-3 rounded-xl bg-[#26533e]/10 border border-[#26533e]/25"><div class="font-semibold text-[#26533e]">Strategic Move</div><div class="text-[#1b3a2b] mt-0.5">${h.action}</div></div>
-          </div>
-        `;
-        hubBtns.forEach(b => {
-          const active = b.dataset.hub === key;
-          b.className = active
-            ? 'hub-btn px-2.5 py-1 rounded-full bg-[#1c1916] text-[#f7f4ee]'
-            : 'hub-btn px-2.5 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]';
-        });
-      }
-
-      const bkkCoords = hubs.bkk.coords;
-      Object.entries(hubs).forEach(([key, h]) => {
-        if (key !== 'bkk') {
-          lines[key] = L.polyline([bkkCoords, h.coords], { color: h.group === 'p3a' ? '#86efac' : '#fcd34d', weight: 2.2, opacity: 0.85, dashArray: '6, 6' }).addTo(map);
-        }
-        const marker = L.circleMarker(h.coords, { radius: key === 'bkk' ? 9 : 7, fillColor: h.color, color: '#fffdf9', weight: 2.5, fillOpacity: 0.95 }).addTo(map);
-        marker.bindPopup(`<div class="text-xs"><strong>${h.name}</strong><br/><span style="color:#575047">${h.phase}</span></div>`);
-        marker.on('click', () => { renderHubCard(key); map.flyTo(h.coords, 6, { duration: 0.8 }); });
-        markers[key] = marker;
-      });
-
-      phaseBtns.forEach(btn => btn.addEventListener('click', () => {
-        const phase = btn.dataset.phase;
-        phaseBtns.forEach(b => {
-          b.className = b.dataset.phase === phase
-            ? 'phase-btn px-3 py-1 rounded-full bg-[#1c1916] text-[#f7f4ee]'
-            : 'phase-btn px-3 py-1 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[#1c1916]';
-        });
-        Object.entries(hubs).forEach(([key, h]) => {
-          const show = phase === 'all' || key === 'bkk' || h.group === phase;
-          if (show && !map.hasLayer(markers[key])) markers[key].addTo(map);
-          if (!show && map.hasLayer(markers[key])) map.removeLayer(markers[key]);
-          if (lines[key]) {
-            if (show && !map.hasLayer(lines[key])) lines[key].addTo(map);
-            if (!show && map.hasLayer(lines[key])) map.removeLayer(lines[key]);
-          }
-        });
-      }));
-
-      hubBtns.forEach(b => b.addEventListener('click', () => {
-        const key = b.dataset.hub;
-        renderHubCard(key);
-        map.flyTo(hubs[key].coords, 6, { duration: 0.8 });
-        markers[key].openPopup();
-      }));
-
-      const layerSat = document.getElementById('layerSat');
-      const layerLight = document.getElementById('layerLight');
-      layerSat.addEventListener('click', () => {
-        if (!map.hasLayer(satLayer)) { map.removeLayer(lightLayer); satLayer.addTo(map); satLabels.addTo(map); }
-        layerSat.className = 'px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium';
-        layerLight.className = 'px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]';
-      });
-      layerLight.addEventListener('click', () => {
-        if (!map.hasLayer(lightLayer)) { map.removeLayer(satLayer); map.removeLayer(satLabels); lightLayer.addTo(map); }
-        layerLight.className = 'px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium';
-        layerSat.className = 'px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]';
-      });
-      document.getElementById('resetMapBtn').addEventListener('click', () => map.flyTo([14.5, 108.5], 4, { duration: 0.8 }));
-      renderHubCard('bkk');
-    })();
 
     // --- Margin Simulator ---
     const simPrice = document.getElementById('simPrice');

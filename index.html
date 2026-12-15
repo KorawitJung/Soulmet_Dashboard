@@ -437,10 +437,13 @@
         <div class="space-y-6">
           <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-3">
             <div class="flex flex-wrap justify-between items-center gap-2">
-              <div class="font-semibold text-[#1c1916]">2D Perceptual &amp; Segment Bubble Map (ขนาดฟองอ้างอิงความหนาแน่นจริงจาก 100 แบรนด์)</div>
+              <div>
+                <div class="font-semibold text-[#1c1916]">2D Perceptual &amp; Segment Bubble Map (คำนวณจริงจากฐานข้อมูล 100 แบรนด์)</div>
+                <p class="text-[11px] text-[var(--muted)]">พื้นที่ฟองแปรผันตรงตามจำนวนแบรนด์ (Area ∝ N) · ตำแหน่งฟอง = ราคากลาง (Median) × คะแนน Editorial เฉลี่ยจริงของแต่ละ Tier</p>
+              </div>
               <span class="px-2 py-0.5 rounded-full badge-verified text-[11px]">100-Brand Empirical Density</span>
             </div>
-            <div class="relative h-[280px] sm:h-[340px] w-full"><canvas id="stpBubbleChart"></canvas></div>
+            <div class="relative h-[340px] sm:h-[400px] w-full"><canvas id="stpBubbleChart"></canvas></div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
@@ -520,8 +523,19 @@
       swot: `
         <div class="space-y-6">
           <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="flex justify-between items-center"><span class="font-semibold text-[#1c1916]">SWOT / TOWS Priority Matrix (Impact vs. Effort · จากบทเรียน 100 แบรนด์)</span><span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Action Prioritization</span></div>
-            <div class="relative h-[270px] sm:h-[320px] w-full"><canvas id="swotScatterChart"></canvas></div>
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <span class="font-semibold text-[#1c1916]">SWOT / TOWS 2×2 Priority Matrix (Impact vs. Effort · จากบทเรียน 100 แบรนด์)</span>
+                <p class="text-[11px] text-[var(--muted)]">สเกลเต็ม 0–10 ทั้งสองแกน แบ่ง 4 ช่องที่เส้นกึ่งกลาง (Effort 5 / Impact 5) และผูกจุดทุกตัวกับกลยุทธ์ SO / WO / ST / WT ด้านล่าง</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">2×2 Action Matrix</span>
+            </div>
+            <div class="relative h-[340px] sm:h-[400px] w-full"><canvas id="swotScatterChart"></canvas></div>
+            <div class="sm:hidden grid grid-cols-1 gap-1.5 pt-2 border-t border-[var(--border)] text-[11px] text-[var(--muted)]">
+              <div><strong class="text-[#26533e]">1.</strong> [WO] ลิงก์ Line OA + ปักหมุด IG · <strong class="text-[#26533e]">2.</strong> [WO] Reels 7–15 วิ + Scent Guide</div>
+              <div><strong class="text-[#6e5236]">3.</strong> [SO] Good Prayer Gift Box ฿690–890 · <strong class="text-[#6e5236]">4.</strong> [ST] Diffuser 100ml + Refill · <strong class="text-[#6e5236]">5.</strong> [SO] Smoke-Test SG/CN</div>
+              <div><strong>6.</strong> [Fill-in] ถุงหอม/เทสเตอร์พกพา · <strong class="text-[#b42318]">7.</strong> [WT] Modern Trade GP 42% · <strong class="text-[#b42318]">8.</strong> [WT] ชน 46 แบรนด์ Luxury</div>
+            </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-2xl bg-[#26533e]/10 border border-[#26533e]/25 space-y-1.5"><div class="font-semibold text-[#26533e]">SO Strategy (จุดแข็ง + โอกาส)</div><p class="text-[#1b3a2b]">ชูเทียน <strong>Good Prayer</strong> และงานภาพ Warm Editorial บุกตลาดของขวัญ ฿590–฿890 ที่โดดเด่นกว่าแบรนด์สปาดั้งเดิมในกลุ่ม Mid-tier (24 แบรนด์) และต่อยอดสู่จีน CBEC</p></div>

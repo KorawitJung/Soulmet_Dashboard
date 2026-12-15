@@ -181,7 +181,7 @@ window.getBrandsSummary = function () {
             pointRadius: 9,
           },
           {
-            label: `Thai Brands (${db.filter(b => b.origin === 'Thai').length})`,
+            label: `Thai Brands อื่นๆ (${db.filter(b => b.origin === 'Thai' && !b.highlight).length})`,
             data: db.filter((b) => b.origin === 'Thai' && !b.highlight).map(toPoint),
             backgroundColor: 'rgba(38, 83, 62, 0.80)',
             pointRadius: 5.5,

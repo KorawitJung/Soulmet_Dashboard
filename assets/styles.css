@@ -60,34 +60,8 @@ input[type="range"] {
   accent-color: #6e5236;
 }
 
-#strategy-map {
-  height: 320px;
-  width: 100%;
-  z-index: 1;
-}
-
-@media (min-width: 768px) {
-  #strategy-map { height: 400px; }
-}
-
-@media (min-width: 1024px) {
-  #strategy-map { height: 460px; }
-}
-
 .mobile-tab-bar {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-}
-
-.leaflet-popup-content-wrapper {
-  background: #fffdf9;
-  color: #1c1916;
-  border-radius: 14px;
-  border: 1px solid #dfd8cb;
-  box-shadow: 0 12px 28px rgba(28, 25, 22, 0.16);
-}
-
-.leaflet-popup-tip {
-  background: #fffdf9;
 }
 
 @media (prefers-reduced-motion: reduce) {
