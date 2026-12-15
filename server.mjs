@@ -9,6 +9,7 @@ const PORT = Number(process.env.PORT || 8787);
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
