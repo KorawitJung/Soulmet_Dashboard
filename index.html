@@ -5,19 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Soulmet Market Intelligence &amp; Strategy Deck</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
   <style>
     :root {
-      --background: #f8f7f4;
-      --card: #ffffff;
-      --card-border: #e5e2dc;
-      --border: #e5e2dc;
+      --background: #f6f3ee;
+      --card: rgba(255, 255, 255, 0.86);
+      --card-solid: #ffffff;
+      --card-border: rgba(28, 25, 23, 0.12);
+      --border: rgba(28, 25, 23, 0.12);
       --foreground: #1c1917;
       --muted-foreground: #57534e;
       --primary: #1c1917;
       --primary-foreground: #fafaf9;
-      --secondary: #f1efe9;
+      --secondary: #efeae2;
       --secondary-foreground: #292524;
-      --accent: #ede9e0;
+      --accent: #e7dfd3;
       --success: #15803d;
       --error: #b91c1c;
       --chart-1: #0f766e;
@@ -26,26 +28,43 @@
       --chart-4: #7c3aed;
       --chart-5: #9f1239;
     }
+    #three-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .glass-card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
     .slide { display: none; }
-    .slide.active { display: block; animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .slide.active { display: block; animation: fadeIn 0.28s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .bar-fill { transition: width 0.35s ease, height 0.35s ease; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
-  <div class="max-w-6xl mx-auto py-4 px-3 sm:px-5 space-y-3 min-w-0">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen relative overflow-x-hidden">
+  <!-- Three.js 3D Motion Background -->
+  <canvas id="three-bg" aria-hidden="true"></canvas>
+
+  <div class="relative z-10 max-w-6xl mx-auto py-4 px-3 sm:px-5 space-y-3 min-w-0">
 
     <!-- Top Presentation Header & Navigation -->
-    <header class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+    <header class="glass-card rounded-xl border border-[var(--card-border)] p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">DECK</span>
-          <h1 class="text-sm sm:text-base font-bold truncate">Soulmet: Market Analysis, Brand Benchmarks &amp; Strategy</h1>
+          <span class="px-2 py-0.5 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">SOULMET DECK</span>
+          <h1 class="text-sm sm:text-base font-bold truncate">Market Analysis, Brand Benchmarks &amp; Strategy</h1>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">ข้อมูลตลาดไทย, SEA และจีน พร้อมเปรียบเทียบ 4 แบรนด์อ้างอิงและตัวจำลองกำไร</p>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">ข้อมูลตลาดไทย, SEA และจีน พร้อมภาพสินค้าจริง 4 แบรนด์, ภาพตกแต่ง Nano Banana และ Three.js 3D Motion</p>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="motionBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--secondary)] hover:opacity-90" aria-label="Toggle 3D motion">3D Motion: ON</button>
         <button id="prevBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] disabled:opacity-40" aria-label="Previous slide">← ก่อนหน้า</button>
         <span id="slideCounter" class="text-xs font-mono tabular-nums px-2 text-[var(--muted-foreground)]">1 / 6</span>
         <button id="nextBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40" aria-label="Next slide">ถัดไป →</button>
@@ -55,32 +74,41 @@
     <!-- Slide Tabs -->
     <nav class="flex flex-wrap gap-1.5" aria-label="Slide navigation">
       <button data-slide="0" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] bg-[var(--primary)] text-[var(--primary-foreground)]">1. Market Dashboard</button>
-      <button data-slide="1" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">2. Brand Benchmarks + ภาพ</button>
-      <button data-slide="2" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">3. Price &amp; Positioning</button>
-      <button data-slide="3" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">4. Channel &amp; Trends</button>
-      <button data-slide="4" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">5. Soulmet Strategy</button>
-      <button data-slide="5" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]">6. Margin Simulator</button>
+      <button data-slide="1" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] glass-card text-[var(--muted-foreground)]">2. Brand &amp; Product Refs</button>
+      <button data-slide="2" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] glass-card text-[var(--muted-foreground)]">3. Price &amp; Positioning</button>
+      <button data-slide="3" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] glass-card text-[var(--muted-foreground)]">4. Channel &amp; Trends</button>
+      <button data-slide="4" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] glass-card text-[var(--muted-foreground)]">5. Soulmet Strategy</button>
+      <button data-slide="5" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] glass-card text-[var(--muted-foreground)]">6. Margin Simulator</button>
     </nav>
 
-    <!-- SLIDE 1: Market Dashboard -->
+    <!-- SLIDE 1: Market Dashboard + Nano Banana Hero -->
     <section class="slide active space-y-3" data-index="0">
+      <div class="relative rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-sm h-48 sm:h-56">
+        <img src="./assets/soulmet-hero.jpg" alt="Soulmet editorial diffuser and ceramic candle visual generated by Nano Banana" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#1c1917]/80 via-[#1c1917]/45 to-transparent flex flex-col justify-end p-5 text-white">
+          <span class="text-xs uppercase tracking-widest text-amber-200 font-semibold">Soulmet Studio · Visual Concept (Nano Banana)</span>
+          <h2 class="text-lg sm:text-2xl font-bold mt-1">ตลาดเครื่องหอมไทย SEA และจีนกำลังโตสู่ระดับ Design-Led Wellness</h2>
+          <p class="text-xs sm:text-sm text-stone-200 max-w-2xl mt-1">ขยับเมาส์เพื่อดูการตอบสนองของอนุภาคกลิ่น 3D (Three.js) และสลับสไลด์เพื่อดูข้อมูลคู่แข่งและจำลองกำไร</p>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-3.5">
+        <div class="glass-card rounded-xl border border-[var(--card-border)] p-3.5">
           <div class="text-xs text-[var(--muted-foreground)]">ตลาดเครื่องหอมบ้านไทย (2024)</div>
           <div class="text-xl font-bold mt-1 tabular-nums">$190.3M</div>
           <div class="text-xs text-[var(--success)] mt-1">คาดการณ์ $260.7M ในปี 2031 (CAGR 6.5%–7.8%)</div>
         </div>
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-3.5">
+        <div class="glass-card rounded-xl border border-[var(--card-border)] p-3.5">
           <div class="text-xs text-[var(--muted-foreground)]">ภูมิภาค Asia-Pacific Home Fragrance</div>
           <div class="text-xl font-bold mt-1 tabular-nums">~9.4% CAGR</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-1">แรงหนุนจากอสังหาเมือง การท่องเที่ยว และ Wellness</div>
         </div>
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-3.5">
+        <div class="glass-card rounded-xl border border-[var(--card-border)] p-3.5">
           <div class="text-xs text-[var(--muted-foreground)]">ตลาดน้ำหอมรวมในจีน (2024)</div>
           <div class="text-xl font-bold mt-1 tabular-nums">RMB 25B (~$3.5B)</div>
           <div class="text-xs text-[var(--success)] mt-1">โต ~14% CAGR (มุ่งสู่ RMB 30–34B ในปี 2025–2026)</div>
         </div>
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-3.5">
+        <div class="glass-card rounded-xl border border-[var(--card-border)] p-3.5">
           <div class="text-xs text-[var(--muted-foreground)]">พฤติกรรมผู้ซื้อจีน (2024–2025)</div>
           <div class="text-xl font-bold mt-1 tabular-nums">&gt;80% / ~40%</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-1">&gt;80% ใช้กลิ่นเป็นของใช้ประจำวัน, ~40% เป็นผู้ซื้อชาย</div>
@@ -88,7 +116,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        <div class="lg:col-span-2 rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-3">
+        <div class="lg:col-span-2 glass-card rounded-xl border border-[var(--card-border)] p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-sm font-bold">เปรียบเทียบอัตราการเติบโต (CAGR %) และแรงขับเคลื่อนรายตลาด</h2>
@@ -140,10 +168,10 @@
             </div>
           </div>
 
-          <div id="mktDetail" class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1"></div>
+          <div id="mktDetail" class="rounded-lg border border-[var(--border)] bg-white/70 p-3 text-xs space-y-1"></div>
         </div>
 
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 flex flex-col justify-between space-y-3">
+        <div class="glass-card rounded-xl border border-[var(--card-border)] p-4 flex flex-col justify-between space-y-3">
           <div>
             <h2 class="text-sm font-bold">ภาพรวมโอกาสในไทย (2024 → 2031)</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">การยกระดับจากสเปรย์ดับกลิ่นทั่วไปสู่สินค้าตกแต่งบ้านและบำบัดอารมณ์</p>
@@ -170,117 +198,102 @@
       </div>
     </section>
 
-    <!-- SLIDE 2: Brand Benchmarks + Images -->
+    <!-- SLIDE 2: Brand & Product Benchmarks with Real Images + References -->
     <section class="slide space-y-3" data-index="1">
-      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="glass-card rounded-xl border border-[var(--card-border)] p-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-bold">ภาพประกอบและแนวทางแบรนด์อ้างอิง 4 ระดับ (เข้าชมหน้าเว็บจริง 15 ธ.ค. 2026)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">เปรียบเทียบ Mood &amp; Tone, บรรจุภัณฑ์, วิธีเล่ากลิ่น และราคาจริงของคู่แข่งในไทย</p>
+          <h2 class="text-sm font-bold">ภาพสินค้าและแบรนด์อ้างอิง 4 ระดับพร้อมลิงก์อ้างอิง (เข้าสำรวจจริง 15 ธ.ค. 2026)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">เปรียบเทียบ Product Photography, บรรจุภัณฑ์, วิธีเล่ากลิ่น และราคาขายปลีกจริงของแบรนด์ไทย</p>
         </div>
-        <span class="text-xs text-[var(--muted-foreground)]">Benchmark: Copenn · Karmakamet · PAÑPURI · Journal</span>
+        <span class="text-xs text-[var(--muted-foreground)]">4 Official Product &amp; Brand References</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <!-- Copenn -->
-        <article class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden flex flex-col">
-          <div class="h-44 bg-[#e5e5e1] text-[#111] relative overflow-hidden border-b border-[var(--card-border)] flex flex-col justify-between p-4">
-            <div class="flex justify-between items-center border-b border-black pb-2 font-mono text-xs">
-              <span class="font-bold lowercase text-sm">copenn.</span>
-              <span>PRODUCTS | SCENTS | STORES</span>
-            </div>
-            <div class="text-center font-mono text-xs space-y-1">
-              <div class="font-bold">ARCHITECTURAL BRUTALISM</div>
-              <div>Stone-Grey #E5E5E1 · 1px Grid · Stainless Steel &amp; Dark Amber</div>
-            </div>
-            <div class="flex gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-[#e5e5e1] border border-black"></span>
-              <span class="w-5 h-5 rounded-full bg-[#2f362d]"></span>
-              <span class="w-5 h-5 rounded-full bg-[#111111]"></span>
-            </div>
+        <article class="glass-card rounded-xl border border-[var(--card-border)] overflow-hidden flex flex-col">
+          <div class="h-52 bg-[#e5e5e1] relative overflow-hidden border-b border-[var(--card-border)]">
+            <img src="./assets/copenn.jpg" alt="Copenn Reed Diffuser product photo" class="w-full h-full object-cover object-center" />
             <span class="absolute top-2 right-2 px-2 py-0.5 text-xs font-semibold rounded bg-black/80 text-white">฿1,400 – ฿4,200</span>
           </div>
-          <div class="p-3.5 space-y-2 text-xs flex-1">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold">1. Copenn (`copenn.com`)</h3>
-              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Niche / Avant-Garde</span>
+          <div class="p-3.5 space-y-2 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold">1. Copenn — Reed Diffuser</h3>
+                <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Niche / Avant-Garde</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]"><strong>ภาพลักษณ์และสินค้า:</strong> มินิมอลสายสถาปัตย์ พื้นสีเทาหิน (`#e5e5e1`) กรอบเส้นดำ 1px ฟอนต์ Monospace ขวดสีชา/เขียวมะกอกเข้ม และภาชนะสเตนเลส</p>
+              <p class="text-[var(--muted-foreground)]"><strong>ราคาจริง:</strong> Reed Diffuser `฿1,600` (Refill `฿1,100`), Candle `฿1,400+`, Interior Spray `฿1,100`</p>
             </div>
-            <p class="text-[var(--muted-foreground)]"><strong>จุดเด่นภาพลักษณ์:</strong> มินิมอลสายสถาปัตย์ พื้นสีเทาหิน (`#e5e5e1`) กรอบเส้นดำ 1px ฟอนต์ Monospace ขวดสีชา/เขียวมะกอกเข้ม และภาชนะสเตนเลส</p>
-            <p class="text-[var(--muted-foreground)]"><strong>ราคาจริง:</strong> Reed Diffuser `฿1,600` (Refill `฿1,100`), Candle `฿1,400+`, Interior Spray `฿1,100`</p>
-            <p class="text-[var(--muted-foreground)]"><strong>วิธีเล่ากลิ่น:</strong> แยกหน้า `/pages/scents` บอก `NOTES:` ดิบๆ + หมวดกลิ่น (`WOODY &amp; GREEN`) คู่บทความเชิงพื้นที่</p>
+            <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">Reference:</span>
+              <a href="https://www.copenn.com/products/reed-diffuser" target="_blank" rel="noopener" class="underline font-medium hover:text-[var(--chart-1)]">copenn.com/products/reed-diffuser ↗</a>
+            </div>
           </div>
         </article>
 
         <!-- Karmakamet -->
-        <article class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden flex flex-col">
-          <div class="h-44 bg-[#231f1e] text-[#f5efe6] relative overflow-hidden border-b border-[var(--card-border)] flex flex-col justify-between p-4">
-            <div class="flex justify-between items-center border-b border-[#d4af37]/40 pb-2 text-xs">
-              <span class="tracking-widest font-serif">KARMA<span class="font-sans">KAMET</span></span>
-              <span>EST. 1971</span>
-            </div>
-            <div class="text-center text-xs space-y-1">
-              <div class="font-bold text-[#d4af37]">HERITAGE APOTHECARY LUXURY</div>
-              <div>Warm Linen · Oxblood · Gold Foil · Amber Glass &amp; Kraft</div>
-            </div>
-            <div class="flex gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-[#231f1e] border border-white/30"></span>
-              <span class="w-5 h-5 rounded-full bg-[#7f1d1d]"></span>
-              <span class="w-5 h-5 rounded-full bg-[#d4af37]"></span>
-            </div>
+        <article class="glass-card rounded-xl border border-[var(--card-border)] overflow-hidden flex flex-col">
+          <div class="h-52 bg-[#231f1e] relative overflow-hidden border-b border-[var(--card-border)]">
+            <img src="./assets/karmakamet.png" alt="Karmakamet brand campaign visual" class="w-full h-full object-cover object-center" />
             <span class="absolute top-2 right-2 px-2 py-0.5 text-xs font-semibold rounded bg-black/80 text-white">฿375 – ฿1,950</span>
           </div>
-          <div class="p-3.5 space-y-2 text-xs flex-1">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold">2. Karmakamet (`karmakamet.co.th`)</h3>
-              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Heritage Apothecary</span>
+          <div class="p-3.5 space-y-2 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold">2. Karmakamet — Aromatic Heritage</h3>
+                <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Heritage Apothecary</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]"><strong>ภาพลักษณ์และสินค้า:</strong> ร้านขายยาโบราณโทนอบอุ่น ตราประทับ 1971 สีน้ำตาลเข้ม ทอง และแดงไวน์ ขวดสีชาและกล่องคราฟต์ประทับตรา</p>
+              <p class="text-[var(--muted-foreground)]"><strong>ราคาจริง:</strong> Room Diffuser 190ml `฿1,450–฿1,950`, Heritage Candle 185g `฿1,550` (Petite `฿375`), Spray `฿890–฿1,150`</p>
             </div>
-            <p class="text-[var(--muted-foreground)]"><strong>จุดเด่นภาพลักษณ์:</strong> ร้านขายยาโบราณโทนอบอุ่น ตราประทับ 1971 สีน้ำตาลเข้ม ทอง และแดงไวน์ ภาพถ่ายฟิล์มมืดสลับขวดสีชาและกล่องคราฟต์ประทับตรา</p>
-            <p class="text-[var(--muted-foreground)]"><strong>ราคาจริง:</strong> Room Diffuser 190ml `฿1,450–฿1,950`, Heritage Candle 185g `฿1,550` (Petite `฿375`), Spray `฿890–฿1,150`</p>
-            <p class="text-[var(--muted-foreground)]"><strong>วิธีเล่ากลิ่น:</strong> ชูภูมิปัญญาสมุนไพรไทย ระบุสเปกชัด (เผาไหม้ 50–60 ชม., ครอบคลุม 20–30 ตร.ม.) พร้อมคู่มือการใช้งาน</p>
+            <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">Reference:</span>
+              <a href="https://karmakamet.co.th/en/main/" target="_blank" rel="noopener" class="underline font-medium hover:text-[var(--chart-1)]">karmakamet.co.th/en/main/ ↗</a>
+            </div>
           </div>
         </article>
 
         <!-- PAÑPURI -->
-        <article class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden flex flex-col">
-          <div class="h-44 bg-gradient-to-br from-[#7f1d1d] to-[#3f1d1d] text-white relative overflow-hidden border-b border-[var(--card-border)] flex flex-col justify-between p-4">
-            <div class="text-center tracking-[0.25em] text-sm font-light">PAÑPURI</div>
-            <div class="text-center text-xs space-y-1">
-              <div class="font-bold text-[#fcd34d]">HOLISTIC LUXURY WELLNESS</div>
-              <div>Crisp White Product Cards · Crimson &amp; Gold Holiday Art</div>
-            </div>
-            <div class="flex gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-white"></span>
-              <span class="w-5 h-5 rounded-full bg-[#991b1b]"></span>
-              <span class="w-5 h-5 rounded-full bg-[#d97706]"></span>
-            </div>
+        <article class="glass-card rounded-xl border border-[var(--card-border)] overflow-hidden flex flex-col">
+          <div class="h-52 bg-white relative overflow-hidden border-b border-[var(--card-border)]">
+            <img src="./assets/panpuri.jpg" alt="PAÑPURI Edge of Light Ambience Diffuser product photo" class="w-full h-full object-cover object-center" />
             <span class="absolute top-2 right-2 px-2 py-0.5 text-xs font-semibold rounded bg-black/80 text-white">฿2,100 – ฿4,950</span>
           </div>
-          <div class="p-3.5 space-y-2 text-xs flex-1">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold">3. PAÑPURI (`panpuri.com`)</h3>
-              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Ultra-Luxury Wellness</span>
+          <div class="p-3.5 space-y-2 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold">3. PAÑPURI — Edge of Light Diffuser</h3>
+                <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Ultra-Luxury Wellness</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]"><strong>ภาพลักษณ์และสินค้า:</strong> หรูหราระดับสากล พื้นขาวสะอาดตัดงานศิลปะคอลเลกชันตามฤดูกาล ขวดแก้วเจียระไนและชุดของขวัญพรีเมียม</p>
+              <p class="text-[var(--muted-foreground)]"><strong>ราคาจริง:</strong> Ambience Diffuser 100ml `฿2,690`, Mini Candle Set (35g x 5) `฿2,100`, Lantern Set `฿4,950`</p>
             </div>
-            <p class="text-[var(--muted-foreground)]"><strong>จุดเด่นภาพลักษณ์:</strong> หรูหราระดับสากล พื้นขาวสะอาดตัดงานศิลปะคอลเลกชันตามฤดูกาล (สีแดงคริมสัน ลายคลื่นน้ำสีทอง และตรานกยูง)</p>
-            <p class="text-[var(--muted-foreground)]"><strong>ราคาจริง:</strong> Ambience Diffuser 100ml `฿2,690`, Mini Candle Set (35g x 5) `฿2,100`, Lantern Set `฿4,950`</p>
-            <p class="text-[var(--muted-foreground)]"><strong>วิธีเล่ากลิ่น:</strong> กระชับและพรีเมียม แสดงโน้ตหลักใต้ชื่อทันที (`Grapefruit · Jasmine`) พร้อมประโยคบรรยายอารมณ์ 1 บรรทัด</p>
+            <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">Reference:</span>
+              <a href="https://panpuri.com/product/ambience-diffuser-30/" target="_blank" rel="noopener" class="underline font-medium hover:text-[var(--chart-1)]">panpuri.com/product/ambience-diffuser-30/ ↗</a>
+            </div>
           </div>
         </article>
 
         <!-- Journal Boutique -->
-        <article class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden flex flex-col">
-          <div class="h-44 bg-[#f5f0e6] text-[#1c1917] relative overflow-hidden border-b border-[var(--card-border)]">
-            <img src="./assets/journal.png"
-                 alt="Journal Boutique diffuser detail screenshot"
-                 class="w-full h-full object-cover object-center" />
+        <article class="glass-card rounded-xl border border-[var(--card-border)] overflow-hidden flex flex-col">
+          <div class="h-52 bg-[#f5f0e6] relative overflow-hidden border-b border-[var(--card-border)]">
+            <img src="./assets/journal.png" alt="Journal Boutique Lom Rai Vine Home Fragrance Diffuser" class="w-full h-full object-cover object-center" />
             <span class="absolute top-2 right-2 px-2 py-0.5 text-xs font-semibold rounded bg-black/80 text-white">฿1,490 – ฿1,790</span>
           </div>
-          <div class="p-3.5 space-y-2 text-xs flex-1">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold">4. Journal Boutique (`journal-boutique.com`)</h3>
-              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Artisanal Lifestyle</span>
+          <div class="p-3.5 space-y-2 text-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold">4. Journal Boutique — Lom Rai Vine</h3>
+                <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Artisanal Lifestyle</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]"><strong>ภาพลักษณ์และสินค้า:</strong> พื้นสีทรายครีมลายเส้นภูมิประเทศ ขวดลอนสีดำด้านคอทองที่จับถนัดมือ เล่าเรื่องกลิ่น 2 ภาษาเชื่อมความทรงจำไทย</p>
+              <p class="text-[var(--muted-foreground)]"><strong>ราคาจริง:</strong> Home Diffuser `฿1,490`, Aroma Waterless Diffuser `฿1,790`</p>
             </div>
-            <p class="text-[var(--muted-foreground)]"><strong>จุดเด่นภาพลักษณ์:</strong> พื้นสีทรายครีมลายเส้นภูมิประเทศ ถ่ายทอดไลฟ์สไตล์ด้วยวิดีโอแนวตั้ง และขวดลอนสีดำด้านคอทองที่จับถนัดมือ</p>
-            <p class="text-[var(--muted-foreground)]"><strong>ราคาจริง:</strong> Home Diffuser `฿1,490`, Aroma Waterless Diffuser `฿1,790` (เน้นกลุ่มก้านไม้หอมและเครื่องพ่นไร้สาย)</p>
-            <p class="text-[var(--muted-foreground)]"><strong>วิธีเล่ากลิ่น:</strong> การ์ดเล่าเรื่อง 2 ภาษา เชื่อมความทรงจำแบบไทย (`LOM RAI VINE – Fruity`) คู่คำอธิบายไทยและรีวิวลูกค้าจริง</p>
+            <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">Reference:</span>
+              <a href="https://journal-boutique.com/products/lom-rai-vine-home-fragrance-diffuser" target="_blank" rel="noopener" class="underline font-medium hover:text-[var(--chart-1)]">journal-boutique.com/products/lom-rai-vine ↗</a>
+            </div>
           </div>
         </article>
       </div>
@@ -288,7 +301,7 @@
 
     <!-- SLIDE 3: Price Ladder & Positioning -->
     <section class="slide space-y-3" data-index="2">
-      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-3">
+      <div class="glass-card rounded-xl border border-[var(--card-border)] p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-bold">แผนที่ตำแหน่งราคาและโอกาสช่องว่างตลาด (Price Ladder &amp; White Space)</h2>
@@ -348,11 +361,11 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-          <div class="rounded-lg border border-[var(--border)] p-3 text-xs space-y-1">
+          <div class="rounded-lg border border-[var(--border)] bg-white/70 p-3 text-xs space-y-1">
             <div class="font-bold">Tier 1: ฿250 – ฿290 (Entry)</div>
             <p class="text-[var(--muted-foreground)]">ขนาด 50ml หรือมินิเทียน เน้นซื้อง่ายบน TikTok Shop Flash Deal แต่กำไรต่อชิ้นบางมากหากเจอยิงแอดหรือค่าส่งสินค้าอันตราย</p>
           </div>
-          <div class="rounded-lg border border-[var(--border)] p-3 text-xs space-y-1">
+          <div class="rounded-lg border border-[var(--border)] bg-white/70 p-3 text-xs space-y-1">
             <div class="font-bold">Tier 2: ฿390 (Gifting Sweet Spot)</div>
             <p class="text-[var(--muted-foreground)]">จุดขายของขวัญยอดนิยมบน Shopee (เทียนไขถั่วเหลือง 100–150g) รุ่น `Good Prayer` ของ Soulmet อยู่จุดนี้พอดี</p>
           </div>
@@ -367,7 +380,7 @@
     <!-- SLIDE 4: Channel & Consumer Trends -->
     <section class="slide space-y-3" data-index="3">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2.5">
+        <div class="glass-card rounded-xl border border-[var(--card-border)] p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-bold">ไทย &amp; SEA: สนาม TikTok Shop vs Shopee</h2>
             <span class="px-2 py-0.5 text-xs rounded bg-[var(--secondary)]">Local &amp; Regional</span>
@@ -380,7 +393,7 @@
           </ul>
         </div>
 
-        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2.5">
+        <div class="glass-card rounded-xl border border-[var(--card-border)] p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-bold">จีน: บทเรียนจาก To Summer (观夏) &amp; Xiaohongshu</h2>
             <span class="px-2 py-0.5 text-xs rounded bg-[var(--secondary)]">China CBEC / GT</span>
@@ -394,22 +407,22 @@
         </div>
       </div>
 
-      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2">
+      <div class="glass-card rounded-xl border border-[var(--card-border)] p-4 space-y-2">
         <h3 class="text-sm font-bold">สรุปบทเรียนที่ Soulmet นำมาใช้ได้ทันทีจาก 4 แบรนด์อ้างอิง</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-          <div class="rounded-lg border border-[var(--border)] p-2.5">
+          <div class="rounded-lg border border-[var(--border)] bg-white/70 p-2.5">
             <div class="font-semibold">จาก Copenn</div>
             <p class="text-[var(--muted-foreground)] mt-1">ทำหน้า Scent Guide แยกโน้ตกลิ่นให้ชัดเจน และขาย Refill เพิ่มการซื้อซ้ำ</p>
           </div>
-          <div class="rounded-lg border border-[var(--border)] p-2.5">
+          <div class="rounded-lg border border-[var(--border)] bg-white/70 p-2.5">
             <div class="font-semibold">จาก Karmakamet</div>
             <p class="text-[var(--muted-foreground)] mt-1">ระบุชั่วโมงการเผาไหม้/พื้นที่ห้อง (ตร.ม.) เพื่อลดคำถามก่อนตัดสินใจซื้อ</p>
           </div>
-          <div class="rounded-lg border border-[var(--border)] p-2.5">
+          <div class="rounded-lg border border-[var(--border)] bg-white/70 p-2.5">
             <div class="font-semibold">จาก PAÑPURI</div>
             <p class="text-[var(--muted-foreground)] mt-1">ใช้ประโยคสรุปอารมณ์กลิ่น 1 บรรทัด + จุดเด่นโน้ตหลักใต้ชื่อสินค้า</p>
           </div>
-          <div class="rounded-lg border border-[var(--border)] p-2.5">
+          <div class="rounded-lg border border-[var(--border)] bg-white/70 p-2.5">
             <div class="font-semibold">จาก Journal</div>
             <p class="text-[var(--muted-foreground)] mt-1">ชูรากวัฒนธรรมไทยแบบร่วมสมัย (ต่อยอดจากเทียน `Good Prayer` น้ำอบ + กุหลาบ)</p>
           </div>
@@ -417,16 +430,20 @@
       </div>
     </section>
 
-    <!-- SLIDE 5: Soulmet Strategic Roadmap -->
+    <!-- SLIDE 5: Soulmet Strategic Roadmap + Nano Banana Botanical Visual -->
     <section class="slide space-y-3" data-index="4">
-      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-3">
-        <div>
-          <h2 class="text-sm font-bold">แผนกลยุทธ์ 3 ระยะสำหรับ Soulmet (`@soulmet.studio`)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">ต่อยอดจากสถานะปัจจุบัน: 88 followers, 34 โพสต์ (ล่าสุด 31 ม.ค. 2025), 4 ไลน์สินค้า `฿290–฿390`</p>
+      <div class="relative rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-sm h-40 sm:h-48">
+        <img src="./assets/soulmet-botanical.jpg" alt="Soulmet botanical diffuser stone and essential oil visual generated by Nano Banana" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#1c1917]/75 via-[#1c1917]/35 to-transparent flex flex-col justify-end p-5 text-white">
+          <span class="text-xs uppercase tracking-widest text-amber-200 font-semibold">Botanical &amp; Craft Moodboard (Nano Banana)</span>
+          <h2 class="text-base sm:text-xl font-bold mt-0.5">แผนกลยุทธ์ 3 ระยะสำหรับ Soulmet (`@soulmet.studio`)</h2>
+          <p class="text-xs text-stone-200 mt-0.5">ฐานปัจจุบัน: 88 followers, 34 โพสต์ (ล่าสุด 31 ม.ค. 2025), 4 ไลน์สินค้า `฿290–฿390`</p>
         </div>
+      </div>
 
+      <div class="glass-card rounded-xl border border-[var(--card-border)] p-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+          <div class="rounded-xl border border-[var(--border)] bg-white/80 p-3.5 space-y-2">
             <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Phase 1: สัปดาห์ที่ 1–2</span>
             <h3 class="text-sm font-bold">อุดรูรั่วหน้าบ้าน IG &amp; ปลุกการมองเห็น</h3>
             <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
@@ -436,7 +453,7 @@
             </ul>
           </div>
 
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+          <div class="rounded-xl border border-[var(--border)] bg-white/80 p-3.5 space-y-2">
             <span class="px-2 py-0.5 rounded bg-[var(--chart-2)] text-white font-semibold">Phase 2: เดือนที่ 1–3</span>
             <h3 class="text-sm font-bold">ขยับสู่ Tier `฿590–฿790` + Gift Set</h3>
             <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
@@ -446,7 +463,7 @@
             </ul>
           </div>
 
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+          <div class="rounded-xl border border-[var(--border)] bg-white/80 p-3.5 space-y-2">
             <span class="px-2 py-0.5 rounded bg-[var(--chart-1)] text-white font-semibold">Phase 3: เดือนที่ 3–6</span>
             <h3 class="text-sm font-bold">ทดสอบตลาดส่งออก (SEA / China CBEC)</h3>
             <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
@@ -459,15 +476,15 @@
       </div>
     </section>
 
-    <!-- SLIDE 6: Interactive Margin Simulator -->
+    <!-- SLIDE 6: Interactive Margin Simulator & Sources -->
     <section class="slide space-y-3" data-index="5">
-      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-4">
+      <div class="glass-card rounded-xl border border-[var(--card-border)] p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-bold">ตัวจำลองโครงสร้างกำไรต่อชิ้น (Channel Margin Waterfall Simulator)</h2>
             <p class="text-xs text-[var(--muted-foreground)]">ปรับราคาขาย, ต้นทุน COGS และช่องทางขายเพื่อดู Margin จริงก่อนตั้งราคา</p>
           </div>
-          <select id="simChannel" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <select id="simChannel" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-white">
             <option value="direct">IG / Line OA Direct (GP 0%, ค่าส่ง ~45฿)</option>
             <option value="th_mkt">Shopee / TikTok Shop TH (GP+Ads ~22%)</option>
             <option value="cbec">China CBEC / SEA Cross-border (GP+DG Freight+Ads ~48%)</option>
@@ -499,7 +516,7 @@
             </div>
           </div>
 
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2 text-xs">
+          <div class="rounded-xl border border-[var(--border)] bg-white/80 p-3.5 space-y-2 text-xs">
             <div class="flex justify-between">
               <span class="text-[var(--muted-foreground)]">ราคาขายปลีก</span>
               <span id="outRev" class="font-mono font-semibold">390 ฿</span>
@@ -524,6 +541,16 @@
           </div>
         </div>
       </div>
+
+      <!-- References Box -->
+      <div class="glass-card rounded-xl border border-[var(--card-border)] p-4 text-xs space-y-1.5">
+        <h3 class="font-bold">แหล่งข้อมูลและภาพอ้างอิง (References)</h3>
+        <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+          <li><strong>Brand &amp; Product Images:</strong> <a class="underline" href="https://www.copenn.com/products/reed-diffuser" target="_blank" rel="noopener">Copenn</a> · <a class="underline" href="https://karmakamet.co.th/en/main/" target="_blank" rel="noopener">Karmakamet</a> · <a class="underline" href="https://panpuri.com/product/ambience-diffuser-30/" target="_blank" rel="noopener">PAÑPURI</a> · <a class="underline" href="https://journal-boutique.com/products/lom-rai-vine-home-fragrance-diffuser" target="_blank" rel="noopener">Journal Boutique</a> · <a class="underline" href="https://www.instagram.com/soulmet.studio/" target="_blank" rel="noopener">Soulmet Studio (@soulmet.studio)</a></li>
+          <li><strong>Market Data:</strong> Knowledge Sourcing Intelligence &amp; 6Wresearch (Thailand Home Fragrance), KBV Research (APAC), Deloitte / Eternal Group &amp; Daxue Consulting (China Fragrance), Grand View Research &amp; MRFR (China Candles), Shopee Thailand price tiers.</li>
+          <li><strong>Editorial Visuals &amp; 3D Motion:</strong> Generated with Nano Banana (`assets/soulmet-hero.jpg`, `assets/soulmet-botanical.jpg`) and Three.js r170 WebGL scene.</li>
+        </ul>
+      </div>
     </section>
 
     <footer class="pt-2 pb-4 text-center text-xs text-[var(--muted-foreground)]">
@@ -532,6 +559,7 @@
   </div>
 
   <script>
+    // --- Slide Navigation ---
     const slides = Array.from(document.querySelectorAll('.slide'));
     const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
     const prevBtn = document.getElementById('prevBtn');
@@ -546,11 +574,12 @@
         const active = i === current;
         b.className = active
           ? 'tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] bg-[var(--primary)] text-[var(--primary-foreground)]'
-          : 'tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]';
+          : 'tab-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--card-border)] glass-card text-[var(--muted-foreground)]';
       });
       counter.textContent = `${current + 1} / ${slides.length}`;
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === slides.length - 1;
+      if (window.setThreeSlideTarget) window.setThreeSlideTarget(current);
     }
 
     prevBtn.addEventListener('click', () => showSlide(current - 1));
@@ -561,6 +590,7 @@
       if (e.key === 'ArrowLeft') showSlide(current - 1);
     });
 
+    // --- Market Selector ---
     const mktData = {
       th: {
         title: 'Thailand ($190.3M → $260.7M ในปี 2031, CAGR 6.5%–7.8%)',
@@ -590,6 +620,7 @@
     mktBtns.forEach(b => b.addEventListener('click', () => setMarket(b.dataset.mkt)));
     setMarket('th');
 
+    // --- Margin Simulator ---
     const simPrice = document.getElementById('simPrice');
     const simCogs = document.getElementById('simCogs');
     const simMkt = document.getElementById('simMkt');
@@ -634,6 +665,160 @@
     }
     [simPrice, simCogs, simMkt, simChannel].forEach(el => el.addEventListener('input', updateSim));
     updateSim();
+
+    // --- Three.js 3D Ambient Scent Motion ---
+    (function initThreeMotion() {
+      if (typeof THREE === 'undefined') return;
+      const canvas = document.getElementById('three-bg');
+      const motionBtn = document.getElementById('motionBtn');
+      let motionEnabled = true;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      } catch {
+        motionBtn.style.display = 'none';
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0.6, 8.5);
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      // Warm lighting
+      const ambient = new THREE.AmbientLight(0xfff5e6, 0.9);
+      scene.add(ambient);
+      const dirLight = new THREE.DirectionalLight(0xd97706, 1.1);
+      dirLight.position.set(5, 8, 6);
+      scene.add(dirLight);
+      const rimLight = new THREE.PointLight(0x0f766e, 0.8, 25);
+      rimLight.position.set(-6, -2, 4);
+      scene.add(rimLight);
+
+      // Sculptural 3D Diffuser Bottle + Reeds Group
+      const vesselGroup = new THREE.Group();
+      vesselGroup.position.set(3.4, -0.3, -1.5);
+
+      const bottleGeo = new THREE.CylinderGeometry(0.95, 1.05, 1.9, 32);
+      const bottleMat = new THREE.MeshPhysicalMaterial({
+        color: 0x92400e,
+        roughness: 0.25,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.32,
+      });
+      const bottle = new THREE.Mesh(bottleGeo, bottleMat);
+      vesselGroup.add(bottle);
+
+      const collarGeo = new THREE.CylinderGeometry(0.45, 0.45, 0.35, 24);
+      const collarMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.4, metalness: 0.4 });
+      const collar = new THREE.Mesh(collarGeo, collarMat);
+      collar.position.y = 1.12;
+      vesselGroup.add(collar);
+
+      // 5 Reed Sticks
+      const reedMat = new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.6 });
+      const reedAngles = [
+        [-0.22, 0.14],
+        [0.24, -0.1],
+        [-0.08, -0.22],
+        [0.14, 0.2],
+        [0.02, 0.02],
+      ];
+      reedAngles.forEach(([rx, rz]) => {
+        const reed = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.7, 8), reedMat);
+        reed.position.y = 2.0;
+        reed.rotation.x = rx;
+        reed.rotation.z = rz;
+        vesselGroup.add(reed);
+      });
+
+      // Floating Orbit Aura Ring
+      const ringGeo = new THREE.TorusGeometry(1.85, 0.015, 16, 80);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xb45309, transparent: true, opacity: 0.28 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2.6;
+      vesselGroup.add(ring);
+
+      scene.add(vesselGroup);
+
+      // Scent Mist Particles
+      const count = 240;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 18;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 11;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 9 - 2;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: 0xb45309,
+        size: 0.08,
+        transparent: true,
+        opacity: 0.45,
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // Mouse parallax & Slide camera transitions
+      let targetMouseX = 0, targetMouseY = 0;
+      let targetSlideX = 3.4;
+      const slideColors = [0x92400e, 0x7c2d12, 0x0f766e, 0x0369a1, 0x57534e, 0x15803d];
+
+      window.setThreeSlideTarget = (idx) => {
+        targetSlideX = idx % 2 === 0 ? 3.4 : -3.4;
+        bottleMat.color.setHex(slideColors[idx % slideColors.length]);
+      };
+
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.9;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      motionBtn.addEventListener('click', () => {
+        motionEnabled = !motionEnabled;
+        motionBtn.textContent = motionEnabled ? '3D Motion: ON' : '3D Motion: OFF';
+        canvas.style.opacity = motionEnabled ? '1' : '0';
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!motionEnabled) return;
+        const t = clock.getElapsedTime();
+
+        vesselGroup.rotation.y = t * 0.25 + targetMouseX * 0.5;
+        vesselGroup.rotation.z = Math.sin(t * 0.5) * 0.06;
+        vesselGroup.position.x += (targetSlideX - vesselGroup.position.x) * 0.04;
+        vesselGroup.position.y = -0.3 + Math.sin(t * 0.9) * 0.18;
+        ring.rotation.z = t * 0.35;
+
+        const posArr = pGeo.attributes.position.array;
+        for (let i = 0; i < count; i++) {
+          posArr[i * 3 + 1] += 0.0055;
+          if (posArr[i * 3 + 1] > 5.5) posArr[i * 3 + 1] = -5.5;
+        }
+        pGeo.attributes.position.needsUpdate = true;
+        particles.rotation.y = t * 0.03;
+
+        camera.position.x += (targetMouseX - camera.position.x) * 0.04;
+        camera.position.y += (0.6 - targetMouseY - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0);
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
   </script>
 </body>
 </html>

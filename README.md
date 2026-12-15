@@ -1,15 +1,13 @@
 # Soulmet Market Intelligence & Strategy Deck
 
-Interactive market analysis presentation, brand benchmark gallery, and channel margin simulator for **Soulmet** (`@soulmet.studio`).
+Interactive market analysis presentation, brand & product visual benchmark gallery, Three.js 3D motion backdrop, and channel margin simulator for **Soulmet** (`@soulmet.studio`).
 
-## Contents
+## Highlights
 
-- **Slide 1 — Market Dashboard:** Thailand, APAC/SEA, and China home fragrance market size and CAGR data.
-- **Slide 2 — Brand Benchmarks:** Visual identity, pricing, and scent storytelling comparison across Copenn, Karmakamet, PAÑPURI, and Journal Boutique.
-- **Slide 3 — Price & Positioning:** Price ladder mapping Soulmet (`฿290–฿390`) against Shopee/TikTok SME tiers and the `฿590–฿890` white-space opportunity.
-- **Slide 4 — Channel & Trends:** Thailand (TikTok Shop / Shopee) vs. China (Xiaohongshu / Douyin / To Summer) insights.
-- **Slide 5 — Soulmet Strategy:** 3-phase execution roadmap.
-- **Slide 6 — Margin Simulator:** Interactive unit-economics calculator across Direct, Marketplace, and Cross-Border (CBEC) channels.
+- **Three.js 3D Motion:** Interactive WebGL ambient scent-mist particles and a sculptural 3D diffuser model that responds to mouse movement and slide transitions (with a toggle button).
+- **Nano Banana Editorial Visuals:** Custom generated product & botanical photography (`assets/soulmet-hero.jpg`, `assets/soulmet-botanical.jpg`).
+- **Real Brand & Product Benchmarks with References:** Official visuals and direct source links for Copenn, Karmakamet, PAÑPURI, and Journal Boutique (`assets/copenn.jpg`, `assets/karmakamet.png`, `assets/panpuri.jpg`, `assets/journal.png`).
+- **Interactive Margin Simulator:** Real-time unit-economics calculator across Direct, Shopee/TikTok TH, and Cross-Border (CBEC) channels.
 
 ## Run Locally
 
@@ -17,7 +15,7 @@ Interactive market analysis presentation, brand benchmark gallery, and channel m
 node server.mjs
 ```
 
-Then open `http://localhost:8787` in your browser.
+Then open `http://127.0.0.1:8787` in your browser.
 
 ## License
 
