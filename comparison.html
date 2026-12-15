@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="./assets/styles.css" />
@@ -170,6 +171,19 @@
       <div class="space-y-1">
         <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">02 · Price Ladder &amp; White Space</div>
         <h2 class="font-editorial text-3xl font-semibold">ช่องว่างราคาเป้าหมาย ฿590–฿890 สำหรับ Soulmet</h2>
+      </div>
+
+      <div class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-semibold text-sm text-[#1c1916]">2D Positioning &amp; Segment Bubble Chart (Soulmet vs. 5 Benchmarks)</div>
+            <p class="text-xs text-[var(--muted)]">แกน X = ราคาขาย (THB) · แกน Y = ระดับ Design/Editorial (1–10) · แตะหรือชี้ที่จุดเพื่อดูรายละเอียด</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full badge-assumption text-xs font-medium">Interactive Map</span>
+        </div>
+        <div class="relative h-[290px] sm:h-[360px] w-full">
+          <canvas id="compareBubbleChart"></canvas>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -355,6 +369,7 @@
   </nav>
 
   <script src="./assets/three-bg.js"></script>
+  <script src="./assets/charts.js"></script>
   <script>
     // --- Toggle Matrix vs Gallery ---
     const benchGalleryBtn = document.getElementById('benchGalleryBtn');

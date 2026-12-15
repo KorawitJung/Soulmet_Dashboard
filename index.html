@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-[#b59c82]/30">
@@ -90,6 +91,25 @@
           </div>
           <div class="font-editorial text-2xl font-bold tabular-nums">100 – 500+ ชิ้น</div>
           <div class="text-xs text-[var(--muted)]">เนื้อกลิ่นเริ่มต้น ฿1.50–3.00/ml</div>
+        </div>
+      <!-- Interactive Market Trend Trajectory Chart -->
+      <div class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-[0.16em] text-[#6e5236] font-semibold">Market Trend Trajectory (2024–2031)</div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-semibold mt-0.5">กราฟแนวโน้มการเติบโตของตลาดไทย เทียบภูมิภาค APAC และจีน</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button id="trendThBtn" class="px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium">Thailand $M (2024–31)</button>
+            <button id="trendRegBtn" class="px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]">Regional CAGR Index</button>
+          </div>
+        </div>
+        <div class="relative h-[260px] sm:h-[320px] w-full">
+          <canvas id="marketTrendChart"></canvas>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)] pt-1 border-t border-[var(--border)]">
+          <span>*จุดทึบ = ข้อมูล Verified ($190.3M ในปี 2024 และ $260.7M ในปี 2031) · จุดโปร่ง = เส้นแนวโน้มจำลองจาก CAGR</span>
+          <span class="px-2 py-0.5 rounded-full badge-verified">Verified Endpoints</span>
         </div>
       </div>
     </section>
@@ -202,6 +222,25 @@
         <p class="text-xs text-[#1b3a2b] bg-[#26533e]/10 border border-[#26533e]/25 rounded-xl p-3.5">
           <strong>Key Insight:</strong> ราคาต่อ ml ของ Soulmet (฿5.80/ml) สูงกว่า Hanky House รุ่น 150ml โปรโมชัน (฿4.60/ml) และคิดเป็น 72.5% ของ Copenn (฿8.00/ml) แต่เพราะขวดขนาด 50ml ทำให้ราคาป้ายดูเหมือนสินค้าระดับ Entry การขยับเป็นขวด 100–120ml ที่ ฿590–฿690 จะคงความคุ้มค่าต่อ ml เดิมแต่เพิ่มรายได้และกำไรต่อบิลเป็น 2 เท่า
         </p>
+      <!-- Interactive Market Trend Trajectory Chart -->
+      <div class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-[0.16em] text-[#6e5236] font-semibold">Market Trend Trajectory (2024–2031)</div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-semibold mt-0.5">กราฟแนวโน้มการเติบโตของตลาดไทย เทียบภูมิภาค APAC และจีน</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button id="trendThBtn" class="px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium">Thailand $M (2024–31)</button>
+            <button id="trendRegBtn" class="px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]">Regional CAGR Index</button>
+          </div>
+        </div>
+        <div class="relative h-[260px] sm:h-[320px] w-full">
+          <canvas id="marketTrendChart"></canvas>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)] pt-1 border-t border-[var(--border)]">
+          <span>*จุดทึบ = ข้อมูล Verified ($190.3M ในปี 2024 และ $260.7M ในปี 2031) · จุดโปร่ง = เส้นแนวโน้มจำลองจาก CAGR</span>
+          <span class="px-2 py-0.5 rounded-full badge-verified">Verified Endpoints</span>
+        </div>
       </div>
     </section>
 
@@ -261,6 +300,25 @@
             </tr>
           </tbody>
         </table>
+      <!-- Interactive Market Trend Trajectory Chart -->
+      <div class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-[0.16em] text-[#6e5236] font-semibold">Market Trend Trajectory (2024–2031)</div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-semibold mt-0.5">กราฟแนวโน้มการเติบโตของตลาดไทย เทียบภูมิภาค APAC และจีน</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button id="trendThBtn" class="px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium">Thailand $M (2024–31)</button>
+            <button id="trendRegBtn" class="px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]">Regional CAGR Index</button>
+          </div>
+        </div>
+        <div class="relative h-[260px] sm:h-[320px] w-full">
+          <canvas id="marketTrendChart"></canvas>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)] pt-1 border-t border-[var(--border)]">
+          <span>*จุดทึบ = ข้อมูล Verified ($190.3M ในปี 2024 และ $260.7M ในปี 2031) · จุดโปร่ง = เส้นแนวโน้มจำลองจาก CAGR</span>
+          <span class="px-2 py-0.5 rounded-full badge-verified">Verified Endpoints</span>
+        </div>
       </div>
     </section>
 
@@ -323,6 +381,25 @@
             </div>
           </div>
         </div>
+      <!-- Interactive Market Trend Trajectory Chart -->
+      <div class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-[0.16em] text-[#6e5236] font-semibold">Market Trend Trajectory (2024–2031)</div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-semibold mt-0.5">กราฟแนวโน้มการเติบโตของตลาดไทย เทียบภูมิภาค APAC และจีน</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button id="trendThBtn" class="px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium">Thailand $M (2024–31)</button>
+            <button id="trendRegBtn" class="px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]">Regional CAGR Index</button>
+          </div>
+        </div>
+        <div class="relative h-[260px] sm:h-[320px] w-full">
+          <canvas id="marketTrendChart"></canvas>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)] pt-1 border-t border-[var(--border)]">
+          <span>*จุดทึบ = ข้อมูล Verified ($190.3M ในปี 2024 และ $260.7M ในปี 2031) · จุดโปร่ง = เส้นแนวโน้มจำลองจาก CAGR</span>
+          <span class="px-2 py-0.5 rounded-full badge-verified">Verified Endpoints</span>
+        </div>
       </div>
     </section>
 
@@ -343,6 +420,25 @@
         </div>
 
         <div id="fwContent" class="p-6 sm:p-8 text-xs"></div>
+      <!-- Interactive Market Trend Trajectory Chart -->
+      <div class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-[0.16em] text-[#6e5236] font-semibold">Market Trend Trajectory (2024–2031)</div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-semibold mt-0.5">กราฟแนวโน้มการเติบโตของตลาดไทย เทียบภูมิภาค APAC และจีน</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button id="trendThBtn" class="px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium">Thailand $M (2024–31)</button>
+            <button id="trendRegBtn" class="px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]">Regional CAGR Index</button>
+          </div>
+        </div>
+        <div class="relative h-[260px] sm:h-[320px] w-full">
+          <canvas id="marketTrendChart"></canvas>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)] pt-1 border-t border-[var(--border)]">
+          <span>*จุดทึบ = ข้อมูล Verified ($190.3M ในปี 2024 และ $260.7M ในปี 2031) · จุดโปร่ง = เส้นแนวโน้มจำลองจาก CAGR</span>
+          <span class="px-2 py-0.5 rounded-full badge-verified">Verified Endpoints</span>
+        </div>
       </div>
     </section>
 
@@ -361,6 +457,25 @@
       <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
         <span class="text-xs text-[var(--muted)]">Licensed under <a href="./LICENSE" class="underline text-[#1c1916]">MIT License</a></span>
         <a href="./soulmet.html" class="px-6 py-3 rounded-full bg-[#1c1916] text-[#f7f4ee] text-xs font-medium hover:bg-[#332e29] transition">ถัดไป: หน้า 2 — เจาะลึกแบรนด์ Soulmet →</a>
+      <!-- Interactive Market Trend Trajectory Chart -->
+      <div class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-[0.16em] text-[#6e5236] font-semibold">Market Trend Trajectory (2024–2031)</div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-semibold mt-0.5">กราฟแนวโน้มการเติบโตของตลาดไทย เทียบภูมิภาค APAC และจีน</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button id="trendThBtn" class="px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium">Thailand $M (2024–31)</button>
+            <button id="trendRegBtn" class="px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]">Regional CAGR Index</button>
+          </div>
+        </div>
+        <div class="relative h-[260px] sm:h-[320px] w-full">
+          <canvas id="marketTrendChart"></canvas>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)] pt-1 border-t border-[var(--border)]">
+          <span>*จุดทึบ = ข้อมูล Verified ($190.3M ในปี 2024 และ $260.7M ในปี 2031) · จุดโปร่ง = เส้นแนวโน้มจำลองจาก CAGR</span>
+          <span class="px-2 py-0.5 rounded-full badge-verified">Verified Endpoints</span>
+        </div>
       </div>
     </section>
   </main>
@@ -375,133 +490,119 @@
   </nav>
 
   <script src="./assets/three-bg.js"></script>
+  <script src="./assets/charts.js"></script>
   <script>
+    // Trend Chart Toggle
+    const trendThBtn = document.getElementById('trendThBtn');
+    const trendRegBtn = document.getElementById('trendRegBtn');
+    if (trendThBtn && trendRegBtn) {
+      trendThBtn.addEventListener('click', () => {
+        window.SoulmetCharts && window.SoulmetCharts.renderMarketTrend('th_usd');
+        trendThBtn.className = 'px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium';
+        trendRegBtn.className = 'px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]';
+      });
+      trendRegBtn.addEventListener('click', () => {
+        window.SoulmetCharts && window.SoulmetCharts.renderMarketTrend('regional');
+        trendRegBtn.className = 'px-3.5 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium';
+        trendThBtn.className = 'px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]';
+      });
+    }
+
     const frameworks = {
       stp: `
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="font-semibold text-[#6e5236] uppercase tracking-wider">S · Segmentation</div>
-            <h3 class="font-editorial text-xl font-semibold text-[#1c1916]">แบ่งกลุ่มผู้ซื้อเครื่องหอมไทย</h3>
-            <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted)]">
-              <li><strong>Aesthetic Condos (อายุ 24–38):</strong> แต่งห้องมินิมอล ต้องการภาชนะสวยตั้งโชว์ได้ (฿390–฿1,600)</li>
-              <li><strong>Functional / Hotel-Vibe:</strong> เน้นกลิ่นโรงแรม 5 ดาว อยู่ทนนาน ไม่ฉุน (฿249–฿990)</li>
-              <li><strong>Gifting &amp; Spiritual:</strong> ซื้อเป็นของขวัญเทศกาล/ขึ้นบ้านใหม่ หรือจุดในห้องพระ (฿390–฿890)</li>
-              <li><strong>Luxury Wellness / Tourists:</strong> เน้นแบรนด์หรูและออร์แกนิก (฿2,100–฿4,950+)</li>
-            </ul>
+        <div class="space-y-6">
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-3">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div class="font-semibold text-[#1c1916]">2D Perceptual &amp; Segment Bubble Map (ราคา vs. ระดับ Design/Editorial)</div>
+              <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Analytical Positioning Map</span>
+            </div>
+            <div class="relative h-[280px] sm:h-[340px] w-full"><canvas id="stpBubbleChart"></canvas></div>
           </div>
-          <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="font-semibold text-[#6e5236] uppercase tracking-wider">T · Targeting</div>
-            <h3 class="font-editorial text-xl font-semibold text-[#1c1916]">กลุ่มเป้าหมายที่ทำกำไรได้จริง</h3>
-            <p class="text-[var(--muted)]">หลีกเลี่ยงสงครามราคา &lt;฿250 บน Shopee และโฟกัส <strong>Aesthetic Condos + Gifting/Spiritual</strong> ที่ยอมจ่าย ฿590–฿890 เพื่อดีไซน์และเรื่องราววัฒนธรรมไทยร่วมสมัย โดยยังไม่ชนตรงกับ Niche ฿1,600+</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-[#26533e]/10 border border-[#26533e]/25 space-y-2">
-            <div class="font-semibold text-[#26533e] uppercase tracking-wider">P · Positioning</div>
-            <h3 class="font-editorial text-xl font-semibold text-[#1c1916]">ตำแหน่งจุดยืน (Positioning)</h3>
-            <p class="text-[#1b3a2b]"><strong>"Design-Led Thai Warm Editorial Home Fragrance"</strong> — ความละมุนระดับแบรนด์ Niche แต่เข้าถึงง่ายในราคา ฿390–฿890 พร้อมจุดต่างที่ไม่ซ้ำคู่แข่งตรงอย่าง Hanky House คือเทียนไขถั่วเหลืองกลิ่นน้ำอบไทย + กุหลาบ (Good Prayer)</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
+              <div class="font-semibold text-[#6e5236] uppercase tracking-wider">S · Segmentation</div>
+              <h3 class="font-editorial text-xl font-semibold text-[#1c1916]">แบ่งกลุ่มผู้ซื้อเครื่องหอมไทย</h3>
+              <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted)]">
+                <li><strong>Aesthetic Condos (อายุ 24–38):</strong> แต่งห้องมินิมอล ต้องการภาชนะสวยตั้งโชว์ได้ (฿390–฿1,600)</li>
+                <li><strong>Functional / Hotel-Vibe:</strong> เน้นกลิ่นโรงแรม 5 ดาว อยู่ทนนาน ไม่ฉุน (฿249–฿990)</li>
+                <li><strong>Gifting &amp; Spiritual:</strong> ซื้อเป็นของขวัญเทศกาล/ขึ้นบ้านใหม่ หรือจุดในห้องพระ (฿390–฿890)</li>
+                <li><strong>Luxury Wellness / Tourists:</strong> เน้นแบรนด์หรูและออร์แกนิก (฿2,100–฿4,950+)</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
+              <div class="font-semibold text-[#6e5236] uppercase tracking-wider">T · Targeting</div>
+              <h3 class="font-editorial text-xl font-semibold text-[#1c1916]">กลุ่มเป้าหมายที่ทำกำไรได้จริง</h3>
+              <p class="text-[var(--muted)]">หลีกเลี่ยงสงครามราคา &lt;฿250 บน Shopee และโฟกัส <strong>Aesthetic Condos + Gifting/Spiritual</strong> ที่ยอมจ่าย ฿590–฿890 เพื่อดีไซน์และเรื่องราววัฒนธรรมไทยร่วมสมัย</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#26533e]/10 border border-[#26533e]/25 space-y-2">
+              <div class="font-semibold text-[#26533e] uppercase tracking-wider">P · Positioning</div>
+              <h3 class="font-editorial text-xl font-semibold text-[#1c1916]">ตำแหน่งจุดยืน (Positioning)</h3>
+              <p class="text-[#1b3a2b]"><strong>"Design-Led Thai Warm Editorial Home Fragrance"</strong> — ความละมุนระดับแบรนด์ Niche แต่เข้าถึงง่ายในราคา ฿390–฿890 พร้อมจุดต่างที่ไม่ซ้ำ Hanky House คือเทียนไขถั่วเหลือง Good Prayer</p>
+            </div>
           </div>
         </div>
       `,
       porter: `
-        <div class="space-y-4">
-          <p class="text-[var(--muted)]">ประเมินแรงกดดันการแข่งขันในตลาดเครื่องหอม SME ไทย (ระดับ 1 = ต่ำ, 5 = สูงมาก) <span class="px-2 py-0.5 rounded-full badge-assumption ml-1">Analytical Assessment</span></p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5">
-              <div class="flex justify-between font-semibold"><span>1. การแข่งขันระหว่างคู่แข่งเดิม (Rivalry)</span><span class="text-[#b42318]">4.5 / 5 (สูงมาก)</span></div>
-              <div class="h-2 rounded-full bg-[#e2dcd1]"><div class="h-full rounded-full bg-[#b42318]" style="width:90%"></div></div>
-              <p class="text-[var(--muted)]">มีทั้งแบรนด์ไทยแข็งแรง (Hanky House, Karmakamet, Copenn) และสินค้านำเข้าจากจีนราคาถูกใน Tier ฿150–฿290</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-[#1c1916]">5-Axis Radar Profile</span>
+              <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Score 1–5</span>
             </div>
-            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5">
-              <div class="flex justify-between font-semibold"><span>2. ภัยคุกคามจากคู่แข่งรายใหม่ (New Entrants)</span><span class="text-[#b42318]">4.5 / 5 (สูงมาก)</span></div>
-              <div class="h-2 rounded-full bg-[#e2dcd1]"><div class="h-full rounded-full bg-[#b42318]" style="width:90%"></div></div>
-              <p class="text-[var(--muted)]">MOQ โรงงาน OEM ไทยต่ำเพียง 100 ชิ้น และไม่ต้องจด อย. ทำให้เปิดแบรนด์ใหม่ได้ในงบไม่กี่หมื่นบาท</p>
-            </div>
-            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5">
-              <div class="flex justify-between font-semibold"><span>3. อำนาจต่อรองของผู้ซื้อ (Buyer Power)</span><span class="text-[#6e5236]">4.0 / 5 (สูง)</span></div>
-              <div class="h-2 rounded-full bg-[#e2dcd1]"><div class="h-full rounded-full bg-[#6e5236]" style="width:80%"></div></div>
-              <p class="text-[var(--muted)]">Switching Cost ต่ำมาก ลูกค้าเปลี่ยนแบรนด์ง่ายหากไม่มีกลิ่นเอกลักษณ์หรือระบบ Refill ผูกไว้</p>
-            </div>
-            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5">
-              <div class="flex justify-between font-semibold"><span>4. อำนาจต่อรองของซัพพลายเออร์ (Supplier Power)</span><span class="text-[#26533e]">2.5 / 5 (ปานกลาง-ต่ำ)</span></div>
-              <div class="h-2 rounded-full bg-[#e2dcd1]"><div class="h-full rounded-full bg-[#26533e]" style="width:50%"></div></div>
-              <p class="text-[var(--muted)]">มีโรงงาน OEM และผู้ขายหัวน้ำหอม/ขวดแก้วจำนวนมากในไทย ยกเว้นกรณีสั่งทำแม่พิมพ์ขวด (Custom Mold)</p>
-            </div>
-            <div class="md:col-span-2 p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5">
-              <div class="flex justify-between font-semibold"><span>5. สินค้าทดแทน (Substitutes)</span><span class="text-[#6e5236]">3.5 / 5 (ค่อนข้างสูง)</span></div>
-              <div class="h-2 rounded-full bg-[#e2dcd1]"><div class="h-full rounded-full bg-[#6e5236]" style="width:70%"></div></div>
-              <p class="text-[var(--muted)]">เครื่องพ่นไอน้ำ/เครื่องพ่นไร้สาย (Waterless Diffuser), ธูปหอม, และสเปรย์ปรับอากาศซูเปอร์มาร์เก็ต</p>
-            </div>
+            <div class="relative h-[280px] sm:h-[320px] w-full"><canvas id="porterRadarChart"></canvas></div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1"><div class="flex justify-between font-semibold"><span>1. Rivalry (คู่แข่งเดิม)</span><span class="text-[#b42318]">4.5 / 5</span></div><p class="text-[var(--muted)]">แบรนด์ไทยแข็งแรง + สินค้าจีนราคาถูกใน Tier ฿150–฿290</p></div>
+            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1"><div class="flex justify-between font-semibold"><span>2. New Entrants (รายใหม่)</span><span class="text-[#b42318]">4.5 / 5</span></div><p class="text-[var(--muted)]">MOQ OEM ไทยต่ำเพียง 100 ชิ้น และไม่ต้องจด อย.</p></div>
+            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1"><div class="flex justify-between font-semibold"><span>3. Buyer Power (ผู้ซื้อ)</span><span class="text-[#6e5236]">4.0 / 5</span></div><p class="text-[var(--muted)]">Switching Cost ต่ำ ต้องผูกด้วยกลิ่นเอกลักษณ์และ Refill</p></div>
+            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1"><div class="flex justify-between font-semibold"><span>4. Substitutes (สินค้าทดแทน)</span><span class="text-[#6e5236]">3.5 / 5</span></div><p class="text-[var(--muted)]">เครื่องพ่นไร้สาย (Waterless Diffuser), ธูปหอม, สเปรย์</p></div>
+            <div class="sm:col-span-2 p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1"><div class="flex justify-between font-semibold"><span>5. Supplier Power (ซัพพลายเออร์)</span><span class="text-[#26533e]">2.5 / 5</span></div><p class="text-[var(--muted)]">มีโรงงาน OEM และผู้ขายขวด/หัวน้ำหอมจำนวนมากในไทย ยกเว้น Custom Mold</p></div>
           </div>
         </div>
       `,
       '4ps': `
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="font-semibold text-[#6e5236]">PRODUCT</div>
-            <p class="text-[var(--muted)]">มาตรฐานตลาดปี 2025–2026 คือ <strong>Soy Wax 100%</strong>, <strong>ก้านไฟเบอร์ดำ</strong>, สูตรไม่ฉุน/ไร้แอลกอฮอล์ และมี Refill เพื่อดึงการซื้อซ้ำ</p>
+        <div class="space-y-6">
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
+            <div class="flex justify-between items-center"><span class="font-semibold text-[#1c1916]">เปรียบเทียบน้ำหนักกลยุทธ์ 4Ps ตามช่วงราคา</span><span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Analytical Weight 1–10</span></div>
+            <div class="relative h-[260px] sm:h-[310px] w-full"><canvas id="fourPsChart"></canvas></div>
           </div>
-          <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="font-semibold text-[#6e5236]">PRICE</div>
-            <p class="text-[var(--muted)]">ตั้งราคาตามหลัก <strong>Good-Better-Best</strong>: ฿290 (Entry 50ml) → ฿390 (Hero Candle) → ฿590–฿890 (100ml Diffuser / Gift Box)</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="font-semibold text-[#6e5236]">PLACE</div>
-            <p class="text-[var(--muted)]">เริ่มจาก IG/Line OA (0% GP) + Shopee/TikTok Shop (12%–22% fee) ก่อนขยายไป Pop-up เพื่อให้ลูกค้าได้ดมจริง และค่อยเข้า Modern Trade เมื่อมีทุนหมุนเวียน</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="font-semibold text-[#6e5236]">PROMOTION</div>
-            <p class="text-[var(--muted)]">Reels 7–15 วิ (เบื้องหลังการเทเทียน/บรรยากาศห้อง), Scent Choosing Guide ลดความลังเลออนไลน์, และ Gift Bundle ช่วง Double-Day / เทศกาล</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PRODUCT</div><p class="text-[var(--muted)]">Soy Wax 100%, ก้านไฟเบอร์ดำ, สูตรไร้แอลกอฮอล์ และ Refill</p></div>
+            <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PRICE</div><p class="text-[var(--muted)]">Good-Better-Best: ฿290 → ฿390 → ฿590–฿890 (Gift Box / 100ml)</p></div>
+            <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PLACE</div><p class="text-[var(--muted)]">IG/Line OA (0% GP) + Shopee/TikTok (12–22%) ก่อนขยายไป Pop-up</p></div>
+            <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PROMOTION</div><p class="text-[var(--muted)]">Reels 7–15 วิ, Scent Choosing Guide และ Gift Bundle วันเลขเบิ้ล</p></div>
           </div>
         </div>
       `,
       vc: `
-        <div class="space-y-4">
-          <p class="text-[var(--muted)]">ห่วงโซ่มูลค่าและโครงสร้างต้นทุนจากต้นน้ำถึงปลายน้ำสำหรับ SME เครื่องหอมไทย (อ้างอิงราคาขายเป้าหมาย ฿690 / ชิ้น)</p>
-          <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 tabular-nums">
-            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)]">
-              <div class="text-[11px] font-semibold text-[#6e5236]">STEP 1 · FRAGRANCE</div>
-              <div class="font-editorial text-lg font-bold mt-1">~฿70–฿120</div>
-              <p class="text-[var(--muted)] mt-1">หัวน้ำหอมเกรด IFRA + เบสละลาย (100ml @ ฿1.5–3/ml ในล็อต SME)</p>
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-[#1c1916]">Value Chain Waterfall Chart (ราคาขายเป้าหมาย ฿690 / ชิ้น)</div>
+              <p class="text-[var(--muted)]">สลับช่องทางขายเพื่อดูว่า GP ของแต่ละช่องทางเหลือกำไรสุทธิเท่าไร</p>
             </div>
-            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)]">
-              <div class="text-[11px] font-semibold text-[#6e5236]">STEP 2 · PACKAGING</div>
-              <div class="font-editorial text-lg font-bold mt-1">~฿50–฿90</div>
-              <p class="text-[var(--muted)] mt-1">ขวดแก้วฝ้า/สีชา, ก้านไฟเบอร์ดำ, ฉลาก สคบ. และกล่องแข็ง</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button class="vc-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]" data-vc="direct">IG/Line Direct</button>
+              <button class="vc-btn px-3 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium" data-vc="shopee">Shopee/TikTok</button>
+              <button class="vc-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]" data-vc="modern">Modern Trade (42% GP)</button>
             </div>
-            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)]">
-              <div class="text-[11px] font-semibold text-[#6e5236]">STEP 3 · FILLING/OEM</div>
-              <div class="font-editorial text-lg font-bold mt-1">~฿20–฿40</div>
-              <p class="text-[var(--muted)] mt-1">ค่าแรงบรรจุ QC และหีบห่อกันกระแทก (รวม COGS ~฿140–฿250)</p>
-            </div>
-            <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)]">
-              <div class="text-[11px] font-semibold text-[#6e5236]">STEP 4 · CHANNEL GP</div>
-              <div class="font-editorial text-lg font-bold mt-1">~฿95–฿150</div>
-              <p class="text-[var(--muted)] mt-1">Shopee/TikTok (14%–22%) + ค่าส่ง หรือ 35%–50% หากเข้าห้าง</p>
-            </div>
-            <div class="p-4 rounded-xl bg-[#26533e]/10 border border-[#26533e]/30">
-              <div class="text-[11px] font-semibold text-[#26533e]">STEP 5 · MKT &amp; MARGIN</div>
-              <div class="font-editorial text-lg font-bold text-[#26533e] mt-1">~฿200–฿300</div>
-              <p class="text-[#1b3a2b] mt-1">เหลือพอกันงบ Ads/KOL 15%–20% และยังรักษากำไรสุทธิ 25%–35%</p>
-            </div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)]">
+            <div class="relative h-[280px] sm:h-[330px] w-full"><canvas id="valueChainChart"></canvas></div>
           </div>
         </div>
       `,
       swot: `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-5 rounded-2xl bg-[#26533e]/10 border border-[#26533e]/25 space-y-2">
-            <div class="font-semibold text-[#26533e]">SO Strategy (จุดแข็ง + โอกาส)</div>
-            <p class="text-[#1b3a2b]">ใช้จุดเด่นด้านงานภาพ Editorial และเทียนหอม <strong>Good Prayer (น้ำอบไทย+กุหลาบ)</strong> บุกตลาดของขวัญ ฿590–฿890 บน Shopee/TikTok และต่อยอดเป็นจุดขายวัฒนธรรมไทยในจีน (CBEC)</p>
+        <div class="space-y-6">
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
+            <div class="flex justify-between items-center"><span class="font-semibold text-[#1c1916]">SWOT / TOWS Priority Matrix (Impact vs. Effort)</span><span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Action Prioritization</span></div>
+            <div class="relative h-[270px] sm:h-[320px] w-full"><canvas id="swotScatterChart"></canvas></div>
           </div>
-          <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="font-semibold text-[#6e5236]">WO Strategy (อุดจุดอ่อนเพื่อรับโอกาส)</div>
-            <p class="text-[var(--muted)]">แก้จุดอ่อนหน้าบ้าน IG (เพิ่มลิงก์ Line OA, ปักหมุด 3 โพสต์, ทำ Scent Choosing Guide และเริ่มทำ Reels 7–15 วิ) เพื่อจับกระแส Social Commerce ที่โตเร็วที่สุด</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="font-semibold text-[#6e5236]">ST Strategy (ใช้จุดแข็งรับมืออุปสรรค)</div>
-            <p class="text-[var(--muted)]">หนีสงครามราคาสินค้าจีน &lt;฿250 และไม่ชนตรงกับ Hanky House ในหมวด Diffuser ราคาถูก แต่สร้างความต่างด้วยเทียนไขถั่วเหลืองและ Gift Box ที่ Hanky House ไม่มี</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-[#b42318]/5 border border-[#b42318]/25 space-y-2">
-            <div class="font-semibold text-[#b42318]">WT Strategy (ลดความเสี่ยงจากจุดอ่อน+อุปสรรค)</div>
-            <p class="text-[var(--muted)]">ยังไม่รีบเข้า Modern Trade (GP 35–50%) หรืออินโดนีเซีย (BPOM+Halal) จนกว่าจะรู้ COGS จริงและมีฐานยอดขายออนไลน์ในไทยแข็งแรงก่อน</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-[#26533e]/10 border border-[#26533e]/25 space-y-1.5"><div class="font-semibold text-[#26533e]">SO Strategy (จุดแข็ง + โอกาส)</div><p class="text-[#1b3a2b]">ชูเทียน Good Prayer และงานภาพ Editorial บุกตลาดของขวัญ ฿590–฿890 บน Shopee/TikTok และจีน CBEC</p></div>
+            <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">WO Strategy (อุดจุดอ่อนรับโอกาส)</div><p class="text-[var(--muted)]">เพิ่มลิงก์ Line OA ใน Bio + ปักหมุด 3 โพสต์ + ทำ Reels 7–15 วิและ Scent Choosing Guide</p></div>
+            <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">ST Strategy (จุดแข็งรับมืออุปสรรค)</div><p class="text-[var(--muted)]">หนีสงครามราคาสินค้าจีน &lt;฿250 และสร้างความต่างด้วยเทียนหอมที่ Hanky House ไม่มี</p></div>
+            <div class="p-4 rounded-2xl bg-[#b42318]/5 border border-[#b42318]/25 space-y-1.5"><div class="font-semibold text-[#b42318]">WT Strategy (ลดความเสี่ยง)</div><p class="text-[var(--muted)]">ชะลอ Modern Trade (GP 42%) และอินโดนีเซีย (BPOM+Halal) จนกว่าจะล็อก COGS จริงและฐานออนไลน์แข็งแรง</p></div>
           </div>
         </div>
       `
@@ -517,6 +618,23 @@
           ? 'fw-btn px-4 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium'
           : 'fw-btn px-4 py-1.5 rounded-full bg-[#fffdf9] border border-[var(--border)] text-[var(--muted)] hover:text-[#1c1916]';
       });
+      if (!window.SoulmetCharts) return;
+      if (key === 'stp') window.SoulmetCharts.renderBubbleMap('stpBubbleChart');
+      if (key === 'porter') window.SoulmetCharts.renderPorterRadar();
+      if (key === '4ps') window.SoulmetCharts.renderFourPs();
+      if (key === 'vc') {
+        window.SoulmetCharts.renderValueChainWaterfall('shopee');
+        const vcBtns = Array.from(fwContent.querySelectorAll('.vc-btn'));
+        vcBtns.forEach(btn => btn.addEventListener('click', () => {
+          window.SoulmetCharts.renderValueChainWaterfall(btn.dataset.vc);
+          vcBtns.forEach(x => {
+            x.className = x.dataset.vc === btn.dataset.vc
+              ? 'vc-btn px-3 py-1.5 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium'
+              : 'vc-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]';
+          });
+        }));
+      }
+      if (key === 'swot') window.SoulmetCharts.renderSwotScatter();
     }
     fwBtns.forEach(b => b.addEventListener('click', () => setFw(b.dataset.fw)));
     setFw('stp');
