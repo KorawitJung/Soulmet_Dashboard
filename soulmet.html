@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Brand Soulmet — Soulmet Market Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-[#b59c82]/30">
+  <div id="readProgress" class="fixed top-0 left-0 h-[2.5px] bg-[#6e5236] z-50 transition-all duration-100" style="width: 0%;"></div>
+  <canvas id="three-bg" aria-hidden="true"></canvas>
+
+  <!-- 3-Page Persistent Navigation Header -->
+  <header class="sticky top-0 z-40 bg-[#f7f4ee]/92 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-3 shrink-0">
+        <span class="font-editorial text-2xl font-semibold tracking-tight text-[#1c1916]">Soulmet.</span>
+        <span class="hidden md:inline text-xs text-[var(--muted)] border-l border-[var(--border)] pl-3">SME Fragrance Intelligence</span>
+      </a>
+
+      <nav class="hidden md:flex flex-wrap items-center gap-1.5 text-xs" aria-label="3-Page Navigation">
+        <a href="./index.html" class="px-3.5 py-2 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)] hover:text-[#1c1916] transition">1. Thailand Market</a>
+        <a href="./soulmet.html" class="px-3.5 py-2 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium" aria-current="page">2. Brand Soulmet</a>
+        <a href="./comparison.html" class="px-3.5 py-2 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)] hover:text-[#1c1916] transition">3. Soulmet vs. Market</a>
+      </nav>
+
+      <button id="motionBtn" class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-xs text-[var(--muted)] hover:text-[#1c1916] transition" aria-pressed="true">3D Motion: ON</button>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 md:pb-20">
+
+    <!-- PAGE 2 HERO -->
+    <section class="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-3 py-1 rounded-full bg-[#efeae0] text-[#6e5236] font-semibold">PAGE 02 / 03 · BRAND AUDIT</span>
+          <span class="px-2.5 py-0.5 rounded-full badge-verified font-medium">Audited from @soulmet.studio</span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.16]">
+          Soulmet.bkk (@soulmet.studio)<br/>
+          <span class="text-[#6e5236] italic font-medium">"Where you MET your soul"</span>
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+          แบรนด์เครื่องหอมไทยแนว Minimal / Warm-neutral / Editorial ใช้โทนสีครีม ขาวนวล เบจ ไม้ และขวดแก้วฝ้า/ขวดสีชา ผสมผสานภาพไลฟ์สไตล์อบอุ่นเข้ากับสินค้า 4 ไลน์หลักในราคาจับต้องได้ (฿290–฿390)
+        </p>
+
+        <!-- Observed Baseline KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 tabular-nums">
+          <div class="editorial-surface rounded-2xl p-4">
+            <div class="text-xs text-[var(--muted)]">Followers / Following</div>
+            <div class="font-editorial text-2xl font-bold mt-0.5">88 / 18</div>
+            <div class="text-xs text-[var(--muted)]">Instagram Public</div>
+          </div>
+          <div class="editorial-surface rounded-2xl p-4">
+            <div class="text-xs text-[var(--muted)]">Total Posts</div>
+            <div class="font-editorial text-2xl font-bold mt-0.5">34</div>
+            <div class="text-xs text-[#b42318]">ล่าสุด 31 ม.ค. 2025</div>
+          </div>
+          <div class="editorial-surface rounded-2xl p-4">
+            <div class="text-xs text-[var(--muted)]">Content Mix (15 ล่าสุด)</div>
+            <div class="font-editorial text-2xl font-bold mt-0.5">14 / 1 / 0</div>
+            <div class="text-xs text-[var(--muted)]">นิ่ง / Reel / Carousel</div>
+          </div>
+          <div class="editorial-surface rounded-2xl p-4">
+            <div class="text-xs text-[var(--muted)]">ช่วงราคาปัจจุบัน</div>
+            <div class="font-editorial text-2xl font-bold text-[#6e5236] mt-0.5">฿290–฿390</div>
+            <div class="text-xs text-[var(--muted)]">4 ไลน์สินค้า</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <figure class="editorial-surface rounded-3xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] bg-[#eae3d7] overflow-hidden">
+            <img src="./assets/soulmet-good-prayer-nb.jpg" alt="Soulmet Good Prayer real candle enhanced with Nano Banana" class="w-full h-full object-cover object-center" />
+          </div>
+          <figcaption class="px-5 py-3.5 text-xs bg-[#fffdf9] flex justify-between items-center">
+            <span class="font-medium text-[#1c1916]">Real Good Prayer Jar · Enhanced</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#efeae0] text-[#6e5236] font-medium">Nano Banana</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CURRENT 4 PRODUCT LINES -->
+    <section class="pt-12 pb-6 border-t border-[var(--border)] space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div class="space-y-1">
+          <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">01 · Product Portfolio</div>
+          <h2 class="font-editorial text-3xl font-semibold">โครงสร้างสินค้าทั้ง 4 ไลน์และราคาต่อหน่วยปัจจุบัน</h2>
+        </div>
+        <a href="https://www.instagram.com/soulmet.studio/" target="_blank" rel="noopener" class="text-xs underline text-[#6e5236] hover:text-[#1c1916]">ดูโปรไฟล์จริง @soulmet.studio ↗</a>
+      </div>
+
+      <div class="editorial-surface rounded-2xl overflow-x-auto shadow-sm">
+        <table class="w-full text-left text-xs border-collapse min-w-[700px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] bg-[#efeae0]/80 text-[#1c1916]">
+              <th class="p-4 font-semibold">ไลน์สินค้า (SKU Line)</th>
+              <th class="p-4 font-semibold">ขนาด</th>
+              <th class="p-4 font-semibold">ราคาขาย</th>
+              <th class="p-4 font-semibold">ราคาต่อ ml</th>
+              <th class="p-4 font-semibold">กลิ่นที่วางขาย</th>
+              <th class="p-4 font-semibold">บทบาทเชิงกลยุทธ์</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)] text-[var(--muted)] tabular-nums">
+            <tr>
+              <td class="p-4 font-semibold text-[#1c1916]">Basic Line Room Diffuser</td>
+              <td class="p-4">50 ml</td>
+              <td class="p-4 font-semibold text-[#1c1916]">฿290</td>
+              <td class="p-4 font-medium">฿5.80 / ml</td>
+              <td class="p-4">01 That's Last First Kiss (ดอกไม้ซัมเมอร์), 02 Save the Date (หวาน)</td>
+              <td class="p-4">สินค้าดึงลูกค้าใหม่ (Entry Trial)</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold text-[#1c1916]">Basic Line Room Spray</td>
+              <td class="p-4">150 ml</td>
+              <td class="p-4 font-semibold text-[#1c1916]">฿290</td>
+              <td class="p-4 font-medium">฿1.93 / ml</td>
+              <td class="p-4">01 That's Last First Kiss, 02 Save the Date</td>
+              <td class="p-4">Cross-sell ใช้คู่กับก้านไม้หอม</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold text-[#1c1916]">Diffuser Stone Edition</td>
+              <td class="p-4">เซตหิน+น้ำมัน</td>
+              <td class="p-4 font-semibold text-[#1c1916]">฿320</td>
+              <td class="p-4">ต่อเซต</td>
+              <td class="p-4">6 กลิ่น: 01 hymn for you, 02 warm-hearted, 03 bloody berries, 04 energy poison, 05 eden garden, 06 toasted</td>
+              <td class="p-4">จุดต่างด้านรูปแบบ (ใช้ในตู้เสื้อผ้า/โต๊ะทำงาน/รถ)</td>
+            </tr>
+            <tr class="bg-[#26533e]/8">
+              <td class="p-4 font-bold text-[#26533e]">Soywax Candle — Good Prayer</td>
+              <td class="p-4">120 ml</td>
+              <td class="p-4 font-bold text-[#26533e]">฿390</td>
+              <td class="p-4 font-medium">฿3.25 / ml</td>
+              <td class="p-4">น้ำอบไทย + กุหลาบ (จุดในบ้าน ห้องพระ หิ้งองค์เทพ)</td>
+              <td class="p-4 font-semibold text-[#1b3a2b]">Hero Differentiator (คู่แข่งตรงอย่าง Hanky House ไม่มี)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STRENGTHS VS CONVERSION BOTTLENECKS -->
+    <section class="pt-12 pb-6 border-t border-[var(--border)] space-y-5">
+      <div class="space-y-1">
+        <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">02 · Brand Diagnostic</div>
+        <h2 class="font-editorial text-3xl font-semibold">จุดแข็งที่ตรวจพบจริง vs. คอขวดที่ทำให้เสียยอดขาย</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+        <div class="editorial-surface rounded-2xl p-6 space-y-3 border-[#26533e]/30">
+          <div class="font-editorial text-xl font-semibold text-[#26533e]">จุดแข็งของ Soulmet (Verified Strengths)</div>
+          <ul class="space-y-2.5 text-[var(--muted)] list-disc pl-4">
+            <li><strong class="text-[#1c1916]">Product Differentiation ชัดเจน:</strong> เทียนหอม <strong>Good Prayer</strong> (น้ำอบไทย+กุหลาบ) และ <strong>Diffuser Stone</strong> 6 กลิ่น ช่วยให้ไม่ซ้ำกับร้านเทียนมินิมอลทั่วไป</li>
+            <li><strong class="text-[#1c1916]">Mood &amp; Tone คุมโทนได้ดี:</strong> ภาพถ่ายบนโต๊ะไม้ ตะกร้าสาน และฉากเทไขถั่วเหลืองสื่อความ Heart-made ได้อบอุ่นและพรีเมียมกว่าภาพสไตล์ป้ายลดราคา</li>
+            <li><strong class="text-[#1c1916]">ระบุราคาชัดในภาพ/แคปชัน:</strong> ช่วงราคา ฿290–฿390 ช่วยให้ลูกค้าตัดสินใจซื้อของขวัญได้ง่ายโดยไม่ต้องทักถามราคาทุกชิ้น</li>
+          </ul>
+        </div>
+
+        <div class="editorial-surface rounded-2xl p-6 space-y-3 border-[#b42318]/30">
+          <div class="font-editorial text-xl font-semibold text-[#b42318]">คอขวดปัจจุบัน (Observed Bottlenecks)</div>
+          <ul class="space-y-2.5 text-[var(--muted)] list-disc pl-4">
+            <li><strong class="text-[#1c1916]">ไม่มีลิงก์สั่งซื้อใน Bio:</strong> มีเพียงข้อความ Line : @soulmet.bkk และ DM for order ทำให้ลูกค้าต้องจำชื่อไปพิมพ์ค้นหาเอง</li>
+            <li><strong class="text-[#1c1916]">ไม่มี Pinned Posts และ Story Highlights:</strong> ลูกค้าใหม่ไม่เห็นแคตตาล็อกรวมหรือวิธีเลือกกลิ่นในหน้าแรก</li>
+            <li><strong class="text-[#1c1916]">สัดส่วนวิดีโอต่ำมาก:</strong> 14 จาก 15 โพสต์ล่าสุดเป็นภาพนิ่ง (1 Reel, 0 Carousel) ยอดไลก์เฉลี่ย 1–9 ไลก์ และ 0 คอมเมนต์</li>
+            <li><strong class="text-[#1c1916]">ความต่อเนื่องของร้าน:</strong> โพสต์ล่าสุดหยุดที่ 31 ม.ค. 2025 ทำให้ลูกค้าไม่มั่นใจว่าร้านยังเปิดรับออเดอร์หรือไม่</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: REAL SOULMET PRODUCTS & NANO BANANA CAMPAIGN ENHANCEMENTS -->
+    <section class="pt-12 pb-6 border-t border-[var(--border)] space-y-6">
+      <div class="space-y-1">
+        <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">03 · Real Soulmet Products &amp; Nano Banana Upgrade</div>
+        <h2 class="font-editorial text-3xl font-semibold">ภาพสินค้าจริงจาก @soulmet.studio เทียบกับเวอร์ชันปรับแต่งด้วย Nano Banana</h2>
+        <p class="text-xs text-[var(--muted)]">คงขวดและฉลากจริงของ Soulmet ครบทุกจุด พร้อมยกระดับแสงและพื้นหลังให้พร้อมทำแคมเปญในระดับราคา ฿590–฿890</p>
+      </div>
+
+      <!-- After: Nano Banana Enhanced Real Products -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+        <figure class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-[#eae3d7]"><img src="./assets/soulmet-good-prayer-nb.jpg" alt="Soulmet Good Prayer Candle enhanced with Nano Banana" class="w-full h-full object-cover" /></div>
+          <figcaption class="p-4 space-y-1 bg-[#fffdf9] flex-1">
+            <span class="px-2 py-0.5 rounded-full badge-verified text-[11px] font-medium">Nano Banana · Real Product</span>
+            <div class="font-semibold text-[#1c1916] pt-1">Good Prayer Soywax Candle (120 ml)</div>
+            <p class="text-[var(--muted)]">ปรับจากภาพจริง (08_DBVeyodSxuX) ตัดฉากตะกร้าและผ้าขนหนูออก วางบนหินทราเวอร์ทีนพร้อมแสงเช้า</p>
+          </figcaption>
+        </figure>
+        <figure class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-[#eae3d7]"><img src="./assets/soulmet-diffuser-suite-nb.jpg" alt="Soulmet Diffuser and Stone Edition enhanced with Nano Banana" class="w-full h-full object-cover" /></div>
+          <figcaption class="p-4 space-y-1 bg-[#fffdf9] flex-1">
+            <span class="px-2 py-0.5 rounded-full badge-verified text-[11px] font-medium">Nano Banana · Real Product Pair</span>
+            <div class="font-semibold text-[#1c1916] pt-1">Basic Diffuser + Stone Edition</div>
+            <p class="text-[var(--muted)]">รวมขวดจริง That's Last First Kiss (50ml) คู่ Energy Poison และหินกระจายกลิ่นในโทน Editorial เดียวกัน</p>
+          </figcaption>
+        </figure>
+        <figure class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] bg-[#eae3d7]"><img src="./assets/soulmet-giftset.jpg" alt="Soulmet Good Prayer Gift Box Concept" class="w-full h-full object-cover" /></div>
+          <figcaption class="p-4 space-y-1 bg-[#fffdf9] flex-1">
+            <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px] font-medium">Nano Banana · Next SKU Concept</span>
+            <div class="font-semibold text-[#1c1916] pt-1">Good Prayer Gift Box (฿690–฿890)</div>
+            <p class="text-[var(--muted)]">ต้นแบบกล่องผ้าลินินแข็งพร้อม Refill 100ml และกรรไกรตัดไส้เทียน สำหรับอัปเกรดเข้า Tier 3</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Original Real IG Product Photos (Before) -->
+      <div class="space-y-3 pt-2">
+        <div class="text-xs font-semibold text-[var(--muted)]">ภาพต้นฉบับสินค้าจริงทั้ง 4 ไลน์จาก IG @soulmet.studio (Before):</div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <figure class="editorial-surface rounded-xl overflow-hidden">
+            <div class="aspect-square bg-[#eae3d7]"><img src="./assets/soulmet-products/02_DFXBa4qSVt0.jpg" alt="Original Soulmet Reed Diffuser 50ml" class="w-full h-full object-cover" /></div>
+            <figcaption class="p-2.5 bg-[#fffdf9] text-[var(--muted)] truncate">Reed Diffuser 50ml (฿290)</figcaption>
+          </figure>
+          <figure class="editorial-surface rounded-xl overflow-hidden">
+            <div class="aspect-square bg-[#eae3d7]"><img src="./assets/soulmet-products/11_DA-QVefyrq0.jpg" alt="Original Soulmet Room Spray 150ml" class="w-full h-full object-cover" /></div>
+            <figcaption class="p-2.5 bg-[#fffdf9] text-[var(--muted)] truncate">Room Spray 150ml (฿290)</figcaption>
+          </figure>
+          <figure class="editorial-surface rounded-xl overflow-hidden">
+            <div class="aspect-square bg-[#eae3d7]"><img src="./assets/soulmet-products/04_DDtL5Thy9Di.jpg" alt="Original Soulmet Stone Diffuser" class="w-full h-full object-cover" /></div>
+            <figcaption class="p-2.5 bg-[#fffdf9] text-[var(--muted)] truncate">Stone Diffuser Set (฿320)</figcaption>
+          </figure>
+          <figure class="editorial-surface rounded-xl overflow-hidden">
+            <div class="aspect-square bg-[#eae3d7]"><img src="./assets/soulmet-products/08_DBVeyodSxuX.jpg" alt="Original Soulmet Good Prayer Candle" class="w-full h-full object-cover" /></div>
+            <figcaption class="p-2.5 bg-[#fffdf9] text-[var(--muted)] truncate">Good Prayer Candle (฿390)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MISSING INTERNAL DATA CHECKLIST -->
+    <section class="pt-12 pb-6 border-t border-[var(--border)] space-y-5">
+      <div class="editorial-surface rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs uppercase tracking-[0.18em] text-[#6e5236] font-semibold">04 · Data Gaps to Complete</div>
+            <h2 class="font-editorial text-2xl font-semibold mt-1">รายการข้อมูลดิบภายในที่ต้องเติมจากฝั่งแบรนด์ Soulmet</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full badge-assumption text-xs font-medium">Pending Brand Input</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)]">
+            <div class="font-semibold text-[#1c1916]">1. COGS จริงต่อ SKU</div>
+            <p class="text-[var(--muted)] mt-1">ต้นทุนหัวน้ำหอม ขวด ฉลาก กล่อง และค่าแรงผลิตต่อชิ้นของทั้ง 4 ไลน์</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)]">
+            <div class="font-semibold text-[#1c1916]">2. กำลังผลิต &amp; MOQ</div>
+            <p class="text-[var(--muted)] mt-1">ผลิตเองในบ้าน (In-house) หรือจ้าง OEM และกำลังผลิตสูงสุดต่อเดือน</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)]">
+            <div class="font-semibold text-[#1c1916]">3. ยอดขาย &amp; Reorder Rate</div>
+            <p class="text-[var(--muted)] mt-1">กลิ่นที่ขายดีที่สุด อัตราการซื้อซ้ำ และสัดส่วนลูกค้าซื้อใช้เอง vs ซื้อเป็นของขวัญ</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)]">
+            <div class="font-semibold text-[#1c1916]">4. เอกสารความปลอดภัย</div>
+            <p class="text-[var(--muted)] mt-1">INCI List, IFRA 51st Certificate และค่า Flash Point ใน SDS/MSDS สำหรับส่งออก</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4">
+        <a href="./index.html" class="px-5 py-2.5 rounded-full border border-[var(--border)] bg-[#fffdf9] text-xs font-medium hover:bg-[#efeae0] transition">← ย้อนกลับ: หน้า 1 Thailand Market</a>
+        <a href="./comparison.html" class="px-6 py-3 rounded-full bg-[#1c1916] text-[#f7f4ee] text-xs font-medium hover:bg-[#332e29] transition">ถัดไป: หน้า 3 — เปรียบเทียบ Soulmet vs. Market →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Thumb-Friendly Bottom Tab Bar -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#fffdf9]/95 backdrop-blur-md border-t border-[var(--border)] mobile-tab-bar" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-3 text-center text-xs pt-2 px-2 gap-1">
+      <a href="./index.html" class="py-2.5 rounded-xl text-[var(--muted)]">1. Market</a>
+      <a href="./soulmet.html" class="py-2.5 rounded-xl bg-[#1c1916] text-[#f7f4ee] font-semibold" aria-current="page">2. Soulmet</a>
+      <a href="./comparison.html" class="py-2.5 rounded-xl text-[var(--muted)]">3. Compare</a>
+    </div>
+  </nav>
+
+  <script src="./assets/three-bg.js"></script>
+</body>
+</html>
