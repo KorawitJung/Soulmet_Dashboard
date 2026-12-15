@@ -98,19 +98,22 @@
     }
   }
 
-  // 2. STP & Competitive 2D Bubble Positioning Map
+  // 2. STP & Competitive 2D Bubble Positioning Map (driven by 100-brand tier counts when available)
   function renderBubbleMap(canvasId) {
+    const sum = window.getBrandsSummary ? window.getBrandsSummary() : null;
+    const t = sum ? sum.byTier : { Mass: 8, 'Entry SME': 9, 'Mid / Modern Trade': 24, Niche: 13, Luxury: 46 };
     makeChart(canvasId, {
       type: 'bubble',
       data: {
         datasets: [
           {
-            label: 'Buyer Segments (Estimated Opportunity)',
+            label: `Market Tier Density (100 Brands in TH)`,
             data: [
-              { x: 200, y: 2.5, r: 16, name: 'Segment 1: Mass Functional (<฿250)' },
-              { x: 340, y: 5.0, r: 18, name: 'Segment 2: Entry SME & Gen-Z (฿250–390)' },
-              { x: 740, y: 7.8, r: 24, name: 'Segment 3: Aesthetic Condo & Gifting (Target White Space ฿590–890)' },
-              { x: 2400, y: 9.2, r: 15, name: 'Segment 4: Luxury Wellness & Tourists (฿2,100+)' },
+              { x: 180, y: 3.0, r: 12 + t.Mass * 0.4, name: `Tier 1: Mass (${t.Mass} แบรนด์ · <฿250)` },
+              { x: 340, y: 5.2, r: 12 + t['Entry SME'] * 0.4, name: `Tier 2: Entry SME (${t['Entry SME']} แบรนด์ · ฿250–390)` },
+              { x: 760, y: 7.4, r: 14 + t['Mid / Modern Trade'] * 0.45, name: `Tier 3: Mid / Modern Trade (${t['Mid / Modern Trade']} แบรนด์ · Target White Space ฿590–890)` },
+              { x: 1650, y: 8.4, r: 12 + t.Niche * 0.45, name: `Tier 4: Niche (${t.Niche} แบรนด์ · ฿1,400–2,000)` },
+              { x: 2700, y: 9.4, r: 14 + Math.min(26, t.Luxury * 0.35), name: `Tier 5: Luxury (${t.Luxury} แบรนด์ · ฿2,100+ แออัดสูง)` },
             ],
             backgroundColor: 'rgba(181, 156, 130, 0.28)',
             borderColor: 'rgba(110, 82, 54, 0.5)',
@@ -252,6 +255,17 @@
     const s3 = s2 - oem;
     const s4 = s3 - chan.cost;
     const net = s4 - mkt;
+
+    const strip = document.getElementById('vcSummaryStrip');
+    if (strip) {
+      const pct = ((net / retail) * 100).toFixed(1);
+      strip.innerHTML = `
+        <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">COGS รวม (หัวน้ำหอม+ขวด+OEM)</div><div class="font-bold text-[#1c1916]">฿${frag + pack + oem} (${(((frag + pack + oem) / retail) * 100).toFixed(1)}%)</div></div>
+        <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">Channel GP &amp; ขนส่ง</div><div class="font-bold text-[#6e5236]">-฿${chan.cost} (${((chan.cost / retail) * 100).toFixed(1)}%)</div></div>
+        <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">งบ Ads / KOL (15%)</div><div class="font-bold text-[#1c1916]">-฿${mkt} (15.0%)</div></div>
+        <div class="p-3 rounded-xl ${net >= 140 ? 'bg-[#26533e]/10 border-[#26533e]/30 text-[#1b3a2b]' : 'bg-[#b42318]/10 border-[#b42318]/30 text-[#b42318]'} border"><div class="text-[11px]">Net Contribution Margin</div><div class="font-bold text-sm">฿${net} (${pct}%)</div></div>
+      `;
+    }
 
     makeChart('valueChainChart', {
       type: 'bar',
