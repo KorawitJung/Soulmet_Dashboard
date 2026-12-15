@@ -176,7 +176,13 @@
     makeChart('porterRadarChart', {
       type: 'radar',
       data: {
-        labels: ['Rivalry (คู่แข่งเดิม)', 'New Entrants (รายใหม่)', 'Buyer Power (อำนาจผู้ซื้อ)', 'Substitutes (สินค้าทดแทน)', 'Supplier Power (ซัพพลายเออร์)'],
+        labels: [
+          ['Rivalry', '(คู่แข่งเดิม)'],
+          ['New Entrants', '(รายใหม่)'],
+          ['Buyer Power', '(อำนาจผู้ซื้อ)'],
+          ['Substitutes', '(สินค้าทดแทน)'],
+          ['Supplier Power', '(ซัพพลายเออร์)'],
+        ],
         datasets: [{
           label: 'ระดับแรงกดดันอุตสาหกรรม (1–5)',
           data: [4.5, 4.5, 4.0, 3.5, 2.5],
@@ -190,6 +196,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 18, right: 18, top: 8, bottom: 8 } },
         plugins: { legend: { position: 'bottom' } },
         scales: {
           r: {
