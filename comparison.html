@@ -261,15 +261,25 @@
         <h2 class="font-editorial text-3xl font-semibold">ช่องว่างราคาเป้าหมาย ฿590–฿890 สำหรับ Soulmet</h2>
       </div>
 
-      <div class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div id="compareBubbleCard" class="editorial-surface rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <div class="font-semibold text-sm text-[#1c1916]">2D Perceptual &amp; Segment Bubble Map (ความหนาแน่น 100 แบรนด์ + 5 Verified Benchmarks)</div>
-            <p class="text-xs text-[var(--muted)]">พื้นที่ฟองแปรผันตรงตามจำนวนแบรนด์ (Area ∝ N) · แกน X = ราคากลางแบบสเกลลอการิทึม (฿100–฿10,000) · แกน Y = คะแนน Editorial จริงจากฐานข้อมูล</p>
+            <div class="font-semibold text-sm text-[#1c1916]">2D Perceptual &amp; Segment Bubble Map (แสดงจริงครบทั้ง 100 แบรนด์ + ฟองความหนาแน่น 5 Tier)</div>
+            <p class="bubble-status-text text-xs text-[var(--muted)]">กำลังแสดง 100 แบรนด์จริงบนกราฟ (+ เป้าหมาย Soulmet ฿690) · ชี้หรือแตะที่จุดใดก็ได้เพื่อดูชื่อและราคา</p>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full badge-verified text-xs font-medium">100-Brand Empirical Map</span>
+          <span class="px-2.5 py-0.5 rounded-full badge-verified text-xs font-medium">100 Real Brands Plotted</span>
         </div>
-        <div class="relative h-[350px] sm:h-[420px] w-full">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap gap-1">
+            <button type="button" class="bubble-filter-btn px-2.5 py-1 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium" data-bfilter="all">ทั้งหมด (100)</button>
+            <button type="button" class="bubble-filter-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)] hover:text-[#1c1916]" data-bfilter="home">Home / Both (70)</button>
+            <button type="button" class="bubble-filter-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)] hover:text-[#1c1916]" data-bfilter="Thai">Thai (53)</button>
+            <button type="button" class="bubble-filter-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)] hover:text-[#1c1916]" data-bfilter="Global">Global (41)</button>
+            <button type="button" class="bubble-filter-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)] hover:text-[#1c1916]" data-bfilter="Asia">Asia (6)</button>
+          </div>
+          <button type="button" class="bubble-density-btn px-2.5 py-1 rounded-full bg-[#efeae0] text-[#6e5236] border border-[#6e5236]/30 font-medium">ฟอง 5 Tier: ON</button>
+        </div>
+        <div class="relative h-[380px] sm:h-[450px] w-full">
           <canvas id="compareBubbleChart"></canvas>
         </div>
       </div>

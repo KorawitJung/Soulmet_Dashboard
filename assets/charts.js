@@ -121,68 +121,199 @@
     ctx.restore();
   }
 
-  // 2. STP & Competitive 2D Bubble Positioning Map
-  // 100% computed from window.TH_BRANDS_DB:
-  // - X = actual median brand price per tier (log scale so ฿100 to ฿8,000+ stays legible without clipping)
-  // - Y = actual mean Editorial Score per tier
-  // - Bubble Area ∝ brand count (r = k * sqrt(count), zero distortion)
-  function renderBubbleMap(canvasId) {
-    const db = window.TH_BRANDS_DB || [];
-    const totalBrands = db.length || 100;
+  // 2. STP & Competitive 2D Perceptual & Segment Bubble Map — ALL 100 REAL BRANDS
+  // Dynamically plots every brand in window.TH_BRANDS_DB at its true midpoint price (Log X-axis ฿80–฿20,000, zero capping)
+  // x Editorial Score (Y-axis 2–10), layered over 5 area-proportional Tier Density Bubbles (Area ∝ N).
+  function renderBubbleMap(canvasId, opts = {}) {
+    const allDb = window.TH_BRANDS_DB || [];
+    const filter = opts.filter || 'all';
+    const showDensity = opts.showDensity !== false;
     const isNarrow = typeof window !== 'undefined' && window.innerWidth < 640;
-    const rScale = isNarrow ? 3.2 : 4.9;
+    const rScale = isNarrow ? 3.0 : 4.8;
 
-    const getEd = (name, fallback) => {
-      const found = db.find((b) => b.name === name);
-      return found ? found.editorial : fallback;
+    const matchesFilter = (b) => {
+      if (filter === 'all') return true;
+      if (filter === 'home') return b.category === 'Home Fragrance' || b.category === 'Both';
+      return b.origin === filter;
     };
 
-    const tierMeta = [
-      { key: 'Mass', short: 'Mass', mobileShort: 'Mass', rangeLabel: '<฿250', dx: 0, dySign: 1 },
-      { key: 'Entry SME', short: 'Entry SME', mobileShort: 'Entry', rangeLabel: '฿250–390', dx: 0, dySign: 1 },
-      { key: 'Mid / Modern Trade', short: 'Mid / Modern', mobileShort: 'Mid', rangeLabel: '฿400–1,290', dx: 20, dySign: 1 },
-      { key: 'Niche', short: 'Niche', mobileShort: 'Niche', rangeLabel: '฿1,400–2,000', dx: 18, dySign: 1 },
-      { key: 'Luxury', short: 'Luxury', mobileShort: 'Luxury', rangeLabel: '฿2,100+', inside: true },
-    ];
+    const filteredDb = allDb.filter(matchesFilter);
+    const totalShown = filteredDb.length;
 
-    const tierBubbles = tierMeta.map((tm) => {
-      const list = db.filter((b) => b.tier === tm.key);
-      const count = list.length;
-      const mids = list.map((b) => (b.priceMin + b.priceMax) / 2);
-      const medPrice = Math.round(calcMedian(mids));
-      const avgPrice = count ? Math.round(mids.reduce((a, b) => a + b, 0) / count) : 0;
-      const avgEd = count ? Number((list.reduce((a, b) => a + b.editorial, 0) / count).toFixed(1)) : 5;
-      const minP = count ? Math.min(...list.map((b) => b.priceMin)) : 0;
-      const maxP = count ? Math.max(...list.map((b) => b.priceMax)) : 0;
-      return {
-        x: medPrice || 150,
-        y: avgEd,
-        r: Number((rScale * Math.sqrt(Math.max(1, count))).toFixed(1)),
-        count,
-        avgPrice,
-        minP,
-        maxP,
-        short: tm.short,
-        mobileShort: tm.mobileShort,
-        inside: !!tm.inside,
-        dx: tm.dx || 0,
-        dySign: tm.dySign || 1,
-        name: `${tm.key} (${count} แบรนด์ · ${Math.round((count / totalBrands) * 100)}%)`,
-      };
+    const toBrandPoint = (b, r) => ({
+      x: Math.round((b.priceMin + b.priceMax) / 2),
+      y: b.editorial,
+      r,
+      brand: b,
     });
 
-    const benchmarkDots = [
-      { x: 690, y: getEd('Hanky House', 5.6), r: isNarrow ? 5 : 7, short: 'Hanky House', dx: -8, dy: 15, align: 'center', name: 'Hanky House (Verified โปร 150ml ฿690 · ไลน์เต็ม ฿249–1,290)' },
-      { x: 1490, y: getEd('Journal Boutique', 7.8), r: isNarrow ? 5 : 7, short: 'Journal', dx: -11, dy: 2, align: 'right', name: 'Journal Boutique (Verified Diffuser ฿1,490)' },
-      { x: 1600, y: getEd('Copenn', 9.2), r: isNarrow ? 5 : 7, short: 'Copenn', dx: -4, dy: -13, align: 'center', name: 'Copenn (Verified Diffuser 200ml ฿1,600)' },
-      { x: 1700, y: getEd('Karmakamet', 8.4), r: isNarrow ? 5 : 7, short: 'Karmakamet', dx: 11, dy: -2, align: 'left', name: 'Karmakamet (Verified Diffuser ฿1,450–1,950)' },
-      { x: 2690, y: getEd('PAÑPURI', 9.6), r: isNarrow ? 5.5 : 7.5, short: 'PAÑPURI', dx: 0, dy: -13, align: 'center', name: 'PAÑPURI (Verified Diffuser 100ml ฿2,690)' },
+    const tierMeta = [
+      { key: 'Mass', short: 'Mass', mobileShort: 'Mass', dySign: 1, dx: 0 },
+      { key: 'Entry SME', short: 'Entry SME', mobileShort: 'Entry', dySign: 1, dx: 0 },
+      { key: 'Mid / Modern Trade', short: 'Mid / Modern', mobileShort: 'Mid', dySign: 1, dx: 0 },
+      { key: 'Niche', short: 'Niche', mobileShort: 'Niche', dySign: 1, dx: 18 },
+      { key: 'Luxury', short: 'Luxury', mobileShort: 'Luxury', dySign: -1, dx: 0 },
     ];
 
+    const tierBubbles = tierMeta
+      .map((tm) => {
+        const list = filteredDb.filter((b) => b.tier === tm.key);
+        const count = list.length;
+        if (!count) return null;
+        const mids = list.map((b) => (b.priceMin + b.priceMax) / 2);
+        const medPrice = Math.round(calcMedian(mids));
+        const avgPrice = Math.round(mids.reduce((a, b) => a + b, 0) / count);
+        const avgEd = Number((list.reduce((a, b) => a + b.editorial, 0) / count).toFixed(1));
+        const minP = Math.min(...list.map((b) => b.priceMin));
+        const maxP = Math.max(...list.map((b) => b.priceMax));
+        return {
+          x: medPrice,
+          y: avgEd,
+          r: Number((rScale * Math.sqrt(count)).toFixed(1)),
+          count,
+          avgPrice,
+          minP,
+          maxP,
+          short: tm.short,
+          mobileShort: tm.mobileShort,
+          dySign: tm.dySign,
+          dx: tm.dx || 0,
+          isTierBubble: true,
+          name: `${tm.key} (${count} แบรนด์ · ${Math.round((count / Math.max(1, totalShown)) * 100)}%)`,
+        };
+      })
+      .filter(Boolean);
+
+    const benchLayout = {
+      'Hanky House': { short: 'Hanky House', dx: 0, dy: 14, align: 'center' },
+      Karmakamet: { short: 'Karmakamet', dx: 6, dy: -13, align: 'left' },
+      'Journal Boutique': { short: 'Journal', dx: -10, dy: 13, align: 'right' },
+      Copenn: { short: 'Copenn', dx: -10, dy: -11, align: 'right' },
+      'PAÑPURI': { short: 'PAÑPURI', dx: 0, dy: -13, align: 'center' },
+    };
+
+    const soulmetRecord = allDb.find((b) => b.highlight) || { name: 'Soulmet', origin: 'Thai', tier: 'Entry SME', priceMin: 290, priceMax: 390, category: 'Home Fragrance', editorial: 6.8, channels: 'IG (@soulmet.studio), Line OA', provenance: 'Verified' };
     const soulmetDots = [
-      { x: 340, y: getEd('Soulmet', 6.8), r: isNarrow ? 6 : 8, short: isNarrow ? 'Now' : 'Soulmet ตอนนี้ (฿340)', dx: 0, dy: isNarrow ? -12 : -14, align: 'center', name: 'Soulmet ปัจจุบัน (Verified ฿290–390 · เฉลี่ย ฿340)' },
-      { x: 690, y: 8.2, r: isNarrow ? 7 : 9, short: isNarrow ? 'Target ฿690' : 'Soulmet เป้าหมาย (฿690)', dx: 0, dy: isNarrow ? -13 : -15, align: 'center', name: 'Soulmet Target White Space (฿590–890 · Good Prayer Gift Box / 100ml)' },
+      {
+        x: Math.round((soulmetRecord.priceMin + soulmetRecord.priceMax) / 2),
+        y: soulmetRecord.editorial,
+        r: isNarrow ? 6 : 8,
+        short: isNarrow ? 'Now' : 'Soulmet ตอนนี้ (฿340)',
+        dx: 0,
+        dy: isNarrow ? -12 : -14,
+        align: 'center',
+        brand: soulmetRecord,
+        isSoulmet: true,
+      },
+      {
+        x: 690,
+        y: 8.2,
+        r: isNarrow ? 6.5 : 8.5,
+        short: isNarrow ? 'Target ฿690' : 'Soulmet เป้าหมาย (฿690)',
+        dx: 0,
+        dy: isNarrow ? -13 : -15,
+        align: 'center',
+        isTarget: true,
+        brand: {
+          name: 'Soulmet (Target White Space)',
+          origin: 'Thai',
+          tier: 'Target Mid-SME',
+          priceMin: 590,
+          priceMax: 890,
+          category: 'Home Fragrance',
+          editorial: 8.2,
+          channels: 'IG, Line OA, Shopee, TikTok Shop',
+          signature: 'Good Prayer Gift Box + Diffuser 100ml + Refill',
+          provenance: 'Target Plan',
+        },
+      },
     ];
+
+    const benchmarkDots = filteredDb
+      .filter((b) => b.provenance === 'Verified' && !b.highlight)
+      .map((b) => ({
+        ...toBrandPoint(b, isNarrow ? 5 : 6.8),
+        ...(benchLayout[b.name] || { short: b.name, dx: 0, dy: -12, align: 'center' }),
+      }));
+
+    const dotR = isNarrow ? 3.2 : 4.5;
+    const thaiOtherDots = filteredDb
+      .filter((b) => b.origin === 'Thai' && b.provenance !== 'Verified')
+      .map((b) => toBrandPoint(b, dotR));
+    const asiaDots = filteredDb
+      .filter((b) => b.origin === 'Asia')
+      .map((b) => toBrandPoint(b, dotR + 0.3));
+    const globalDots = filteredDb
+      .filter((b) => b.origin === 'Global')
+      .map((b) => toBrandPoint(b, dotR));
+
+    const datasets = [
+      {
+        label: isNarrow ? 'Soulmet (Now → Target)' : 'Soulmet (แบรนด์จริง ฿340 → เป้าหมาย ฿690)',
+        data: soulmetDots,
+        backgroundColor: 'rgba(38, 83, 62, 0.96)',
+        borderColor: '#fffdf9',
+        borderWidth: 2.2,
+        order: 1,
+        _role: 'soulmet',
+      },
+    ];
+    if (benchmarkDots.length) {
+      datasets.push({
+        label: isNarrow ? `5 แบรนด์เทียบ (${benchmarkDots.length})` : `5 แบรนด์เทียบหลัก Verified (${benchmarkDots.length})`,
+        data: benchmarkDots,
+        backgroundColor: 'rgba(28, 25, 22, 0.9)',
+        borderColor: '#fffdf9',
+        borderWidth: 1.8,
+        order: 2,
+        _role: 'benchmarks',
+      });
+    }
+    if (thaiOtherDots.length) {
+      datasets.push({
+        label: `Thai อื่นๆ (${thaiOtherDots.length})`,
+        data: thaiOtherDots,
+        backgroundColor: 'rgba(38, 83, 62, 0.56)',
+        borderColor: 'rgba(27, 58, 43, 0.85)',
+        borderWidth: 1,
+        order: 3,
+        _role: 'brands',
+      });
+    }
+    if (asiaDots.length) {
+      datasets.push({
+        label: `Asia KR/JP (${asiaDots.length})`,
+        data: asiaDots,
+        backgroundColor: 'rgba(194, 120, 35, 0.72)',
+        borderColor: 'rgba(133, 77, 14, 0.92)',
+        borderWidth: 1,
+        order: 3,
+        _role: 'brands',
+      });
+    }
+    if (globalDots.length) {
+      datasets.push({
+        label: `Global / Western (${globalDots.length})`,
+        data: globalDots,
+        backgroundColor: 'rgba(68, 64, 60, 0.5)',
+        borderColor: 'rgba(28, 25, 22, 0.78)',
+        borderWidth: 1,
+        order: 3,
+        _role: 'brands',
+      });
+    }
+
+    if (showDensity) {
+      datasets.push({
+        label: isNarrow ? 'ฟอง 5 Tier (Area ∝ N)' : `ฟองความหนาแน่น 5 Tier (พื้นที่ ∝ จำนวนแบรนด์ใน ${totalShown} ราย)`,
+        data: tierBubbles,
+        backgroundColor: 'rgba(181, 156, 130, 0.16)',
+        borderColor: 'rgba(110, 82, 54, 0.45)',
+        borderWidth: 1.4,
+        order: 10,
+        _role: 'density',
+      });
+    }
 
     const bubbleAnnotationPlugin = {
       id: 'bubbleAnnotationPlugin',
@@ -196,7 +327,7 @@
         const yBot = y.getPixelForValue(7.5);
         ctx.save();
         ctx.fillStyle = 'rgba(38, 83, 62, 0.08)';
-        ctx.strokeStyle = 'rgba(38, 83, 62, 0.45)';
+        ctx.strokeStyle = 'rgba(38, 83, 62, 0.48)';
         ctx.lineWidth = 1.25;
         ctx.setLineDash([4, 4]);
         ctx.fillRect(x1, yTop, x2 - x1, yBot - yTop);
@@ -206,7 +337,7 @@
           ctx.font = '600 9.5px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif';
           ctx.fillStyle = '#1b3a2b';
           ctx.textAlign = 'center';
-          ctx.fillText('White Space', (x1 + x2) / 2, yTop - 8);
+          ctx.fillText('White Space (฿590–890)', (x1 + x2) / 2, yTop - 8);
         }
         ctx.restore();
       },
@@ -215,15 +346,15 @@
         const small = chartArea.width < 460;
         const lblFont = small
           ? '600 8.5px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif'
-          : '600 10.5px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif';
+          : '600 10px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif';
 
         // Dashed upgrade arrow from Soulmet Now -> Soulmet Target
-        const sMeta = chart.getDatasetMeta(2);
-        if (sMeta && sMeta.data && sMeta.data.length === 2) {
+        const sMeta = chart.getDatasetMeta(0);
+        if (sMeta && !sMeta.hidden && sMeta.data && sMeta.data.length === 2) {
           const p0 = sMeta.data[0].getProps(['x', 'y'], true);
           const p1 = sMeta.data[1].getProps(['x', 'y'], true);
           const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x);
-          const padEnd = small ? 9 : 12;
+          const padEnd = small ? 9 : 11;
           const ex = p1.x - Math.cos(angle) * padEnd;
           const ey = p1.y - Math.sin(angle) * padEnd;
           ctx.save();
@@ -245,32 +376,36 @@
           ctx.restore();
         }
 
-        // Labels for Tier Bubbles
-        const tMeta = chart.getDatasetMeta(0);
-        if (tMeta && !tMeta.hidden) {
-          tMeta.data.forEach((pt, idx) => {
-            const d = tierBubbles[idx];
-            const pos = pt.getProps(['x', 'y'], true);
-            if (d.inside) {
-              drawLabel(ctx, small ? d.mobileShort : d.short, pos.x, pos.y - 5, { font: lblFont, color: '#5c4228' });
-              drawLabel(ctx, small ? `(${d.count})` : `${d.count} แบรนด์`, pos.x, pos.y + 7, { font: small ? '600 8.5px "Plus Jakarta Sans", sans-serif' : '500 9.5px "IBM Plex Sans Thai", sans-serif', color: '#5c4228' });
-            } else {
+        // Labels for Tier Density Bubbles (when enabled and visible)
+        const dIdx = datasets.findIndex((ds) => ds._role === 'density');
+        if (dIdx >= 0) {
+          const tMeta = chart.getDatasetMeta(dIdx);
+          if (tMeta && !tMeta.hidden) {
+            tMeta.data.forEach((pt, idx) => {
+              const d = tierBubbles[idx];
+              const pos = pt.getProps(['x', 'y'], true);
               const txt = small ? `${d.mobileShort}(${d.count})` : `${d.short} (${d.count})`;
-              const xOff = small ? 0 : d.dx;
-              const yOff = d.dySign * (d.r + (small ? 9 : 11));
-              drawLabel(ctx, txt, pos.x + xOff, pos.y + yOff, { font: lblFont, color: '#5c4228' });
-            }
-          });
+              const xOff = small ? 0 : (d.dx || 0);
+              const yOff = d.dySign === -1 ? -(d.r + 10) : d.r + 10;
+              drawLabel(ctx, txt, pos.x + xOff, pos.y + yOff, {
+                font: small ? '600 8px "Plus Jakarta Sans", sans-serif' : '600 9.5px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif',
+                color: '#6e5236',
+              });
+            });
+          }
         }
 
-        // Labels for 5 Verified Benchmarks (desktop/tablet directly on canvas; mobile uses tap tooltips to avoid overlap)
-        const bMeta = chart.getDatasetMeta(1);
-        if (!small && bMeta && !bMeta.hidden) {
-          bMeta.data.forEach((pt, idx) => {
-            const d = benchmarkDots[idx];
-            const pos = pt.getProps(['x', 'y'], true);
-            drawLabel(ctx, d.short, pos.x + d.dx, pos.y + d.dy, { font: lblFont, align: d.align, color: C.ink });
-          });
+        // Labels for 5 Verified Benchmarks (desktop/tablet)
+        const bIdx = datasets.findIndex((ds) => ds._role === 'benchmarks');
+        if (!small && bIdx >= 0) {
+          const bMeta = chart.getDatasetMeta(bIdx);
+          if (bMeta && !bMeta.hidden) {
+            bMeta.data.forEach((pt, idx) => {
+              const d = benchmarkDots[idx];
+              const pos = pt.getProps(['x', 'y'], true);
+              drawLabel(ctx, d.short, pos.x + d.dx, pos.y + d.dy, { font: lblFont, align: d.align, color: C.ink });
+            });
+          }
         }
 
         // Labels for Soulmet Now & Target
@@ -278,7 +413,11 @@
           sMeta.data.forEach((pt, idx) => {
             const d = soulmetDots[idx];
             const pos = pt.getProps(['x', 'y'], true);
-            drawLabel(ctx, d.short, pos.x + d.dx, pos.y + d.dy, { font: small ? '700 9px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif' : '700 11px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif', align: d.align, color: C.sage });
+            drawLabel(ctx, d.short, pos.x + d.dx, pos.y + d.dy, {
+              font: small ? '700 9px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif' : '700 10.5px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif',
+              align: d.align,
+              color: C.sage,
+            });
           });
         }
       },
@@ -287,51 +426,32 @@
     makeChart(canvasId, {
       type: 'bubble',
       plugins: [bubbleAnnotationPlugin],
-      data: {
-        datasets: [
-          {
-            label: isNarrow
-              ? `${totalBrands} แบรนด์ (พื้นที่ ∝ จำนวน)`
-              : `ความหนาแน่น ${totalBrands} แบรนด์ในไทย (พื้นที่ฟอง ∝ จำนวนแบรนด์ · ค่า Median ราคา × ค่าเฉลี่ย Editorial)`,
-            data: tierBubbles,
-            backgroundColor: 'rgba(181, 156, 130, 0.28)',
-            borderColor: 'rgba(110, 82, 54, 0.6)',
-            borderWidth: 1.5,
-          },
-          {
-            label: isNarrow ? '5 แบรนด์เทียบ (แตะจุดดูชื่อ)' : '5 แบรนด์เปรียบเทียบหลัก (Verified ราคาหน้าร้าน)',
-            data: benchmarkDots,
-            backgroundColor: 'rgba(28, 25, 22, 0.85)',
-            borderColor: '#fffdf9',
-            borderWidth: 2,
-          },
-          {
-            label: isNarrow ? 'Soulmet (Now → Target)' : 'Soulmet (ปัจจุบัน → เป้าหมาย ฿590–890)',
-            data: soulmetDots,
-            backgroundColor: 'rgba(38, 83, 62, 0.94)',
-            borderColor: '#fffdf9',
-            borderWidth: 2.5,
-          },
-        ],
-      },
+      data: { datasets },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { top: 16, right: isNarrow ? 10 : 18, left: 4, bottom: 4 } },
+        interaction: { mode: 'point', intersect: true },
+        layout: { padding: { top: 18, right: isNarrow ? 8 : 16, left: 4, bottom: 4 } },
         plugins: {
-          legend: { position: 'bottom', labels: { boxWidth: 10, padding: isNarrow ? 8 : 12, font: { size: isNarrow ? 10 : 11 } } },
+          legend: { position: 'bottom', labels: { boxWidth: 10, padding: isNarrow ? 7 : 10, font: { size: isNarrow ? 9.5 : 10.5 } } },
           tooltip: {
             callbacks: {
               label: (ctx) => {
                 const raw = ctx.raw;
-                if (ctx.datasetIndex === 0) {
+                if (raw.isTierBubble) {
                   return [
-                    `${raw.name}`,
+                    `กลุ่ม ${raw.name}`,
                     `ราคากลาง (Median): ฿${raw.x.toLocaleString()} · เฉลี่ย: ฿${raw.avgPrice.toLocaleString()} (ช่วง ฿${raw.minP.toLocaleString()}–฿${raw.maxP.toLocaleString()})`,
                     `Editorial เฉลี่ย: ${raw.y}/10`,
                   ];
                 }
-                return `${raw.name} | ราคา ฿${raw.x.toLocaleString()} | Editorial ${raw.y}/10`;
+                const b = raw.brand;
+                if (!b) return '';
+                return [
+                  `${b.name} (${b.origin} · ${b.tier} · ${b.category})`,
+                  `ราคา ฿${b.priceMin.toLocaleString()}–฿${b.priceMax.toLocaleString()} (กึ่งกลาง ฿${raw.x.toLocaleString()}) · Editorial ${b.editorial}/10 · ${b.provenance}`,
+                  `ช่องทาง: ${b.channels}`,
+                ];
               },
             },
           },
@@ -339,17 +459,17 @@
         scales: {
           x: {
             type: 'logarithmic',
-            min: 100,
-            max: isNarrow ? 12000 : 10000,
+            min: 80,
+            max: 20000,
             afterBuildTicks: (axis) => {
-              const vals = isNarrow ? [100, 300, 1000, 3000, 8000] : [100, 250, 500, 1000, 2000, 4000, 8000];
+              const vals = isNarrow ? [100, 300, 1000, 3000, 15000] : [100, 250, 500, 1000, 2500, 6000, 15000];
               axis.ticks = vals.map((v) => ({ value: v }));
             },
             title: {
               display: true,
               text: isNarrow
-                ? 'ราคาขายปลีก (THB · Log Scale)'
-                : 'ราคาขายปลีก (THB · สเกลลอการิทึมเพื่อแสดงครบตั้งแต่ Mass ฿139 ถึง Luxury ฿6,000+)',
+                ? 'ราคาเฉลี่ยต่อแบรนด์ (THB · Log Scale · ไม่ตัดเพดาน)'
+                : 'ราคาเฉลี่ยจริงต่อแบรนด์ (THB · สเกลลอการิทึม ฿80–฿20,000 แสดงครบทั้ง 100 แบรนด์โดยไม่ตัดเพดาน)',
             },
             grid: { color: C.grid },
             ticks: { callback: (v) => `฿${Number(v).toLocaleString()}`, font: { size: isNarrow ? 9.5 : 11 } },
@@ -364,6 +484,54 @@
         },
       },
     });
+  }
+
+  // Bind interactive filter pills + density toggle for any Bubble Map card
+  function bindBubbleControls(rootEl, canvasId) {
+    if (!rootEl) return;
+    let activeFilter = 'all';
+    let showDensity = true;
+    const filterBtns = Array.from(rootEl.querySelectorAll('.bubble-filter-btn'));
+    const densityBtn = rootEl.querySelector('.bubble-density-btn');
+    const statusEl = rootEl.querySelector('.bubble-status-text');
+
+    function redraw() {
+      renderBubbleMap(canvasId, { filter: activeFilter, showDensity });
+      if (statusEl) {
+        const db = window.TH_BRANDS_DB || [];
+        const cnt = db.filter((b) => {
+          if (activeFilter === 'all') return true;
+          if (activeFilter === 'home') return b.category === 'Home Fragrance' || b.category === 'Both';
+          return b.origin === activeFilter;
+        }).length;
+        statusEl.textContent = `กำลังแสดง ${cnt} แบรนด์จริงบนกราฟ (+ เป้าหมาย Soulmet ฿690) · ชี้หรือแตะที่จุดใดก็ได้เพื่อดูชื่อและราคา`;
+      }
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.bfilter || 'all';
+        filterBtns.forEach((x) => {
+          x.className = x === btn
+            ? 'bubble-filter-btn px-2.5 py-1 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium'
+            : 'bubble-filter-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)] hover:text-[#1c1916]';
+        });
+        redraw();
+      });
+    });
+
+    if (densityBtn) {
+      densityBtn.addEventListener('click', () => {
+        showDensity = !showDensity;
+        densityBtn.textContent = showDensity ? 'ฟอง 5 Tier: ON' : 'ฟอง 5 Tier: OFF';
+        densityBtn.className = showDensity
+          ? 'bubble-density-btn px-2.5 py-1 rounded-full bg-[#efeae0] text-[#6e5236] border border-[#6e5236]/30 font-medium'
+          : 'bubble-density-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]';
+        redraw();
+      });
+    }
+
+    redraw();
   }
 
   // 3. Porter's 5 Forces Radar Chart
@@ -706,6 +874,7 @@
   window.SoulmetCharts = {
     renderMarketTrend,
     renderBubbleMap,
+    bindBubbleControls,
     renderPorterRadar,
     renderFourPs,
     renderValueChainWaterfall,
@@ -714,5 +883,10 @@
 
   // Auto-init charts present on initial load
   if (document.getElementById('marketTrendChart')) renderMarketTrend('th_usd');
-  if (document.getElementById('compareBubbleChart')) renderBubbleMap('compareBubbleChart');
+  const compareCard = document.getElementById('compareBubbleCard');
+  if (compareCard && document.getElementById('compareBubbleChart')) {
+    bindBubbleControls(compareCard, 'compareBubbleChart');
+  } else if (document.getElementById('compareBubbleChart')) {
+    renderBubbleMap('compareBubbleChart');
+  }
 })();
