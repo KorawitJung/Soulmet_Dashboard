@@ -45,129 +45,15 @@
         <span class="text-[#7c3aed] italic font-medium">ช่องว่างที่ทำเงินได้จริง ฐานข้อมูล 100 แบรนด์ และแผน 3 ระยะ</span>
       </h1>
       <p class="text-sm sm:text-base text-[var(--muted)]">
-        เปรียบเทียบ Soulmet เทียบกับ 5 แบรนด์เจาะลึก + ฐานข้อมูลคู่แข่งในไทย <strong>100 แบรนด์จริง</strong> (ไทย 53, เอเชีย 6, สากล 41) ทั้งด้านราคาต่อ ml, ช่องว่างตลาด ฿590–฿890 และตัวจำลองกำไรต่อชิ้น
+        เปรียบเทียบ Soulmet กับฐานข้อมูลคู่แข่งในไทย <strong>100 แบรนด์จริง</strong> (ไทย 53, เอเชีย 6, สากล 41) ทั้งด้านราคาต่อ ml, ช่องว่างตลาด ฿590–฿890 และตัวจำลองกำไรต่อชิ้น
       </p>
-    </section>
-
-    <!-- SECTION 1: 5 BENCHMARKS GALLERY & GAP MATRIX -->
-    <section class="pt-10 pb-6 border-t border-[var(--border)] space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div class="space-y-1">
-          <div class="text-xs uppercase tracking-[0.18em] text-[#7c3aed] font-semibold">01 · Competitive Gap Analysis</div>
-          <h2 class="font-editorial text-3xl font-semibold">Soulmet เทียบกับ 5 แบรนด์ไทย (สำรวจจริง 15 ธ.ค. 2026)</h2>
-        </div>
-        <div class="flex gap-1.5 text-xs">
-          <button id="benchTableBtn" class="px-4 py-1.5 rounded-full bg-[#1e1b4b] text-[#fff6ec] font-medium">Compare Matrix</button>
-          <button id="benchGalleryBtn" class="px-4 py-1.5 rounded-full border border-[var(--border)] bg-[#ffffff] text-[var(--muted)] hover:text-[#1e1b4b]">Product Gallery (5 แบรนด์)</button>
-        </div>
-      </div>
-
-      <!-- Compare Matrix (Default Open on Page 3 for Data-First Comparison) -->
-      <div id="benchTable" class="editorial-surface rounded-2xl overflow-x-auto shadow-sm">
-        <table class="w-full text-left text-xs border-collapse min-w-[740px]">
-          <thead>
-            <tr class="border-b border-[var(--border)] bg-[#f5ecff]/80 text-[#1e1b4b]">
-              <th class="p-4 font-semibold">Brand</th>
-              <th class="p-4 font-semibold">Positioning Tier</th>
-              <th class="p-4 font-semibold">Diffuser Price</th>
-              <th class="p-4 font-semibold">Normalized ฿/ml</th>
-              <th class="p-4 font-semibold">Soy Candle</th>
-              <th class="p-4 font-semibold">Gap / Strategic Takeaway</th>
-              <th class="p-4 font-semibold">Ref</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[var(--border)] text-[var(--muted)] tabular-nums">
-            <tr class="bg-[#059669]/10">
-              <td class="p-4 font-bold text-[#059669]">Soulmet (ปัจจุบัน)</td>
-              <td class="p-4 font-medium text-[#1e1b4b]">Entry Editorial SME</td>
-              <td class="p-4 font-semibold text-[#1e1b4b]">฿290 (50ml)</td>
-              <td class="p-4 font-bold text-[#059669]">฿5.80 / ml</td>
-              <td class="p-4 font-semibold text-[#059669]">Yes (฿390 Good Prayer)</td>
-              <td class="p-4 text-[#1e1b4b]">มีเทียนน้ำอบ+กุหลาบเด่น แต่ขวดเล็กและยังไม่มี 100ml/Refill</td>
-              <td class="p-4"><a href="https://www.instagram.com/soulmet.studio/" target="_blank" class="underline text-[#059669]" rel="noopener noreferrer">IG ↗</a></td>
-            </tr>
-            <tr class="bg-[#f5ecff]/45">
-              <td class="p-4 font-semibold text-[#7c3aed]">Hanky House (Direct)</td>
-              <td class="p-4">Mass-to-Mid / Modern Trade</td>
-              <td class="p-4">฿249–฿690 (50/150ml)</td>
-              <td class="p-4">฿4.60 – ฿4.98 / ml</td>
-              <td class="p-4 font-semibold text-[#e11d48]">No</td>
-              <td class="p-4">เก่ง Hotel scents + Choosing Guide แต่ไม่มีเทียนหอมและภาพเน้นลดราคา</td>
-              <td class="p-4"><a href="https://www.hankyhouse.com/product/reed-diffuser/11000314447002477" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">Link ↗</a></td>
-            </tr>
-            <tr>
-              <td class="p-4 font-semibold text-[#1e1b4b]">Copenn</td>
-              <td class="p-4">Niche Avant-Garde</td>
-              <td class="p-4">฿1,600 (200ml)</td>
-              <td class="p-4">฿8.00 / ml</td>
-              <td class="p-4">Yes (฿1,100+)</td>
-              <td class="p-4">เด่นหน้า Scent Index และขาย Refill ฿1,100 ดึงซื้อซ้ำ</td>
-              <td class="p-4"><a href="https://www.copenn.com/products/reed-diffuser" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">Link ↗</a></td>
-            </tr>
-            <tr>
-              <td class="p-4 font-semibold text-[#1e1b4b]">Karmakamet</td>
-              <td class="p-4">Heritage Apothecary</td>
-              <td class="p-4">฿1,450–฿1,950 (190ml)</td>
-              <td class="p-4">฿7.63 – ฿10.26 / ml</td>
-              <td class="p-4">Yes (฿375–1,950)</td>
-              <td class="p-4">ระบุสเปกชั่วโมงเผาไหม้/ขนาดห้องชัด ช่วยปิดการขายออนไลน์</td>
-              <td class="p-4"><a href="https://karmakamet.co.th/en/main/" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">Link ↗</a></td>
-            </tr>
-            <tr>
-              <td class="p-4 font-semibold text-[#1e1b4b]">Journal Boutique</td>
-              <td class="p-4">Artisanal Lifestyle</td>
-              <td class="p-4">฿1,490–฿1,790</td>
-              <td class="p-4">N/A (Diffuser focus)</td>
-              <td class="p-4">No</td>
-              <td class="p-4">เล่าเรื่องวัฒนธรรมไทยร่วมสมัย 2 ภาษา คู่ขวดลอนดีไซน์ชัด</td>
-              <td class="p-4"><a href="https://journal-boutique.com/products/lom-rai-vine-home-fragrance-diffuser" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">Link ↗</a></td>
-            </tr>
-            <tr>
-              <td class="p-4 font-semibold text-[#1e1b4b]">PAÑPURI</td>
-              <td class="p-4">Ultra-Luxury Wellness</td>
-              <td class="p-4">฿2,690 (100ml)</td>
-              <td class="p-4">฿26.90 / ml</td>
-              <td class="p-4">Yes (฿2,100+)</td>
-              <td class="p-4">วางโน้ตหลักใต้ชื่อสินค้าทันที + ประโยคบรรยายอารมณ์ 1 บรรทัด</td>
-              <td class="p-4"><a href="https://panpuri.com/product/ambience-diffuser-30/" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">Link ↗</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Product Gallery View -->
-      <div id="benchGallery" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5">
-        <article class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-[#ffe4d1] relative"><img loading="lazy" decoding="async" src="./assets/copenn.jpg" alt="Copenn Reed Diffuser" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1e1b4b]/90 text-[#fff6ec]">฿1,600 (200ml)</span></div>
-          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">1. Copenn</strong><a href="https://www.copenn.com/products/reed-diffuser" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">copenn.com ↗</a></div>
-        </article>
-        <article class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-[#1e1b4b] relative"><img loading="lazy" decoding="async" src="./assets/karmakamet.png" alt="Karmakamet" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1e1b4b]/90 text-[#fff6ec]">฿1,450–1,950</span></div>
-          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">2. Karmakamet</strong><a href="https://karmakamet.co.th/en/main/" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">karmakamet.co.th ↗</a></div>
-        </article>
-        <article class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-white relative"><img loading="lazy" decoding="async" src="./assets/panpuri.jpg" alt="PAÑPURI" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1e1b4b]/90 text-[#fff6ec]">฿2,690 (100ml)</span></div>
-          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">3. PAÑPURI</strong><a href="https://panpuri.com/product/ambience-diffuser-30/" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">panpuri.com ↗</a></div>
-        </article>
-        <article class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-[#fdf4ff] relative"><img loading="lazy" decoding="async" src="./assets/journal.png" alt="Journal Boutique" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1e1b4b]/90 text-[#fff6ec]">฿1,490–1,790</span></div>
-          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">4. Journal Boutique</strong><a href="https://journal-boutique.com/products/lom-rai-vine-home-fragrance-diffuser" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">journal-boutique.com ↗</a></div>
-        </article>
-        <article class="md:col-span-2 editorial-surface rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border-[#7c3aed]/45">
-          <div class="md:col-span-5 aspect-[16/10] md:aspect-auto bg-[#ffe4d1] relative"><img loading="lazy" decoding="async" src="./assets/hankyhouse.webp" alt="Hanky House Reed Diffuser" class="w-full h-full object-cover" /><span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#7c3aed] text-white">Direct Benchmark</span></div>
-          <div class="md:col-span-7 p-5 flex flex-col justify-between text-xs space-y-2">
-            <div><strong class="font-editorial text-xl">5. Hanky House — Reed Diffuser (฿249–฿1,290)</strong><p class="text-[var(--muted)] mt-1">คู่แข่งตรงที่สุดด้านราคาและการเข้าถึง Modern Trade แต่ไม่มีเทียนหอมไขถั่วเหลืองในแคตตาล็อกหลัก</p></div>
-            <div class="pt-2 border-t border-[var(--border)] flex justify-between"><span class="text-[var(--muted)]">Official Reference</span><a href="https://www.hankyhouse.com/product/reed-diffuser/11000314447002477" target="_blank" class="underline text-[#7c3aed]" rel="noopener noreferrer">hankyhouse.com ↗</a></div>
-          </div>
-        </article>
-      </div>
     </section>
 
     <!-- SECTION 1B: 100-BRAND THAILAND COMPETITIVE DATABASE & ANALYTICS -->
     <section id="brands-100" class="pt-12 pb-6 border-t border-[var(--border)] space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-1">
-          <div class="text-xs uppercase tracking-[0.18em] text-[#7c3aed] font-semibold">01B · Expanded Market Landscape (100 Real Brands in Thailand)</div>
+          <div class="text-xs uppercase tracking-[0.18em] text-[#7c3aed] font-semibold">01 · Market Landscape (100 Brands in Thailand)</div>
           <h2 class="font-editorial text-3xl font-semibold">ฐานข้อมูลและวิเคราะห์คู่แข่งในไทยครบ 100 แบรนด์ (ไทย 53 · เอเชีย 6 · สากล 41)</h2>
           <p class="text-xs sm:text-sm text-[var(--muted)]">แยกกลุ่มตามสัญชาติ ระดับราคา ประเภทสินค้า และช่องทางขายจริงในไทย เพื่อชี้ให้เห็นความหนาแน่นของคู่แข่งในแต่ละ Tier</p>
         </div>
@@ -285,17 +171,9 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div class="lg:col-span-7 editorial-surface rounded-3xl p-6 flex flex-col justify-between space-y-4">
-          <div class="space-y-3 text-xs tabular-nums">
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">PAÑPURI (Luxury)</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#f5ecff] overflow-hidden"><div class="h-full rounded-full bg-[#be123c]" style="width:100%"></div></div><div class="col-span-3 text-right">฿2,100–4,950</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">Copenn</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#f5ecff] overflow-hidden"><div class="h-full rounded-full bg-[#4c4670]" style="width:85%"></div></div><div class="col-span-3 text-right">฿1,100–4,200</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">Karmakamet</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#f5ecff] overflow-hidden"><div class="h-full rounded-full bg-[#4c4670]" style="width:39%"></div></div><div class="col-span-3 text-right">฿375–1,950</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">Journal Boutique</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#f5ecff] overflow-hidden"><div class="h-full rounded-full bg-[#6d28d9]" style="width:36%"></div></div><div class="col-span-3 text-right">฿1,490–1,790</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-bold text-[#7c3aed]">Hanky House (Direct)</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#f5ecff] overflow-hidden"><div class="h-full rounded-full bg-[#a78bfa]" style="width:26%"></div></div><div class="col-span-3 text-right font-bold text-[#7c3aed]">฿249–1,290</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-bold text-[var(--sage)]">Target White Space</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#f5ecff] border border-dashed border-[#059669] overflow-hidden"><div class="h-full rounded-full bg-[#059669]/85" style="width:18%"></div></div><div class="col-span-3 text-right font-bold text-[var(--sage)]">฿590–฿890</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-bold text-[#1e1b4b]">Soulmet (ปัจจุบัน)</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#f5ecff] overflow-hidden"><div class="h-full rounded-full bg-[#1e1b4b]" style="width:8%"></div></div><div class="col-span-3 text-right font-bold">฿290–฿390</div></div>
-          </div>
+          <div id="tierLadder" class="space-y-3 text-xs tabular-nums" aria-label="ราคากลางของแต่ละ tier เทียบกับช่วงเป้าหมาย"></div>
           <p class="text-xs text-[var(--muted)] pt-3 border-t border-[var(--border)]">
-            ความยาวแถบ = ราคาสูงสุดของช่วง ÷ ฿4,950 (สเกลเดียวกันทุกแถว) · ช่วงราคาอ้างอิง <code>brands-db.js</code><br>
+            ความยาวแถบ = ราคากลาง (median ของราคากลางแต่ละแบรนด์) ของ tier ÷ ค่าสูงสุดในกราฟ · คำนวณจาก <code>brands-db.js</code><br>
             ราคากลางของ 13 แบรนด์ในฐานข้อมูล (ไทยทั้งหมด) อยู่ในช่วง ฿590–฿890 แต่ไม่มีแบรนด์ใดได้ Editorial ≥7.5 ช่องว่างจึงอยู่ที่ &quot;ความเป็น Editorial&quot; ไม่ใช่ราคา (คะแนน Editorial เป็นการประเมินของทีม ไม่ใช่ข้อมูลที่วัดได้) ช่วงนี้ยังอยู่ระหว่างสินค้าลดราคา Mass (ราคากลาง &lt;฿300) กับแบรนด์ Niche ขึ้นห้าง (ราคากลาง ฿1,600+) ซึ่งช่วยให้ Soulmet มีกำไรเพียงพอรับค่าธรรมเนียม Shopee/TikTok (สมมติฐาน ~18% + ฿35/ชิ้น) และงบ KOL
           </p>
         </div>
@@ -431,22 +309,24 @@
   <script src="./assets/charts.js"></script>
   <script>
     // --- Toggle Matrix vs Gallery ---
-    const benchGalleryBtn = document.getElementById('benchGalleryBtn');
-    const benchTableBtn = document.getElementById('benchTableBtn');
-    const benchGallery = document.getElementById('benchGallery');
-    const benchTable = document.getElementById('benchTable');
-    benchTableBtn.addEventListener('click', () => {
-      benchTable.classList.remove('hidden');
-      benchGallery.classList.add('hidden');
-      benchTableBtn.className = 'px-4 py-1.5 rounded-full bg-[#1e1b4b] text-[#fff6ec] font-medium';
-      benchGalleryBtn.className = 'px-4 py-1.5 rounded-full border border-[var(--border)] bg-[#ffffff] text-[var(--muted)]';
-    });
-    benchGalleryBtn.addEventListener('click', () => {
-      benchGallery.classList.remove('hidden');
-      benchTable.classList.add('hidden');
-      benchGalleryBtn.className = 'px-4 py-1.5 rounded-full bg-[#1e1b4b] text-[#fff6ec] font-medium';
-      benchTableBtn.className = 'px-4 py-1.5 rounded-full border border-[var(--border)] bg-[#ffffff] text-[var(--muted)]';
-    });
+    // --- Tier price ladder (generated from brands-db.js; no brand is singled out) ---
+    (function () {
+      const el = document.getElementById('tierLadder');
+      const db = (window.TH_BRANDS_DB || []).filter((b) => !b.highlight);
+      if (!el || !db.length) return;
+      const median = (a) => { const x = [...a].sort((p, q) => p - q), m = Math.floor(x.length / 2); return x.length % 2 ? x[m] : (x[m - 1] + x[m]) / 2; };
+      const tiers = ['Mass', 'Entry SME', 'Mid / Modern Trade', 'Niche', 'Luxury'];
+      const colors = ['#a39ec7', '#a78bfa', '#7c3aed', '#6d28d9', '#be123c'];
+      const rows = tiers.map((t, i) => {
+        const l = db.filter((b) => b.tier === t);
+        return { label: `${t} (${l.length} แบรนด์)`, value: Math.round(median(l.map((b) => (b.priceMin + b.priceMax) / 2))), text: null, color: colors[i] };
+      });
+      const soul = (window.TH_BRANDS_DB || []).find((b) => b.highlight);
+      rows.push({ label: 'Target White Space', value: 740, text: '฿590–฿890', color: '#059669', cls: 'font-bold text-[var(--sage)]' });
+      if (soul) rows.push({ label: 'Soulmet (ปัจจุบัน)', value: Math.round((soul.priceMin + soul.priceMax) / 2), text: `฿${soul.priceMin}–฿${soul.priceMax}`, color: '#1e1b4b', cls: 'font-bold text-[#1e1b4b]' });
+      const max = Math.max(...rows.map((r) => r.value));
+      el.innerHTML = rows.map((r) => `<div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 ${r.cls || 'font-medium'}">${r.label}</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#f5ecff] overflow-hidden"><div class="h-full rounded-full" style="width:${(r.value / max * 100).toFixed(0)}%;background:${r.color}"></div></div><div class="col-span-3 text-right">${r.text || '฿' + r.value.toLocaleString('en-US')}</div></div>`).join('');
+    })();
 
     // --- Margin Simulator ---
     const simPrice = document.getElementById('simPrice');
