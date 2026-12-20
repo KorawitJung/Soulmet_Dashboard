@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node server.mjs",
     "check": "node scripts/check-data.mjs",
+    "rate:template": "node scripts/rating-template.mjs",
+    "rate:merge": "node scripts/merge-ratings.mjs",
     "build:vendor": "node scripts/build-vendor.mjs"
   },
   "devDependencies": {
