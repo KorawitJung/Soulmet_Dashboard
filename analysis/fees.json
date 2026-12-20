@@ -1,0 +1,18 @@
+{
+  "asOf": "2026-12-20",
+  "note": "Rates incl. 7% VAT as quoted by sellers' fee schedules. Compiled from third-party summaries of Shopee/TikTok fee schedules (2026), NOT read from Seller Center. Verify before relying on them.",
+  "sources": [
+    "https://upscalerank.com/shopee-fees-thailand/",
+    "https://www.aoocommerce.com/en/blog/marketplace-fees-2569",
+    "https://seller-th.tiktok.com/university/essay?knowledge_id=10011830&lang=en",
+    "https://cube.asia/tiktok-shop-take-rate-tracker/",
+    "https://sellerfee.app/en/guides/tiktok-shop-thailand-seller-fees-2026/"
+  ],
+  "channels": {
+    "shopee_nonmall": {"label": "Shopee (Non-Mall)", "commission": {"min": 0.0749, "typ": 0.1605, "max": 0.1712}, "payment": 0.0321, "program": {"typ": 0.0, "max": 0.0856}, "affiliate": {"typ": 0.0, "max": 0.0}, "perOrder": 1.07},
+    "shopee_mall":    {"label": "Shopee Mall",      "commission": {"min": 0.0749, "typ": 0.1926, "max": 0.1926}, "payment": 0.0321, "program": {"typ": 0.0, "max": 0.0856}, "affiliate": {"typ": 0.0, "max": 0.0}, "perOrder": 1.07},
+    "tiktok_market":  {"label": "TikTok Shop (Marketplace)", "commission": {"min": 0.0856, "typ": 0.1070, "max": 0.1124}, "payment": 0.0321, "program": {"typ": 0.0, "max": 0.0803}, "affiliate": {"typ": 0.0, "max": 0.20}, "perOrder": 1.07},
+    "tiktok_mall":    {"label": "TikTok Shop (Mall)",        "commission": {"min": 0.0856, "typ": 0.1391, "max": 0.1391}, "payment": 0.0321, "program": {"typ": 0.0, "max": 0.0803}, "affiliate": {"typ": 0.0, "max": 0.20}, "perOrder": 1.07},
+    "direct":         {"label": "เว็บ/IG ตรง", "commission": {"min": 0, "typ": 0, "max": 0}, "payment": 0.0365, "program": {"typ": 0, "max": 0}, "affiliate": {"typ": 0, "max": 0}, "perOrder": 0}
+  }
+}
