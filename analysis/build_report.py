@@ -82,5 +82,8 @@ table{{border-collapse:collapse;width:100%;background:#fff}}td,th{{border:1px so
 <h1>Soulmet · Python analysis</h1><p class=n>สร้างจาก data/brands.csv + analysis/fees.json · ค่าธรรมเนียม ณ 2026-12-20 รวบรวมจากสรุปบุคคลที่สาม ยังไม่ได้ยืนยันกับ Seller Center</p><div class=g>{kpi}</div>
 {''.join(f'<figure><img alt="{a}" src="data:image/png;base64,{b}"></figure>' for b, a in imgs.values())}
 <h2>ราคาป้ายขั้นต่ำ (฿) — COGS 195, ลด 10%, จด VAT, ads 15%, commission สูงสุด</h2>
-<table><tr><th>ช่องทาง</th><th>Σ% typical</th><th>Σ% max</th><th>กำไร ฿100</th><th>฿200</th><th>฿300</th></tr>{rows}</table></html>"""
-(ROOT / 'analysis/report.html').write_text(html); print('ok', list(imgs))
+<div style="overflow-x:auto"><table><tr><th>ช่องทาง</th><th>Σ% typical</th><th>Σ% max</th><th>กำไร ฿100</th><th>฿200</th><th>฿300</th></tr>{rows}</table></div></html>"""
+(ROOT / 'analysis/report.html').write_text(html)
+# site copy (served by server.mjs): same page + link back to the dashboard
+(ROOT / 'analysis.html').write_text(html.replace('<h1>', '<p><a href="./index.html">← กลับหน้าหลัก</a> · <a href="./comparison.html">ตัวจำลองกำไร</a></p><h1>', 1))
+print('ok', list(imgs))
