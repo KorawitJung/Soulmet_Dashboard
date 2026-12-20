@@ -1,5 +1,7 @@
 // 100 Real Fragrance & Home-Scent Brands Sold in Thailand (2024–2026)
 // Origin split: Thai (53) + Asia (6) + Global (41) = 100 brands
+// Provenance counts: Verified 6 · Market Estimate 94 (run `node scripts/check-data.mjs`)
+// Optional fields for Verified rows: source (URL), checkedAt (YYYY-MM-DD)
 // Provenance: "Verified" = prices directly observed on live websites/IG; "Market Estimate" = typical TH retail range
 window.TH_BRANDS_DB = [
   // ==================== THAI BRANDS (53) ====================

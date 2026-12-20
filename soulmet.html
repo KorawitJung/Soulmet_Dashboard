@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-[#b59c82]/30">
+<a href="#main" class="skip-link">ข้ามไปเนื้อหา</a>
   <div id="readProgress" class="fixed top-0 left-0 h-[2.5px] bg-[#6e5236] z-50 transition-all duration-100" style="width: 0%;"></div>
-  <canvas id="three-bg" aria-hidden="true"></canvas>
+  <canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="three-bg" aria-hidden="true"></canvas>
 
   <!-- 3-Page Persistent Navigation Header -->
   <header class="sticky top-0 z-40 bg-[#f7f4ee]/92 backdrop-blur-md border-b border-[var(--border)]">
@@ -33,7 +34,7 @@
     </div>
   </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 md:pb-20">
+  <main id="main" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 md:pb-20">
 
     <!-- PAGE 2 HERO -->
     <section class="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -79,7 +80,7 @@
       <div class="lg:col-span-5">
         <figure class="editorial-surface rounded-3xl overflow-hidden shadow-md">
           <div class="aspect-[4/3] bg-[#eae3d7] overflow-hidden">
-            <img src="./assets/soulmet-good-prayer-nb.jpg" alt="Soulmet Good Prayer real candle enhanced with Nano Banana" class="w-full h-full object-cover object-center" />
+            <img loading="lazy" decoding="async" src="./assets/soulmet-good-prayer-nb.jpg" alt="Soulmet Good Prayer real candle enhanced with Nano Banana" class="w-full h-full object-cover object-center" />
           </div>
           <figcaption class="px-5 py-3.5 text-xs bg-[#fffdf9] flex justify-between items-center">
             <span class="font-medium text-[#1c1916]">Real Good Prayer Jar · Enhanced</span>
@@ -189,7 +190,7 @@
       <!-- After: Nano Banana Enhanced Real Products -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
         <figure class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[4/3] bg-[#eae3d7]"><img src="./assets/soulmet-good-prayer-nb.jpg" alt="Soulmet Good Prayer Candle enhanced with Nano Banana" class="w-full h-full object-cover" /></div>
+          <div class="aspect-[4/3] bg-[#eae3d7]"><img loading="lazy" decoding="async" src="./assets/soulmet-good-prayer-nb.jpg" alt="Soulmet Good Prayer Candle enhanced with Nano Banana" class="w-full h-full object-cover" /></div>
           <figcaption class="p-4 space-y-1 bg-[#fffdf9] flex-1">
             <span class="px-2 py-0.5 rounded-full badge-verified text-[11px] font-medium">Nano Banana · Real Product</span>
             <div class="font-semibold text-[#1c1916] pt-1">Good Prayer Soywax Candle (120 ml)</div>
@@ -197,7 +198,7 @@
           </figcaption>
         </figure>
         <figure class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[4/3] bg-[#eae3d7]"><img src="./assets/soulmet-diffuser-suite-nb.jpg" alt="Soulmet Diffuser and Stone Edition enhanced with Nano Banana" class="w-full h-full object-cover" /></div>
+          <div class="aspect-[4/3] bg-[#eae3d7]"><img loading="lazy" decoding="async" src="./assets/soulmet-diffuser-suite-nb.jpg" alt="Soulmet Diffuser and Stone Edition enhanced with Nano Banana" class="w-full h-full object-cover" /></div>
           <figcaption class="p-4 space-y-1 bg-[#fffdf9] flex-1">
             <span class="px-2 py-0.5 rounded-full badge-verified text-[11px] font-medium">Nano Banana · Real Product Pair</span>
             <div class="font-semibold text-[#1c1916] pt-1">Basic Diffuser + Stone Edition</div>
@@ -205,7 +206,7 @@
           </figcaption>
         </figure>
         <figure class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[4/3] bg-[#eae3d7]"><img src="./assets/soulmet-giftset.jpg" alt="Soulmet Good Prayer Gift Box Concept" class="w-full h-full object-cover" /></div>
+          <div class="aspect-[4/3] bg-[#eae3d7]"><img loading="lazy" decoding="async" src="./assets/soulmet-giftset.jpg" alt="Soulmet Good Prayer Gift Box Concept" class="w-full h-full object-cover" /></div>
           <figcaption class="p-4 space-y-1 bg-[#fffdf9] flex-1">
             <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px] font-medium">Nano Banana · Next SKU Concept</span>
             <div class="font-semibold text-[#1c1916] pt-1">Good Prayer Gift Box (฿690–฿890)</div>
@@ -219,19 +220,19 @@
         <div class="text-xs font-semibold text-[var(--muted)]">ภาพต้นฉบับสินค้าจริงทั้ง 4 ไลน์จาก IG @soulmet.studio (Before):</div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <figure class="editorial-surface rounded-xl overflow-hidden">
-            <div class="aspect-square bg-[#eae3d7]"><img src="./assets/soulmet-products/02_DFXBa4qSVt0.jpg" alt="Original Soulmet Reed Diffuser 50ml" class="w-full h-full object-cover" /></div>
+            <div class="aspect-square bg-[#eae3d7]"><img loading="lazy" decoding="async" src="./assets/soulmet-products/02_DFXBa4qSVt0.jpg" alt="Original Soulmet Reed Diffuser 50ml" class="w-full h-full object-cover" /></div>
             <figcaption class="p-2.5 bg-[#fffdf9] text-[var(--muted)] truncate">Reed Diffuser 50ml (฿290)</figcaption>
           </figure>
           <figure class="editorial-surface rounded-xl overflow-hidden">
-            <div class="aspect-square bg-[#eae3d7]"><img src="./assets/soulmet-products/11_DA-QVefyrq0.jpg" alt="Original Soulmet Room Spray 150ml" class="w-full h-full object-cover" /></div>
+            <div class="aspect-square bg-[#eae3d7]"><img loading="lazy" decoding="async" src="./assets/soulmet-products/11_DA-QVefyrq0.jpg" alt="Original Soulmet Room Spray 150ml" class="w-full h-full object-cover" /></div>
             <figcaption class="p-2.5 bg-[#fffdf9] text-[var(--muted)] truncate">Room Spray 150ml (฿290)</figcaption>
           </figure>
           <figure class="editorial-surface rounded-xl overflow-hidden">
-            <div class="aspect-square bg-[#eae3d7]"><img src="./assets/soulmet-products/04_DDtL5Thy9Di.jpg" alt="Original Soulmet Stone Diffuser" class="w-full h-full object-cover" /></div>
+            <div class="aspect-square bg-[#eae3d7]"><img loading="lazy" decoding="async" src="./assets/soulmet-products/04_DDtL5Thy9Di.jpg" alt="Original Soulmet Stone Diffuser" class="w-full h-full object-cover" /></div>
             <figcaption class="p-2.5 bg-[#fffdf9] text-[var(--muted)] truncate">Stone Diffuser Set (฿320)</figcaption>
           </figure>
           <figure class="editorial-surface rounded-xl overflow-hidden">
-            <div class="aspect-square bg-[#eae3d7]"><img src="./assets/soulmet-products/08_DBVeyodSxuX.jpg" alt="Original Soulmet Good Prayer Candle" class="w-full h-full object-cover" /></div>
+            <div class="aspect-square bg-[#eae3d7]"><img loading="lazy" decoding="async" src="./assets/soulmet-products/08_DBVeyodSxuX.jpg" alt="Original Soulmet Good Prayer Candle" class="w-full h-full object-cover" /></div>
             <figcaption class="p-2.5 bg-[#fffdf9] text-[var(--muted)] truncate">Good Prayer Candle (฿390)</figcaption>
           </figure>
         </div>

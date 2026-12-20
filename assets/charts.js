@@ -1,7 +1,16 @@
 // Modular Chart.js 4.x Visualizations for Soulmet Market Intelligence
 // Palette aligned with Warm Editorial Style #1
 (function () {
-  if (typeof Chart === 'undefined') return;
+  if (typeof Chart === 'undefined') {
+    document.querySelectorAll('canvas').forEach((cv) => {
+      if (cv.id === 'three-bg') return;
+      const note = document.createElement('p');
+      note.className = 'text-xs text-[var(--muted)] p-4';
+      note.textContent = 'โหลดกราฟไม่สำเร็จ (ต้องมีอินเทอร์เน็ตเพื่อโหลด Chart.js) · กรุณารีเฟรชหน้า';
+      cv.replaceWith(note);
+    });
+    return;
+  }
 
   Chart.defaults.font.family = '"Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif';
   Chart.defaults.font.size = 11;

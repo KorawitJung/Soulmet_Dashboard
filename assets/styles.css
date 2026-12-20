@@ -68,3 +68,7 @@ input[type="range"] {
   #three-bg { display: none; }
   .bar-fill { transition: none; }
 }
+
+.skip-link{position:absolute;left:-9999px;top:0;background:#1c1916;color:#f7f4ee;padding:.5rem 1rem;z-index:100;border-radius:0 0 .5rem 0}
+.skip-link:focus{left:0}
+:focus-visible{outline:2px solid #6e5236;outline-offset:2px}

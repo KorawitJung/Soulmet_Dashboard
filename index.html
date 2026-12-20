@@ -13,8 +13,9 @@
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-[#b59c82]/30">
+<a href="#main" class="skip-link">ข้ามไปเนื้อหา</a>
   <div id="readProgress" class="fixed top-0 left-0 h-[2.5px] bg-[#6e5236] z-50 transition-all duration-100" style="width: 0%;"></div>
-  <canvas id="three-bg" aria-hidden="true"></canvas>
+  <canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="three-bg" aria-hidden="true"></canvas>
 
   <!-- 3-Page Persistent Navigation Header -->
   <header class="sticky top-0 z-40 bg-[#f7f4ee]/92 backdrop-blur-md border-b border-[var(--border)]">
@@ -34,7 +35,7 @@
     </div>
   </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 md:pb-20">
+  <main id="main" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 md:pb-20">
 
     <!-- PAGE 1 HERO -->
     <section class="py-10 sm:py-12 space-y-6">
@@ -107,7 +108,7 @@
           </div>
         </div>
         <div class="relative h-[260px] sm:h-[320px] w-full">
-          <canvas id="marketTrendChart"></canvas>
+          <canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="marketTrendChart"></canvas>
         </div>
         <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)] pt-1 border-t border-[var(--border)]">
           <span>*จุดทึบ = Verified Endpoints ($190.3M → $260.7M โดย Knowledge Sourcing, implied ~4.6%/ปี บนช่วง 7 ปี; ส่วน 6Wresearch รายงานช่วง 6.5%–7.8% CAGR จากฐานปีที่ต่างกัน) · จุดโปร่ง = เส้นจำลองระหว่างปี</span>
@@ -441,7 +442,7 @@
                 <div class="font-semibold text-[#1c1916]">2D Perceptual &amp; Segment Bubble Map (แสดงจริงครบทั้ง 100 แบรนด์)</div>
                 <p class="bubble-status-text text-[11px] text-[var(--muted)]">กำลังแสดง 100 แบรนด์จริงบนกราฟ (+ เป้าหมาย Soulmet ฿690) · ชี้หรือแตะที่จุดใดก็ได้เพื่อดูชื่อและราคา</p>
               </div>
-              <span class="px-2 py-0.5 rounded-full badge-verified text-[11px]">100 Real Brands Plotted</span>
+              <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">100 แบรนด์ (6 Verified · 94 Market Estimate)</span>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <div class="flex flex-wrap gap-1">
@@ -453,7 +454,7 @@
               </div>
               <button type="button" class="bubble-density-btn px-2.5 py-1 rounded-full bg-[#efeae0] text-[#6e5236] border border-[#6e5236]/30 font-medium">ฟอง 5 Tier: ON</button>
             </div>
-            <div class="relative h-[370px] sm:h-[440px] w-full"><canvas id="stpBubbleChart"></canvas></div>
+            <div class="relative h-[370px] sm:h-[440px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="stpBubbleChart"></canvas></div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
@@ -486,7 +487,7 @@
               <span class="font-semibold text-[#1c1916]">5-Axis Radar Profile (100-Brand Context)</span>
               <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Score 1–5</span>
             </div>
-            <div class="relative h-[290px] sm:h-[330px] w-full"><canvas id="porterRadarChart"></canvas></div>
+            <div class="relative h-[290px] sm:h-[330px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="porterRadarChart"></canvas></div>
           </div>
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1"><div class="flex justify-between font-semibold"><span>1. Rivalry (คู่แข่งเดิม)</span><span class="text-[#b42318]">4.5 / 5</span></div><p class="text-[var(--muted)]">พบคู่แข่งจริงถึง <strong>100 แบรนด์</strong> ในไทย (ไทย 53, เอเชีย 6, สากล 41) แออัดสูงสุดใน Luxury (46) และ Mid (24)</p></div>
@@ -501,7 +502,7 @@
         <div class="space-y-6">
           <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
             <div class="flex justify-between items-center"><span class="font-semibold text-[#1c1916]">น้ำหนักกลยุทธ์ 4Ps เทียบ 3 ช่วงราคา (Entry 9 แบรนด์ vs Mid 24 แบรนด์ vs Niche/Luxury 59 แบรนด์)</span><span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Analytical Weight 1–10</span></div>
-            <div class="relative h-[260px] sm:h-[310px] w-full"><canvas id="fourPsChart"></canvas></div>
+            <div class="relative h-[260px] sm:h-[310px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="fourPsChart"></canvas></div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PRODUCT</div><p class="text-[var(--muted)]">ชนะ 24 แบรนด์ Mid-tier ด้วย <strong>Soy Wax 100% + Good Prayer</strong>, Diffuser 100ml ก้านไฟเบอร์ดำ และขวด Refill</p></div>
@@ -526,7 +527,7 @@
           </div>
           <div id="vcSummaryStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums"></div>
           <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)]">
-            <div class="relative h-[280px] sm:h-[330px] w-full"><canvas id="valueChainChart"></canvas></div>
+            <div class="relative h-[280px] sm:h-[330px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="valueChainChart"></canvas></div>
           </div>
         </div>
       `,
@@ -540,7 +541,7 @@
               </div>
               <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">2×2 Action Matrix</span>
             </div>
-            <div class="relative h-[340px] sm:h-[400px] w-full"><canvas id="swotScatterChart"></canvas></div>
+            <div class="relative h-[340px] sm:h-[400px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="swotScatterChart"></canvas></div>
             <div class="sm:hidden grid grid-cols-1 gap-1.5 pt-2 border-t border-[var(--border)] text-[11px] text-[var(--muted)]">
               <div><strong class="text-[#26533e]">1.</strong> [WO] ลิงก์ Line OA + ปักหมุด IG · <strong class="text-[#26533e]">2.</strong> [WO] Reels 7–15 วิ + Scent Guide</div>
               <div><strong class="text-[#6e5236]">3.</strong> [SO] Good Prayer Gift Box ฿690–890 · <strong class="text-[#6e5236]">4.</strong> [ST] Diffuser 100ml + Refill · <strong class="text-[#6e5236]">5.</strong> [SO] Smoke-Test SG/CN</div>

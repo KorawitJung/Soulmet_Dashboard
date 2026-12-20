@@ -8,9 +8,12 @@
     }, { passive: true });
   }
 
-  if (typeof THREE === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = document.getElementById('three-bg');
   const motionBtn = document.getElementById('motionBtn');
+  if (typeof THREE === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (motionBtn) motionBtn.style.display = 'none'; // nothing to toggle
+    return;
+  }
   if (!canvas) return;
 
   let motionEnabled = true;
@@ -25,7 +28,7 @@
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0.5, 9);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   scene.add(new THREE.AmbientLight(0xfff8ee, 1.0));
@@ -88,13 +91,17 @@
       motionBtn.textContent = motionEnabled ? '3D Motion: ON' : '3D Motion: OFF';
       motionBtn.setAttribute('aria-pressed', String(motionEnabled));
       canvas.style.opacity = motionEnabled ? '1' : '0';
+      if (motionEnabled) start(); else stop();
     });
   }
 
   const clock = new THREE.Clock();
+  let rafId = null;
+  function start() { if (rafId === null && motionEnabled && !document.hidden) rafId = requestAnimationFrame(animate); }
+  function stop() { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
   function animate() {
-    requestAnimationFrame(animate);
-    if (!motionEnabled) return;
+    rafId = requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
     vesselGroup.position.x += (3.6 * Math.cos(scrollRatio * Math.PI * 1.1) - vesselGroup.position.x) * 0.04;
     vesselGroup.position.y = -0.2 + Math.sin(t * 0.8) * 0.14;
@@ -112,5 +119,5 @@
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }
-  animate();
+  start();
 })();
