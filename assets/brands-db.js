@@ -2,6 +2,7 @@
 // Tier rule (by midpoint of priceMin/priceMax): Mass <฿300 · Entry SME ฿300–449 · Mid / Modern Trade ฿450–1,599 · Niche ฿1,600–2,499 · Luxury ≥฿2,500
 // Tier counts: Mass 10 · Entry SME 7 · Mid 26 · Niche 8 · Luxury 49
 // Origin split: Thai (53) + Asia (6) + Global (41) = 100 brands
+// editorial = team-assigned 0-10 subjective design/story score (not measured); use it for relative positioning only
 // Provenance counts: Verified 6 · Market Estimate 94 (run `node scripts/check-data.mjs`)
 // Optional fields for Verified rows: source (URL), checkedAt (YYYY-MM-DD)
 // Provenance: "Verified" = prices directly observed on live websites/IG; "Market Estimate" = typical TH retail range

@@ -88,7 +88,8 @@
           datasets: [
             { label: 'China Fragrance (~14.0% CAGR)', data: compound(0.14), borderColor: C.error, backgroundColor: 'transparent', tension: 0.3, borderWidth: 2.5 },
             { label: 'APAC Home Scent (~9.4% CAGR)', data: compound(0.094), borderColor: C.accent, backgroundColor: 'transparent', tension: 0.3, borderWidth: 2.5 },
-            { label: 'Thailand Home Scent (~7.1% mid-CAGR)', data: compound(0.071), borderColor: C.sage, backgroundColor: C.sageBg, fill: true, tension: 0.3, borderWidth: 2.5 },
+            { label: 'Thailand (~4.6% implied)', data: compound(0.046), borderColor: C.sage, backgroundColor: C.sageBg, fill: true, tension: 0.3, borderWidth: 2.5 },
+            { label: 'Thailand (~7.1% 6Wresearch mid)', data: compound(0.071), borderColor: C.sage, backgroundColor: 'transparent', borderDash: [6, 4], tension: 0.3, borderWidth: 2 },
           ],
         },
         options: {
@@ -215,10 +216,10 @@
         isSoulmet: true,
       },
       {
-        x: 690,
-        y: 8.2,
+        x: 690, // core price of the Gift Box inside the ฿590–890 target range
+        y: 8.2, // team-set target Editorial score, not a measured value
         r: isNarrow ? 6.5 : 8.5,
-        short: isNarrow ? 'Target ฿690' : 'Soulmet เป้าหมาย (฿690)',
+        short: isNarrow ? 'Target ฿690' : 'Soulmet เป้าหมาย (แกน ฿690)',
         dx: 0,
         dy: isNarrow ? -13 : -15,
         align: 'center',
@@ -232,7 +233,7 @@
           category: 'Home Fragrance',
           editorial: 8.2,
           channels: 'IG, Line OA, Shopee, TikTok Shop',
-          signature: 'Good Prayer Gift Box + Diffuser 100ml + Refill',
+          signature: 'Good Prayer Gift Box + Diffuser 100ml + Refill · Editorial 8.2 = เป้าหมายที่ทีมตั้งเอง',
           provenance: 'Target Plan',
         },
       },
