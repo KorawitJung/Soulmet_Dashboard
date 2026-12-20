@@ -20,7 +20,7 @@ const MIME = {
 };
 
 // Only these are public: the three pages, LICENSE, and everything under /assets/.
-const PAGES = new Set(['/index.html', '/soulmet.html', '/comparison.html', '/LICENSE']);
+const PAGES = new Set(['/index.html', '/soulmet.html', '/comparison.html', '/privacy.html', '/LICENSE']);
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
