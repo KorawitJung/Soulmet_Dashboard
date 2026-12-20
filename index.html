@@ -4,18 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1. Thailand Market Deep-Dive — Soulmet Market Intelligence</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./assets/vendor/fonts.css" />
+  <link rel="stylesheet" href="./assets/vendor/tailwind.css" />
+  <script src="./assets/vendor/three.min.js"></script>
+  <script src="./assets/vendor/chart.umd.js"></script>
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-[#b59c82]/30">
 <a href="#main" class="skip-link">ข้ามไปเนื้อหา</a>
   <div id="readProgress" class="fixed top-0 left-0 h-[2.5px] bg-[#6e5236] z-50 transition-all duration-100" style="width: 0%;"></div>
-  <canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="three-bg" aria-hidden="true"></canvas>
+  <canvas id="three-bg" aria-hidden="true"></canvas>
 
   <!-- 3-Page Persistent Navigation Header -->
   <header class="sticky top-0 z-40 bg-[#f7f4ee]/92 backdrop-blur-md border-b border-[var(--border)]">

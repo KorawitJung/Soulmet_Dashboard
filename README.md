@@ -23,6 +23,17 @@ node server.mjs
 
 Then open `http://127.0.0.1:8787`.
 
+## Rebuild Vendor Assets
+
+`assets/vendor/` (Tailwind CSS, Chart.js, a three.js subset, fonts) is generated and committed. Rebuild it only when you add Tailwind classes that are not yet in the CSS, or upgrade a library:
+
+```bash
+npm install
+npm run build:vendor
+```
+
+Tailwind scans `*.html` and `assets/*.js`, so new classes in those files require a rebuild.
+
 ## Update Data
 
 1. Edit only `assets/brands-db.js`, one brand per line. Keep the `{ }` and trailing `,`; escape apostrophes (`L\'arome`).
@@ -32,7 +43,7 @@ Then open `http://127.0.0.1:8787`.
 
 ## Deploy (GitHub Pages)
 
-Push to `main`, then Settings → Pages → Deploy from branch `main` / root. Wait 1–2 minutes and open the 3 URLs above. The pages load Tailwind, Chart.js and three.js from CDNs, so they need internet access.
+Push to `main`, then Settings → Pages → Deploy from branch `main` / root. Wait 1–2 minutes and open the 3 URLs above. The site is fully self-hosted (no CDN, no Google Fonts, no third-party requests), so it works offline and sends no visitor data to third parties.
 
 ## Image Credits
 
