@@ -1,6 +1,6 @@
 # Soulmet Market Intelligence & Strategy Website
 
-3-page interactive market intelligence, brand audit, and 100-brand competitive analysis website for **Soulmet** (`@soulmet.studio`), built in a **Warm Editorial (Linen & Travertine)** design system with responsive Desktop, iPad, and Mobile layouts.
+3-page interactive market intelligence, brand audit, and 100-brand competitive analysis website for **Soulmet** (`@soulmet.studio`), built in a **Vivid Editorial** design system (indigo ink, violet / pink / amber accents on a warm cream gradient) with responsive Desktop, iPad, and Mobile layouts.
 
 ## Live Demo (GitHub Pages)
 

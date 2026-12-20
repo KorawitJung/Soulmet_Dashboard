@@ -32,7 +32,7 @@
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   scene.add(new THREE.AmbientLight(0xfff8ee, 1.0));
-  const sunLight = new THREE.DirectionalLight(0xd4a373, 1.0);
+  const sunLight = new THREE.DirectionalLight(0xfb7185, 1.0);
   sunLight.position.set(5, 8, 6);
   scene.add(sunLight);
 
@@ -40,17 +40,17 @@
   vesselGroup.position.set(3.6, -0.2, -2.5);
   vesselGroup.add(new THREE.Mesh(
     new THREE.CylinderGeometry(0.9, 0.98, 1.8, 32),
-    new THREE.MeshPhysicalMaterial({ color: 0x9a7b5c, roughness: 0.3, transparent: true, opacity: 0.22 })
+    new THREE.MeshPhysicalMaterial({ color: 0xec4899, roughness: 0.25, transparent: true, opacity: 0.2 })
   ));
   const collar = new THREE.Mesh(
     new THREE.CylinderGeometry(0.4, 0.4, 0.28, 24),
-    new THREE.MeshStandardMaterial({ color: 0x1c1916, roughness: 0.4 })
+    new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.4, transparent: true, opacity: 0.55 })
   );
   collar.position.y = 1.04;
   vesselGroup.add(collar);
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(1.85, 0.01, 16, 80),
-    new THREE.MeshBasicMaterial({ color: 0x9a7b5c, transparent: true, opacity: 0.22 })
+    new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.45 })
   );
   ring.rotation.x = Math.PI / 2.5;
   vesselGroup.add(ring);
@@ -67,7 +67,7 @@
   pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const particles = new THREE.Points(
     pGeo,
-    new THREE.PointsMaterial({ color: 0x9a7b5c, size: 0.065, transparent: true, opacity: 0.32 })
+    new THREE.PointsMaterial({ color: 0xf59e0b, size: 0.09, transparent: true, opacity: 0.7 })
   );
   scene.add(particles);
 
