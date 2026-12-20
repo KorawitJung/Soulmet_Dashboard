@@ -10,7 +10,7 @@
 
 ## Highlights
 
-- **100 Brands Sold in Thailand (`assets/brands-db.js`, 6 `Verified` · 94 `Market Estimate`):** 53 Thai, 6 Asia (KR/JP), and 41 Global/Western brands across 5 price tiers (`Mass: 8`, `Entry SME: 9`, `Mid / Modern Trade: 24`, `Niche: 13`, `Luxury: 46`) with explicit `Verified` vs `Market Estimate` provenance tags.
+- **100 Brands Sold in Thailand (`assets/brands-db.js`, 6 `Verified` · 94 `Market Estimate`):** 53 Thai, 6 Asia (KR/JP), and 41 Global/Western brands across 5 price tiers (`Mass: 10`, `Entry SME: 7`, `Mid / Modern Trade: 26`, `Niche: 8`, `Luxury: 49`) assigned by the midpoint of each brand's price range (Mass <฿300 · Entry ฿300–449 · Mid ฿450–1,599 · Niche ฿1,600–2,499 · Luxury ≥฿2,500) with explicit `Verified` vs `Market Estimate` provenance tags.
 - **8 Interactive Chart.js Visualizations (`assets/charts.js` + `assets/brands-db.js`):** Market Trend Trajectory, All-100-Brands 2D Perceptual & Segment Bubble Map (Log Price × Editorial with filter pills & area-proportional 5-Tier density overlay), Porter's 5 Forces Radar, 4Ps Comparison, Value Chain Waterfall with live channel GP summary, SWOT/TOWS 2×2 Priority Matrix, 100-Brand Tier × Origin Stacked Bar, and 100-Brand Landscape Scatter.
 - **Real Soulmet & Benchmark Visuals:** Product photography (brand-owned; see Image Credits) for Copenn, Karmakamet, PAÑPURI, Journal Boutique, and Hanky House, plus real Soulmet product photos enhanced via Nano Banana (`assets/soulmet-good-prayer-nb.jpg`, `assets/soulmet-diffuser-suite-nb.jpg`, `assets/soulmet-giftset.jpg`).
 - **Three.js Ambient Motion:** Sunlit Three.js WebGL ambient motion (`assets/three-bg.js`) with `prefers-reduced-motion` support and on/off toggle.

@@ -591,9 +591,9 @@
       data: {
         labels: ['Product Craft', 'Margin Headroom', 'Channel Reach', 'Storytelling / Reels'],
         datasets: [
-          { label: 'Entry SME (฿250–390)', data: [5, 4, 8, 6], backgroundColor: C.soft, borderRadius: 6 },
+          { label: 'Entry SME (฿300–449)', data: [5, 4, 8, 6], backgroundColor: C.soft, borderRadius: 6 },
           { label: 'Target Mid-SME (฿590–890)', data: [8, 7.5, 8, 9], backgroundColor: C.sage, borderRadius: 6 },
-          { label: 'Niche / Luxury (฿1,450+)', data: [9.5, 9, 6, 9.5], backgroundColor: C.ink, borderRadius: 6 },
+          { label: 'Niche / Luxury (฿1,600+)', data: [9.5, 9, 6, 9.5], backgroundColor: C.ink, borderRadius: 6 },
         ],
       },
       options: {
@@ -705,7 +705,7 @@
     ];
     const avoidDefer = [
       { num: 7, x: 8.2, y: 3.6, short: '[WT] Modern Trade (GP 42% · กำไร 14.6%)', name: '[WT] ยังไม่รีบเข้า Modern Trade (GP 42% ทำให้กำไรสุทธิเหลือเพียง 14.6%)', dx: -10, dy: 2, align: 'right' },
-      { num: 8, x: 9.2, y: 2.1, short: '[WT] ชน 46 แบรนด์ Luxury ในห้างใหญ่', name: '[WT] เลี่ยงการชน 46 แบรนด์ Luxury ในห้างใหญ่และสงครามราคา Mass (<฿250)', dx: -10, dy: 2, align: 'right' },
+      { num: 8, x: 9.2, y: 2.1, short: '[WT] ชน 49 แบรนด์ Luxury ในห้างใหญ่', name: '[WT] เลี่ยงการชน 49 แบรนด์ Luxury ในห้างใหญ่และสงครามราคา Mass (<฿300)', dx: -10, dy: 2, align: 'right' },
     ];
 
     const swotMatrixPlugin = {
