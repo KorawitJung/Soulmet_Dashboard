@@ -14,18 +14,18 @@
 
   Chart.defaults.font.family = '"Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif';
   Chart.defaults.font.size = 11;
-  Chart.defaults.color = '#575047';
+  Chart.defaults.color = '#4c4670';
 
   const C = {
-    ink: '#1c1916',
-    muted: '#575047',
-    accent: '#6e5236',
-    soft: '#b59c82',
-    sage: '#26533e',
-    sageBg: 'rgba(38, 83, 62, 0.16)',
-    accentBg: 'rgba(110, 82, 54, 0.18)',
-    error: '#b42318',
-    grid: 'rgba(28, 25, 22, 0.08)',
+    ink: '#1e1b4b',
+    muted: '#4c4670',
+    accent: '#7c3aed',
+    soft: '#f472b6',
+    sage: '#059669',
+    sageBg: 'rgba(5, 150, 105, 0.16)',
+    accentBg: 'rgba(124, 58, 237, 0.18)',
+    error: '#e11d48',
+    grid: 'rgba(30, 27, 75, 0.08)',
   };
 
   const instances = {};
@@ -56,7 +56,7 @@
             tension: 0.32,
             borderWidth: 2.5,
             pointRadius: years.map((_, i) => (i === 0 || i === 7 ? 6 : 3.5)),
-            pointBackgroundColor: years.map((_, i) => (i === 0 || i === 7 ? C.sage : '#fffdf9')),
+            pointBackgroundColor: years.map((_, i) => (i === 0 || i === 7 ? C.sage : '#ffffff')),
             pointBorderColor: C.sage,
             pointBorderWidth: 2,
           }],
@@ -122,7 +122,7 @@
     ctx.textAlign = opts.align || 'center';
     ctx.textBaseline = opts.baseline || 'middle';
     ctx.lineWidth = opts.haloWidth || 3.2;
-    ctx.strokeStyle = opts.halo || 'rgba(247, 244, 238, 0.94)';
+    ctx.strokeStyle = opts.halo || 'rgba(255, 246, 236, 0.94)';
     ctx.lineJoin = 'round';
     ctx.strokeText(text, x, y);
     ctx.fillStyle = opts.color || C.ink;
@@ -260,8 +260,8 @@
       {
         label: isNarrow ? 'Soulmet (Now → Target)' : 'Soulmet (แบรนด์จริง ฿340 → เป้าหมาย ฿690)',
         data: soulmetDots,
-        backgroundColor: 'rgba(38, 83, 62, 0.96)',
-        borderColor: '#fffdf9',
+        backgroundColor: 'rgba(5, 150, 105, 0.96)',
+        borderColor: '#ffffff',
         borderWidth: 2.2,
         order: 1,
         _role: 'soulmet',
@@ -271,8 +271,8 @@
       datasets.push({
         label: isNarrow ? `5 แบรนด์เทียบ (${benchmarkDots.length})` : `5 แบรนด์เทียบหลัก Verified (${benchmarkDots.length})`,
         data: benchmarkDots,
-        backgroundColor: 'rgba(28, 25, 22, 0.9)',
-        borderColor: '#fffdf9',
+        backgroundColor: 'rgba(30, 27, 75, 0.9)',
+        borderColor: '#ffffff',
         borderWidth: 1.8,
         order: 2,
         _role: 'benchmarks',
@@ -282,8 +282,8 @@
       datasets.push({
         label: `Thai อื่นๆ (${thaiOtherDots.length})`,
         data: thaiOtherDots,
-        backgroundColor: 'rgba(38, 83, 62, 0.56)',
-        borderColor: 'rgba(27, 58, 43, 0.85)',
+        backgroundColor: 'rgba(14, 165, 233, 0.62)',
+        borderColor: 'rgba(3, 105, 161, 0.9)',
         borderWidth: 1,
         order: 3,
         _role: 'brands',
@@ -293,8 +293,8 @@
       datasets.push({
         label: `Asia KR/JP (${asiaDots.length})`,
         data: asiaDots,
-        backgroundColor: 'rgba(194, 120, 35, 0.72)',
-        borderColor: 'rgba(133, 77, 14, 0.92)',
+        backgroundColor: 'rgba(249, 115, 22, 0.72)',
+        borderColor: 'rgba(194, 65, 12, 0.92)',
         borderWidth: 1,
         order: 3,
         _role: 'brands',
@@ -304,8 +304,8 @@
       datasets.push({
         label: `Global / Western (${globalDots.length})`,
         data: globalDots,
-        backgroundColor: 'rgba(68, 64, 60, 0.5)',
-        borderColor: 'rgba(28, 25, 22, 0.78)',
+        backgroundColor: 'rgba(139, 92, 246, 0.6)',
+        borderColor: 'rgba(91, 33, 182, 0.85)',
         borderWidth: 1,
         order: 3,
         _role: 'brands',
@@ -316,8 +316,8 @@
       datasets.push({
         label: isNarrow ? 'ฟอง 5 Tier (Area ∝ N)' : `ฟองความหนาแน่น 5 Tier (พื้นที่ ∝ จำนวนแบรนด์ใน ${totalShown} ราย)`,
         data: tierBubbles,
-        backgroundColor: 'rgba(181, 156, 130, 0.16)',
-        borderColor: 'rgba(110, 82, 54, 0.45)',
+        backgroundColor: 'rgba(244, 114, 182, 0.16)',
+        borderColor: 'rgba(124, 58, 237, 0.45)',
         borderWidth: 1.4,
         order: 10,
         _role: 'density',
@@ -335,8 +335,8 @@
         const yTop = y.getPixelForValue(9.0);
         const yBot = y.getPixelForValue(7.5);
         ctx.save();
-        ctx.fillStyle = 'rgba(38, 83, 62, 0.08)';
-        ctx.strokeStyle = 'rgba(38, 83, 62, 0.48)';
+        ctx.fillStyle = 'rgba(5, 150, 105, 0.08)';
+        ctx.strokeStyle = 'rgba(5, 150, 105, 0.48)';
         ctx.lineWidth = 1.25;
         ctx.setLineDash([4, 4]);
         ctx.fillRect(x1, yTop, x2 - x1, yBot - yTop);
@@ -344,7 +344,7 @@
         ctx.setLineDash([]);
         if (!small) {
           ctx.font = '600 9.5px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif';
-          ctx.fillStyle = '#1b3a2b';
+          ctx.fillStyle = '#065f46';
           ctx.textAlign = 'center';
           ctx.fillText('White Space (฿590–890)', (x1 + x2) / 2, yTop - 8);
         }
@@ -398,7 +398,7 @@
               const yOff = d.dySign === -1 ? -(d.r + 10) : d.r + 10;
               drawLabel(ctx, txt, pos.x + xOff, pos.y + yOff, {
                 font: small ? '600 8px "Plus Jakarta Sans", sans-serif' : '600 9.5px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif',
-                color: '#6e5236',
+                color: '#7c3aed',
               });
             });
           }
@@ -522,8 +522,8 @@
         activeFilter = btn.dataset.bfilter || 'all';
         filterBtns.forEach((x) => {
           x.className = x === btn
-            ? 'bubble-filter-btn px-2.5 py-1 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium'
-            : 'bubble-filter-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)] hover:text-[#1c1916]';
+            ? 'bubble-filter-btn px-2.5 py-1 rounded-full bg-[#1e1b4b] text-[#fff6ec] font-medium'
+            : 'bubble-filter-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#ffffff] text-[var(--muted)] hover:text-[#1e1b4b]';
         });
         redraw();
       });
@@ -534,8 +534,8 @@
         showDensity = !showDensity;
         densityBtn.textContent = showDensity ? 'ฟอง 5 Tier: ON' : 'ฟอง 5 Tier: OFF';
         densityBtn.className = showDensity
-          ? 'bubble-density-btn px-2.5 py-1 rounded-full bg-[#efeae0] text-[#6e5236] border border-[#6e5236]/30 font-medium'
-          : 'bubble-density-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)]';
+          ? 'bubble-density-btn px-2.5 py-1 rounded-full bg-[#f5ecff] text-[#7c3aed] border border-[#7c3aed]/30 font-medium'
+          : 'bubble-density-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[#ffffff] text-[var(--muted)]';
         redraw();
       });
     }
@@ -558,7 +558,7 @@
         datasets: [{
           label: 'ระดับแรงกดดันอุตสาหกรรม (1–5)',
           data: [4.5, 4.5, 4.0, 3.5, 2.5],
-          backgroundColor: 'rgba(180, 35, 24, 0.16)',
+          backgroundColor: 'rgba(225, 29, 72, 0.16)',
           borderColor: C.error,
           borderWidth: 2,
           pointBackgroundColor: C.error,
@@ -631,10 +631,10 @@
     if (strip) {
       const pct = ((net / retail) * 100).toFixed(1);
       strip.innerHTML = `
-        <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">COGS รวม (หัวน้ำหอม+ขวด+OEM)</div><div class="font-bold text-[#1c1916]">฿${frag + pack + oem} (${(((frag + pack + oem) / retail) * 100).toFixed(1)}%)</div></div>
-        <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">Channel GP &amp; ขนส่ง</div><div class="font-bold text-[#6e5236]">-฿${chan.cost} (${((chan.cost / retail) * 100).toFixed(1)}%)</div></div>
-        <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">งบ Ads / KOL (15%)</div><div class="font-bold text-[#1c1916]">-฿${mkt} (15.0%)</div></div>
-        <div class="p-3 rounded-xl ${(net / retail) * 100 >= (A.gatePct || 25) ? 'bg-[#26533e]/10 border-[#26533e]/30 text-[#1b3a2b]' : 'bg-[#b42318]/10 border-[#b42318]/30 text-[#b42318]'} border"><div class="text-[11px]">Net Contribution Margin</div><div class="font-bold text-sm">฿${net} (${pct}%)</div></div>
+        <div class="p-3 rounded-xl bg-[#ffffff] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">COGS รวม (หัวน้ำหอม+ขวด+OEM)</div><div class="font-bold text-[#1e1b4b]">฿${frag + pack + oem} (${(((frag + pack + oem) / retail) * 100).toFixed(1)}%)</div></div>
+        <div class="p-3 rounded-xl bg-[#ffffff] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">Channel GP &amp; ขนส่ง</div><div class="font-bold text-[#7c3aed]">-฿${chan.cost} (${((chan.cost / retail) * 100).toFixed(1)}%)</div></div>
+        <div class="p-3 rounded-xl bg-[#ffffff] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">งบ Ads / KOL (15%)</div><div class="font-bold text-[#1e1b4b]">-฿${mkt} (15.0%)</div></div>
+        <div class="p-3 rounded-xl ${(net / retail) * 100 >= (A.gatePct || 25) ? 'bg-[#059669]/10 border-[#059669]/30 text-[#065f46]' : 'bg-[#e11d48]/10 border-[#e11d48]/30 text-[#e11d48]'} border"><div class="text-[11px]">Net Contribution Margin</div><div class="font-bold text-sm">฿${net} (${pct}%)</div></div>
       `;
     }
 
@@ -659,7 +659,7 @@
             C.soft,
             C.soft,
             C.accent,
-            '#8a8073',
+            '#6b6494',
             net >= 140 ? C.sage : C.error,
           ],
           borderRadius: 6,
@@ -722,17 +722,17 @@
 
         ctx.save();
         // 4 subtle 2x2 quadrant backgrounds
-        ctx.fillStyle = 'rgba(38, 83, 62, 0.06)';
+        ctx.fillStyle = 'rgba(5, 150, 105, 0.06)';
         ctx.fillRect(left, top, mx - left, my - top);
-        ctx.fillStyle = 'rgba(110, 82, 54, 0.06)';
+        ctx.fillStyle = 'rgba(124, 58, 237, 0.06)';
         ctx.fillRect(mx, top, right - mx, my - top);
-        ctx.fillStyle = 'rgba(138, 128, 115, 0.05)';
+        ctx.fillStyle = 'rgba(124, 58, 237, 0.05)';
         ctx.fillRect(left, my, mx - left, bottom - my);
-        ctx.fillStyle = 'rgba(180, 35, 24, 0.05)';
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.05)';
         ctx.fillRect(mx, my, right - mx, bottom - my);
 
         // Crisp 2x2 quadrant divider lines at x = 5, y = 5
-        ctx.strokeStyle = 'rgba(28, 25, 22, 0.3)';
+        ctx.strokeStyle = 'rgba(30, 27, 75, 0.3)';
         ctx.lineWidth = 1.25;
         ctx.setLineDash([5, 4]);
         ctx.beginPath();
@@ -750,20 +750,20 @@
         ctx.font = qFont;
         ctx.textBaseline = 'top';
         ctx.textAlign = 'left';
-        ctx.fillStyle = 'rgba(27, 58, 43, 0.85)';
+        ctx.fillStyle = 'rgba(6, 95, 70, 0.85)';
         ctx.fillText(small ? 'QUICK WINS (WO)' : 'QUICK WINS · ทำทันที (WO)', left + 6, top + 5);
 
         ctx.textAlign = 'right';
-        ctx.fillStyle = 'rgba(92, 66, 40, 0.85)';
+        ctx.fillStyle = 'rgba(91, 33, 182, 0.85)';
         ctx.fillText(small ? 'STRATEGIC (SO/ST)' : 'STRATEGIC BETS · เฟส 2–3 (SO / ST)', right - 6, top + 5);
 
         ctx.textBaseline = 'bottom';
         ctx.textAlign = 'left';
-        ctx.fillStyle = 'rgba(87, 80, 71, 0.8)';
+        ctx.fillStyle = 'rgba(76, 70, 112, 0.8)';
         ctx.fillText(small ? 'FILL-INS' : 'FILL-INS · ทำเสริมเมื่อพร้อม', left + 6, bottom - 5);
 
         ctx.textAlign = 'right';
-        ctx.fillStyle = 'rgba(180, 35, 24, 0.85)';
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.85)';
         ctx.fillText(small ? 'AVOID (WT)' : 'AVOID / DEFER · เลี่ยงหรือชะลอ (WT)', right - 6, bottom - 5);
         ctx.restore();
       },
@@ -771,10 +771,10 @@
         const { ctx, chartArea } = chart;
         const small = chartArea.width < 460;
         const groups = [
-          { items: quickWins, color: '#1b3a2b' },
-          { items: strategicBets, color: '#5c4228' },
-          { items: fillIns, color: '#575047' },
-          { items: avoidDefer, color: '#991b1b' },
+          { items: quickWins, color: '#065f46' },
+          { items: strategicBets, color: '#5b21b6' },
+          { items: fillIns, color: '#4c4670' },
+          { items: avoidDefer, color: '#be123c' },
         ];
         groups.forEach((g, dsIdx) => {
           const meta = chart.getDatasetMeta(dsIdx);
@@ -788,7 +788,7 @@
               ctx.font = '700 9.5px "Plus Jakarta Sans", sans-serif';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.fillStyle = '#fffdf9';
+              ctx.fillStyle = '#ffffff';
               ctx.fillText(String(d.num), pos.x, pos.y + 0.5);
               ctx.restore();
             } else {
@@ -813,7 +813,7 @@
             label: isNarrow ? 'Quick Wins (WO)' : 'Quick Wins · WO (Impact > 5, Effort < 5)',
             data: quickWins,
             backgroundColor: C.sage,
-            borderColor: '#fffdf9',
+            borderColor: '#ffffff',
             borderWidth: 2,
             pointRadius: dotRadius,
           },
@@ -821,15 +821,15 @@
             label: isNarrow ? 'Strategic Bets (SO/ST)' : 'Strategic Bets · SO/ST (Impact > 5, Effort > 5)',
             data: strategicBets,
             backgroundColor: C.accent,
-            borderColor: '#fffdf9',
+            borderColor: '#ffffff',
             borderWidth: 2,
             pointRadius: dotRadius,
           },
           {
             label: isNarrow ? 'Fill-ins' : 'Fill-ins (Impact < 5, Effort < 5)',
             data: fillIns,
-            backgroundColor: '#8a8073',
-            borderColor: '#fffdf9',
+            backgroundColor: '#6b6494',
+            borderColor: '#ffffff',
             borderWidth: 2,
             pointRadius: isNarrow ? 8.5 : 6.5,
           },
@@ -837,7 +837,7 @@
             label: isNarrow ? 'Avoid / Defer (WT)' : 'Avoid / Defer · WT (Impact < 5, Effort > 5)',
             data: avoidDefer,
             backgroundColor: C.error,
-            borderColor: '#fffdf9',
+            borderColor: '#ffffff',
             borderWidth: 2,
             pointRadius: dotRadius,
           },

@@ -144,9 +144,9 @@ window.getBrandsSummary = function () {
       data: {
         labels: ['Mass (<฿300)', 'Entry SME (฿300–449)', 'Mid / Modern (฿450–1,599)', 'Niche (฿1.6k–2.5k)', 'Luxury (฿2.5k+)'],
         datasets: [
-          { label: `Thai Brands (${db.filter(b => b.origin === 'Thai').length})`, data: countBy('Thai'), backgroundColor: '#26533e', borderRadius: 4 },
-          { label: `Asia KR/JP (${db.filter(b => b.origin === 'Asia').length})`, data: countBy('Asia'), backgroundColor: '#b59c82', borderRadius: 4 },
-          { label: `Global / Western (${db.filter(b => b.origin === 'Global').length})`, data: countBy('Global'), backgroundColor: '#1c1916', borderRadius: 4 },
+          { label: `Thai Brands (${db.filter(b => b.origin === 'Thai').length})`, data: countBy('Thai'), backgroundColor: '#059669', borderRadius: 4 },
+          { label: `Asia KR/JP (${db.filter(b => b.origin === 'Asia').length})`, data: countBy('Asia'), backgroundColor: '#f472b6', borderRadius: 4 },
+          { label: `Global / Western (${db.filter(b => b.origin === 'Global').length})`, data: countBy('Global'), backgroundColor: '#1e1b4b', borderRadius: 4 },
         ],
       },
       options: {
@@ -155,7 +155,7 @@ window.getBrandsSummary = function () {
         plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12 } } },
         scales: {
           x: { stacked: true, grid: { display: false } },
-          y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(28,25,22,0.08)' }, title: { display: true, text: 'จำนวนแบรนด์ (จาก 100)' } },
+          y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(30, 27, 75, 0.08)' }, title: { display: true, text: 'จำนวนแบรนด์ (จาก 100)' } },
         },
       },
     });
@@ -179,27 +179,27 @@ window.getBrandsSummary = function () {
               { x: 340, y: 6.8, raw: { name: 'Soulmet (ปัจจุบัน)', priceMin: 290, priceMax: 390, tier: 'Entry SME' } },
               { x: 690, y: 8.2, raw: { name: 'Soulmet (Target White Space)', priceMin: 590, priceMax: 890, tier: 'Target Mid-SME' } },
             ],
-            backgroundColor: '#d97706',
-            borderColor: '#1c1916',
+            backgroundColor: '#f59e0b',
+            borderColor: '#1e1b4b',
             borderWidth: 2,
             pointRadius: 9,
           },
           {
             label: `Thai Brands อื่นๆ (${db.filter(b => b.origin === 'Thai' && !b.highlight).length})`,
             data: db.filter((b) => b.origin === 'Thai' && !b.highlight).map(toPoint),
-            backgroundColor: 'rgba(38, 83, 62, 0.80)',
+            backgroundColor: 'rgba(14, 165, 233, 0.75)',
             pointRadius: 5.5,
           },
           {
             label: `Asia KR/JP (${db.filter(b => b.origin === 'Asia').length})`,
             data: db.filter((b) => b.origin === 'Asia').map(toPoint),
-            backgroundColor: 'rgba(181, 156, 130, 0.92)',
+            backgroundColor: 'rgba(244, 114, 182, 0.92)',
             pointRadius: 5.5,
           },
           {
             label: `Global / Western (${db.filter(b => b.origin === 'Global').length})`,
             data: db.filter((b) => b.origin === 'Global').map(toPoint),
-            backgroundColor: 'rgba(28, 25, 22, 0.70)',
+            backgroundColor: 'rgba(30, 27, 75, 0.70)',
             pointRadius: 5.5,
           },
         ],
@@ -222,14 +222,14 @@ window.getBrandsSummary = function () {
           x: {
             min: 0,
             max: 8200,
-            grid: { color: 'rgba(28,25,22,0.08)' },
+            grid: { color: 'rgba(30, 27, 75, 0.08)' },
             title: { display: true, text: 'ราคาเฉลี่ยโดยประมาณ (THB — Capped ที่ ฿8,000 เพื่อให้อ่านง่าย)' },
             ticks: { callback: (v) => `฿${v}` },
           },
           y: {
             min: 2,
             max: 10.4,
-            grid: { color: 'rgba(28,25,22,0.08)' },
+            grid: { color: 'rgba(30, 27, 75, 0.08)' },
             title: { display: true, text: 'Functional (2) → Design / Luxury Editorial (10)' },
           },
         },
@@ -266,12 +266,12 @@ window.getBrandsSummary = function () {
     if (countEl) countEl.textContent = `แสดง ${list.length} จาก ${db.length} แบรนด์`;
 
     tbody.innerHTML = list.map((b, idx) => `
-      <tr class="${b.highlight ? 'bg-[#26533e]/12 font-medium' : 'hover:bg-[#f7f4ee]/80'}">
+      <tr class="${b.highlight ? 'bg-[#059669]/12 font-medium' : 'hover:bg-[#fff6ec]/80'}">
         <td class="p-3.5 text-[var(--muted)]">${idx + 1}</td>
-        <td class="p-3.5 font-semibold ${b.highlight ? 'text-[#26533e]' : 'text-[#1c1916]'}">${b.name}</td>
+        <td class="p-3.5 font-semibold ${b.highlight ? 'text-[#059669]' : 'text-[#1e1b4b]'}">${b.name}</td>
         <td class="p-3.5">${b.origin}</td>
-        <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-[#efeae0] text-[#1c1916]">${b.tier}</span></td>
-        <td class="p-3.5 tabular-nums font-medium text-[#1c1916]">฿${b.priceMin.toLocaleString()}–฿${b.priceMax.toLocaleString()}</td>
+        <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-[#f5ecff] text-[#1e1b4b]">${b.tier}</span></td>
+        <td class="p-3.5 tabular-nums font-medium text-[#1e1b4b]">฿${b.priceMin.toLocaleString()}–฿${b.priceMax.toLocaleString()}</td>
         <td class="p-3.5">${b.category}</td>
         <td class="p-3.5">${b.channels}</td>
         <td class="p-3.5 text-[var(--muted)]">${b.signature}</td>
@@ -286,8 +286,8 @@ window.getBrandsSummary = function () {
       setter(btn.dataset.val);
       btns.forEach((x) => {
         x.className = x === btn
-          ? `${selector.slice(1)} px-3 py-1 rounded-full bg-[#1c1916] text-[#f7f4ee] font-medium`
-          : `${selector.slice(1)} px-3 py-1 rounded-full border border-[var(--border)] bg-[#fffdf9] text-[var(--muted)] hover:text-[#1c1916]`;
+          ? `${selector.slice(1)} px-3 py-1 rounded-full bg-[#1e1b4b] text-[#fff6ec] font-medium`
+          : `${selector.slice(1)} px-3 py-1 rounded-full border border-[var(--border)] bg-[#ffffff] text-[var(--muted)] hover:text-[#1e1b4b]`;
       });
       renderRows();
     }));
