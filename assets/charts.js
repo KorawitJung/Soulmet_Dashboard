@@ -193,14 +193,6 @@
       })
       .filter(Boolean);
 
-    const benchLayout = {
-      'Hanky House': { short: 'Hanky House', dx: 0, dy: 14, align: 'center' },
-      Karmakamet: { short: 'Karmakamet', dx: 6, dy: -13, align: 'left' },
-      'Journal Boutique': { short: 'Journal', dx: -10, dy: 13, align: 'right' },
-      Copenn: { short: 'Copenn', dx: -10, dy: -11, align: 'right' },
-      'PAÑPURI': { short: 'PAÑPURI', dx: 0, dy: -13, align: 'center' },
-    };
-
     const soulmetRecord = allDb.find((b) => b.highlight) || { name: 'Soulmet', origin: 'Thai', tier: 'Entry SME', priceMin: 290, priceMax: 390, category: 'Home Fragrance', editorial: 6.8, channels: 'IG (@soulmet.studio), Line OA', provenance: 'Verified' };
     const soulmetDots = [
       {
@@ -238,16 +230,9 @@
       },
     ];
 
-    const benchmarkDots = filteredDb
-      .filter((b) => b.provenance === 'Verified' && !b.highlight)
-      .map((b) => ({
-        ...toBrandPoint(b, isNarrow ? 5 : 6.8),
-        ...(benchLayout[b.name] || { short: b.name, dx: 0, dy: -12, align: 'center' }),
-      }));
-
     const dotR = isNarrow ? 3.2 : 4.5;
     const thaiOtherDots = filteredDb
-      .filter((b) => b.origin === 'Thai' && b.provenance !== 'Verified')
+      .filter((b) => b.origin === 'Thai' && !b.highlight)
       .map((b) => toBrandPoint(b, dotR));
     const asiaDots = filteredDb
       .filter((b) => b.origin === 'Asia')
@@ -267,20 +252,9 @@
         _role: 'soulmet',
       },
     ];
-    if (benchmarkDots.length) {
-      datasets.push({
-        label: isNarrow ? `5 แบรนด์เทียบ (${benchmarkDots.length})` : `5 แบรนด์เทียบหลัก Verified (${benchmarkDots.length})`,
-        data: benchmarkDots,
-        backgroundColor: 'rgba(30, 27, 75, 0.9)',
-        borderColor: '#ffffff',
-        borderWidth: 1.8,
-        order: 2,
-        _role: 'benchmarks',
-      });
-    }
     if (thaiOtherDots.length) {
       datasets.push({
-        label: `Thai อื่นๆ (${thaiOtherDots.length})`,
+        label: `Thai (${thaiOtherDots.length})`,
         data: thaiOtherDots,
         backgroundColor: 'rgba(14, 165, 233, 0.62)',
         borderColor: 'rgba(3, 105, 161, 0.9)',
@@ -400,19 +374,6 @@
                 font: small ? '600 8px "Plus Jakarta Sans", sans-serif' : '600 9.5px "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif',
                 color: '#7c3aed',
               });
-            });
-          }
-        }
-
-        // Labels for 5 Verified Benchmarks (desktop/tablet)
-        const bIdx = datasets.findIndex((ds) => ds._role === 'benchmarks');
-        if (!small && bIdx >= 0) {
-          const bMeta = chart.getDatasetMeta(bIdx);
-          if (bMeta && !bMeta.hidden) {
-            bMeta.data.forEach((pt, idx) => {
-              const d = benchmarkDots[idx];
-              const pos = pt.getProps(['x', 'y'], true);
-              drawLabel(ctx, d.short, pos.x + d.dx, pos.y + d.dy, { font: lblFont, align: d.align, color: C.ink });
             });
           }
         }
