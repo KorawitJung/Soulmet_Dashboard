@@ -4,15 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1. Thailand Market Deep-Dive — Soulmet Market Intelligence</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./assets/vendor/fonts.css" />
+  <link rel="stylesheet" href="./assets/vendor/tailwind.css" />
+  <script src="./assets/vendor/three.min.js"></script>
+  <script src="./assets/vendor/chart.umd.js"></script>
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-[#b59c82]/30">
+<a href="#main" class="skip-link">ข้ามไปเนื้อหา</a>
   <div id="readProgress" class="fixed top-0 left-0 h-[2.5px] bg-[#6e5236] z-50 transition-all duration-100" style="width: 0%;"></div>
   <canvas id="three-bg" aria-hidden="true"></canvas>
 
@@ -34,7 +33,7 @@
     </div>
   </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 md:pb-20">
+  <main id="main" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 md:pb-20">
 
     <!-- PAGE 1 HERO -->
     <section class="py-10 sm:py-12 space-y-6">
@@ -54,7 +53,7 @@
           <span class="text-[#6e5236] italic font-medium">ครบทุกช่วงราคา ช่องทาง ซัพพลายเชน กฎหมาย และ 5 Frameworks</span>
         </h1>
         <p class="text-sm sm:text-base text-[var(--muted)]">
-          โครงสร้างตลาดเครื่องหอมบ้านในประเทศไทยตั้งแต่ระดับ Mass ต่ำกว่า ฿250 จนถึง Ultra-Luxury ฿4,950+ พร้อมเปรียบเทียบราคาต่อมิลลิลิตร (฿/ml), โครงสร้าง GP ช่องทางขาย, รายชื่อโรงงาน OEM ไทย และข้อจำกัดด้าน สคบ./อย.
+          โครงสร้างตลาดเครื่องหอมบ้านในประเทศไทยตั้งแต่ระดับ Mass ราคากลางต่ำกว่า ฿300 จนถึง Ultra-Luxury ฿4,950+ พร้อมเปรียบเทียบราคาต่อมิลลิลิตร (฿/ml), โครงสร้าง GP ช่องทางขาย, รายชื่อโรงงาน OEM ไทย และข้อจำกัดด้าน สคบ./อย.
         </p>
       </div>
 
@@ -107,7 +106,7 @@
           </div>
         </div>
         <div class="relative h-[260px] sm:h-[320px] w-full">
-          <canvas id="marketTrendChart"></canvas>
+          <canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="marketTrendChart"></canvas>
         </div>
         <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)] pt-1 border-t border-[var(--border)]">
           <span>*จุดทึบ = Verified Endpoints ($190.3M → $260.7M โดย Knowledge Sourcing, implied ~4.6%/ปี บนช่วง 7 ปี; ส่วน 6Wresearch รายงานช่วง 6.5%–7.8% CAGR จากฐานปีที่ต่างกัน) · จุดโปร่ง = เส้นจำลองระหว่างปี</span>
@@ -138,7 +137,7 @@
           <tbody class="divide-y divide-[var(--border)] text-[var(--muted)] tabular-nums">
             <tr>
               <td class="p-4 font-semibold text-[#1c1916]">1. Mass / Budget</td>
-              <td class="p-4 font-medium">&lt; ฿250</td>
+              <td class="p-4 font-medium">&lt; ฿300 (ราคากลาง)</td>
               <td class="p-4">นักศึกษา, ใช้ดับกลิ่นห้องน้ำ/รถยนต์</td>
               <td class="p-4">เจลปรับอากาศ, สเปรย์กระป๋อง, ก้านไม้ 30–50ml จากจีน</td>
               <td class="p-4">Glade, Ambipur, No-brand Shopee</td>
@@ -146,7 +145,7 @@
             </tr>
             <tr>
               <td class="p-4 font-semibold text-[#1c1916]">2. Entry SME</td>
-              <td class="p-4 font-medium">฿250 – ฿390</td>
+              <td class="p-4 font-medium">฿300 – ฿449 (ราคากลาง)</td>
               <td class="p-4">Gen Z, ซื้อลอง, จับฉลาก/ของขวัญงบประหยัด</td>
               <td class="p-4">Diffuser 50ml, เทียน Soy Wax 100–120g, ถุงหอมหิน</td>
               <td class="p-4">Soulmet (฿290–390), Hanky House 50ml (฿249)</td>
@@ -154,7 +153,7 @@
             </tr>
             <tr class="bg-[#26533e]/5">
               <td class="p-4 font-semibold text-[#26533e]">3. Mid / Modern Trade</td>
-              <td class="p-4 font-semibold text-[#26533e]">฿400 – ฿1,290</td>
+              <td class="p-4 font-semibold text-[#26533e]">฿450 – ฿1,599 (ราคากลาง)</td>
               <td class="p-4">คนทำงานคอนโด, แต่งบ้าน, ของขวัญขึ้นบ้านใหม่</td>
               <td class="p-4">Diffuser 100–150ml (อยู่ได้ 2–4 เดือน), ก้านไฟเบอร์ดำ, เครื่องพ่นไร้สาย</td>
               <td class="p-4">Hanky House 150ml (฿690–1,190), Refill 500ml (฿1,290)</td>
@@ -162,10 +161,10 @@
             </tr>
             <tr>
               <td class="p-4 font-semibold text-[#1c1916]">4. Niche / Artisanal</td>
-              <td class="p-4 font-medium">฿1,400 – ฿2,000</td>
+              <td class="p-4 font-medium">฿1,600 – ฿2,499 (ราคากลาง)</td>
               <td class="p-4">สายดีไซน์, สถาปนิก, นักท่องเที่ยวกำลังซื้อสูง</td>
               <td class="p-4">ขวดดีไซน์เฉพาะตัว 190–200ml, กลิ่นปรุงซับซ้อน, Flagship Store</td>
-              <td class="p-4">Copenn (฿1,600), Karmakamet (฿1,450–1,950), Journal (฿1,490–1,790)</td>
+              <td class="p-4">THANN (฿1,200–2,400), Erb (฿1,290–2,200), Journal (฿1,490–1,790)</td>
               <td class="p-4"><span class="px-2 py-0.5 rounded-full badge-verified">Verified</span></td>
             </tr>
             <tr>
@@ -361,11 +360,11 @@
       <!-- Live 100-Brand Empirical Summary Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs tabular-nums">
         <div class="editorial-surface rounded-xl p-3"><div class="text-[var(--muted)]">ฐานข้อมูลทั้งหมด</div><div class="font-editorial text-lg font-bold text-[#1c1916]">100 แบรนด์</div><div class="text-[11px] text-[var(--muted)]">ไทย 53 · เอเชีย 6 · สากล 41</div></div>
-        <div class="editorial-surface rounded-xl p-3"><div class="text-[var(--muted)]">Mass (&lt;฿250)</div><div class="font-editorial text-lg font-bold">8 แบรนด์</div><div class="text-[11px] text-[var(--muted)]">FMCG &amp; เจล/รีเทล</div></div>
-        <div class="editorial-surface rounded-xl p-3"><div class="text-[var(--muted)]">Entry SME</div><div class="font-editorial text-lg font-bold">9 แบรนด์</div><div class="text-[11px] text-[var(--muted)]">Soulmet อยู่ตรงนี้</div></div>
-        <div class="editorial-surface rounded-xl p-3 border-[#26533e]/40 bg-[#26533e]/5"><div class="text-[#26533e] font-semibold">Mid / Modern</div><div class="font-editorial text-lg font-bold text-[#26533e]">24 แบรนด์</div><div class="text-[11px] text-[#1b3a2b]">Target White Space</div></div>
-        <div class="editorial-surface rounded-xl p-3"><div class="text-[var(--muted)]">Niche (฿1.4k–2k)</div><div class="font-editorial text-lg font-bold">13 แบรนด์</div><div class="text-[11px] text-[var(--muted)]">Copenn / Karmakamet</div></div>
-        <div class="editorial-surface rounded-xl p-3"><div class="text-[var(--muted)]">Luxury (฿2.1k+)</div><div class="font-editorial text-lg font-bold text-[#b42318]">46 แบรนด์</div><div class="text-[11px] text-[var(--muted)]">แออัดสูงสุด (สากลนำ)</div></div>
+        <div class="editorial-surface rounded-xl p-3"><div class="text-[var(--muted)]">Mass (&lt;฿300)</div><div class="font-editorial text-lg font-bold">10 แบรนด์</div><div class="text-[11px] text-[var(--muted)]">FMCG &amp; เจล/รีเทล</div></div>
+        <div class="editorial-surface rounded-xl p-3"><div class="text-[var(--muted)]">Entry SME</div><div class="font-editorial text-lg font-bold">7 แบรนด์</div><div class="text-[11px] text-[var(--muted)]">Soulmet อยู่ตรงนี้</div></div>
+        <div class="editorial-surface rounded-xl p-3 border-[#26533e]/40 bg-[#26533e]/5"><div class="text-[#26533e] font-semibold">Mid / Modern</div><div class="font-editorial text-lg font-bold text-[#26533e]">26 แบรนด์</div><div class="text-[11px] text-[#1b3a2b]">Target White Space</div></div>
+        <div class="editorial-surface rounded-xl p-3"><div class="text-[var(--muted)]">Niche (฿1.6k–2.5k)</div><div class="font-editorial text-lg font-bold">8 แบรนด์</div><div class="text-[11px] text-[var(--muted)]">THANN / Journal</div></div>
+        <div class="editorial-surface rounded-xl p-3"><div class="text-[var(--muted)]">Luxury (฿2.5k+)</div><div class="font-editorial text-lg font-bold text-[#b42318]">49 แบรนด์</div><div class="text-[11px] text-[var(--muted)]">แออัดสูงสุด (สากลนำ)</div></div>
       </div>
 
       <div class="editorial-surface rounded-3xl overflow-hidden shadow-sm">
@@ -412,6 +411,7 @@
     </div>
   </nav>
 
+  <script src="./assets/assumptions.js"></script>
   <script src="./assets/three-bg.js"></script>
   <script src="./assets/brands-db.js"></script>
   <script src="./assets/charts.js"></script>
@@ -441,7 +441,7 @@
                 <div class="font-semibold text-[#1c1916]">2D Perceptual &amp; Segment Bubble Map (แสดงจริงครบทั้ง 100 แบรนด์)</div>
                 <p class="bubble-status-text text-[11px] text-[var(--muted)]">กำลังแสดง 100 แบรนด์จริงบนกราฟ (+ เป้าหมาย Soulmet ฿690) · ชี้หรือแตะที่จุดใดก็ได้เพื่อดูชื่อและราคา</p>
               </div>
-              <span class="px-2 py-0.5 rounded-full badge-verified text-[11px]">100 Real Brands Plotted</span>
+              <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">100 แบรนด์ (6 Verified · 94 Market Estimate)</span>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <div class="flex flex-wrap gap-1">
@@ -453,28 +453,28 @@
               </div>
               <button type="button" class="bubble-density-btn px-2.5 py-1 rounded-full bg-[#efeae0] text-[#6e5236] border border-[#6e5236]/30 font-medium">ฟอง 5 Tier: ON</button>
             </div>
-            <div class="relative h-[370px] sm:h-[440px] w-full"><canvas id="stpBubbleChart"></canvas></div>
+            <div class="relative h-[370px] sm:h-[440px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="stpBubbleChart"></canvas></div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
               <div class="font-semibold text-[#6e5236] uppercase tracking-wider">S · Segmentation (จาก 100 แบรนด์)</div>
               <h3 class="font-editorial text-xl font-semibold text-[#1c1916]">โครงสร้าง 5 กลุ่มหลักในตลาดไทย</h3>
               <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted)]">
-                <li><strong>Luxury (46 แบรนด์):</strong> แออัดที่สุด นำโดยสากล (Diptyque, Jo Malone, Chanel, Tamburins) และไทยระดับบน (PAÑPURI, Siam 1928)</li>
-                <li><strong>Niche (13 แบรนด์):</strong> แบรนด์ดีไซน์และเฮอริเทจ (Copenn, Karmakamet, Journal, MITH) ฿1,400–2,000</li>
-                <li><strong>Mid / Modern (24 แบรนด์):</strong> ส่วนใหญ่เป็นสปาสมุนไพร (Sabai Arom, Bath &amp; Bloom) หรือเน้นฟังก์ชัน/ลดราคา (Hanky House)</li>
-                <li><strong>Entry SME (9) &amp; Mass (8):</strong> แข่งขันราคาหนัก (&lt;฿390) กำไรบางเมื่อยิงแอด</li>
+                <li><strong>Luxury (49 แบรนด์):</strong> แออัดที่สุด นำโดยสากล (Diptyque, Jo Malone, Chanel, Tamburins) และไทยระดับบน (PAÑPURI, Siam 1928, Copenn)</li>
+                <li><strong>Niche (8 แบรนด์):</strong> แบรนด์ดีไซน์และเฮอริเทจ (Journal, THANN, Erb, MITH) ราคากลาง ฿1,600–2,499</li>
+                <li><strong>Mid / Modern (26 แบรนด์):</strong> ส่วนใหญ่เป็นสปาสมุนไพร (Sabai Arom, Bath &amp; Bloom) หรือเน้นฟังก์ชัน/ลดราคา (Hanky House)</li>
+                <li><strong>Entry SME (7) &amp; Mass (10):</strong> แข่งขันราคาหนัก (ราคากลาง &lt;฿450) กำไรบางเมื่อยิงแอด</li>
               </ul>
             </div>
             <div class="p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
               <div class="font-semibold text-[#6e5236] uppercase tracking-wider">T · Targeting</div>
               <h3 class="font-editorial text-xl font-semibold text-[#1c1916]">กลุ่มเป้าหมายที่หนีความแออัดได้จริง</h3>
-              <p class="text-[var(--muted)]">หลีกเลี่ยงทั้ง <strong>Luxury 46 แบรนด์</strong> (ต้นทุนห้างสูง) และ <strong>Mass/Entry 17 แบรนด์</strong> (สงครามราคา) แล้วเจาะกลุ่ม <strong>Aesthetic Condos + ของขวัญ/สายมูร่วมสมัย</strong> ในช่วง <strong>฿590–฿890</strong> ที่มีแบรนด์ Editorial ไทยแท้น้อยมากในกลุ่ม Mid-tier 24 แบรนด์</p>
+              <p class="text-[var(--muted)]">หลีกเลี่ยงทั้ง <strong>Luxury 49 แบรนด์</strong> (ต้นทุนห้างสูง) และ <strong>Mass/Entry 17 แบรนด์</strong> (สงครามราคา) แล้วเจาะกลุ่ม <strong>Aesthetic Condos + ของขวัญ/สายมูร่วมสมัย</strong> ในช่วง <strong>฿590–฿890</strong> ที่มีแบรนด์ Editorial ไทยแท้น้อยมากในกลุ่ม Mid-tier 26 แบรนด์</p>
             </div>
             <div class="p-5 rounded-2xl bg-[#26533e]/10 border border-[#26533e]/25 space-y-2">
               <div class="font-semibold text-[#26533e] uppercase tracking-wider">P · Positioning</div>
               <h3 class="font-editorial text-xl font-semibold text-[#1c1916]">ตำแหน่งจุดยืน (Soulmet White Space)</h3>
-              <p class="text-[#1b3a2b]"><strong>"Design-Led Thai Warm Editorial Home Fragrance"</strong> — ยกระดับความละมุนเทียบเท่าแบรนด์ Niche 13 แบรนด์ แต่ตั้งราคาเข้าถึงง่ายที่ ฿590–฿890 พร้อม Hero SKU อย่าง <strong>Good Prayer (น้ำอบไทย+กุหลาบ)</strong> ที่คู่แข่งตรงอย่าง Hanky House ไม่มี</p>
+              <p class="text-[#1b3a2b]"><strong>"Design-Led Thai Warm Editorial Home Fragrance"</strong> — ยกระดับความละมุนเทียบเท่าแบรนด์ Niche 8 แบรนด์ แต่ตั้งราคาเข้าถึงง่ายที่ ฿590–฿890 พร้อม Hero SKU อย่าง <strong>Good Prayer (น้ำอบไทย+กุหลาบ)</strong> ที่คู่แข่งตรงอย่าง Hanky House ไม่มี</p>
             </div>
           </div>
         </div>
@@ -486,7 +486,7 @@
               <span class="font-semibold text-[#1c1916]">5-Axis Radar Profile (100-Brand Context)</span>
               <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Score 1–5</span>
             </div>
-            <div class="relative h-[290px] sm:h-[330px] w-full"><canvas id="porterRadarChart"></canvas></div>
+            <div class="relative h-[290px] sm:h-[330px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="porterRadarChart"></canvas></div>
           </div>
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="p-4 rounded-xl bg-[#f7f4ee] border border-[var(--border)] space-y-1"><div class="flex justify-between font-semibold"><span>1. Rivalry (คู่แข่งเดิม)</span><span class="text-[#b42318]">4.5 / 5</span></div><p class="text-[var(--muted)]">พบคู่แข่งจริงถึง <strong>100 แบรนด์</strong> ในไทย (ไทย 53, เอเชีย 6, สากล 41) แออัดสูงสุดใน Luxury (46) และ Mid (24)</p></div>
@@ -500,13 +500,13 @@
       '4ps': `
         <div class="space-y-6">
           <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-2">
-            <div class="flex justify-between items-center"><span class="font-semibold text-[#1c1916]">น้ำหนักกลยุทธ์ 4Ps เทียบ 3 ช่วงราคา (Entry 9 แบรนด์ vs Mid 24 แบรนด์ vs Niche/Luxury 59 แบรนด์)</span><span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Analytical Weight 1–10</span></div>
-            <div class="relative h-[260px] sm:h-[310px] w-full"><canvas id="fourPsChart"></canvas></div>
+            <div class="flex justify-between items-center"><span class="font-semibold text-[#1c1916]">น้ำหนักกลยุทธ์ 4Ps เทียบ 3 ช่วงราคา (Entry 7 แบรนด์ vs Mid 26 แบรนด์ vs Niche/Luxury 57 แบรนด์)</span><span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Analytical Weight 1–10</span></div>
+            <div class="relative h-[260px] sm:h-[310px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="fourPsChart"></canvas></div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PRODUCT</div><p class="text-[var(--muted)]">ชนะ 24 แบรนด์ Mid-tier ด้วย <strong>Soy Wax 100% + Good Prayer</strong>, Diffuser 100ml ก้านไฟเบอร์ดำ และขวด Refill</p></div>
             <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PRICE</div><p class="text-[var(--muted)]">วางบันไดราคา <strong>฿290 (Entry) → ฿390 (Hero Candle) → ฿590–฿890 (100ml / Gift Box)</strong> ให้ Margin รอดค่าธรรมเนียมแพลตฟอร์ม</p></div>
-            <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PLACE</div><p class="text-[var(--muted)]">โฟกัส IG/Line OA (0% GP) + Shopee/TikTok (12–22%) ก่อนขยายไป Pop-up แทนการรีบชน 46 แบรนด์ใน Siam Paragon</p></div>
+            <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PLACE</div><p class="text-[var(--muted)]">โฟกัส IG/Line OA (0% GP) + Shopee/TikTok (สมมติฐาน ~18% + ฿35/ชิ้น) ก่อนขยายไป Pop-up แทนการรีบชน 46 แบรนด์ใน Siam Paragon</p></div>
             <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">PROMOTION</div><p class="text-[var(--muted)]">ใช้ Reels 7–15 วิ, Scent Choosing Guide แบบ Hanky House + ระบุสเปกชั่วโมง/ตร.ม. แบบ Karmakamet</p></div>
           </div>
         </div>
@@ -526,7 +526,7 @@
           </div>
           <div id="vcSummaryStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums"></div>
           <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f4ee] border border-[var(--border)]">
-            <div class="relative h-[280px] sm:h-[330px] w-full"><canvas id="valueChainChart"></canvas></div>
+            <div class="relative h-[280px] sm:h-[330px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="valueChainChart"></canvas></div>
           </div>
         </div>
       `,
@@ -540,18 +540,18 @@
               </div>
               <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">2×2 Action Matrix</span>
             </div>
-            <div class="relative h-[340px] sm:h-[400px] w-full"><canvas id="swotScatterChart"></canvas></div>
+            <div class="relative h-[340px] sm:h-[400px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="swotScatterChart"></canvas></div>
             <div class="sm:hidden grid grid-cols-1 gap-1.5 pt-2 border-t border-[var(--border)] text-[11px] text-[var(--muted)]">
               <div><strong class="text-[#26533e]">1.</strong> [WO] ลิงก์ Line OA + ปักหมุด IG · <strong class="text-[#26533e]">2.</strong> [WO] Reels 7–15 วิ + Scent Guide</div>
               <div><strong class="text-[#6e5236]">3.</strong> [SO] Good Prayer Gift Box ฿690–890 · <strong class="text-[#6e5236]">4.</strong> [ST] Diffuser 100ml + Refill · <strong class="text-[#6e5236]">5.</strong> [SO] Smoke-Test SG/CN</div>
-              <div><strong>6.</strong> [Fill-in] ถุงหอม/เทสเตอร์พกพา · <strong class="text-[#b42318]">7.</strong> [WT] Modern Trade GP 42% · <strong class="text-[#b42318]">8.</strong> [WT] ชน 46 แบรนด์ Luxury</div>
+              <div><strong>6.</strong> [Fill-in] ถุงหอม/เทสเตอร์พกพา · <strong class="text-[#b42318]">7.</strong> [WT] Modern Trade GP 42% · <strong class="text-[#b42318]">8.</strong> [WT] ชน 49 แบรนด์ Luxury</div>
             </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-4 rounded-2xl bg-[#26533e]/10 border border-[#26533e]/25 space-y-1.5"><div class="font-semibold text-[#26533e]">SO Strategy (จุดแข็ง + โอกาส)</div><p class="text-[#1b3a2b]">ชูเทียน <strong>Good Prayer</strong> และงานภาพ Warm Editorial บุกตลาดของขวัญ ฿590–฿890 ที่โดดเด่นกว่าแบรนด์สปาดั้งเดิมในกลุ่ม Mid-tier (24 แบรนด์) และต่อยอดสู่จีน CBEC</p></div>
             <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">WO Strategy (อุดจุดอ่อนรับโอกาส)</div><p class="text-[var(--muted)]">อุดรูรั่วหน้าบ้าน IG (เพิ่มลิงก์ Line OA, ปักหมุด 3 โพสต์, Scent Guide) และเพิ่ม Reels 7–15 วิ เพื่อดึงออร์แกนิกโดยไม่ต้องพึ่งห้าง</p></div>
             <div class="p-4 rounded-2xl bg-[#f7f4ee] border border-[var(--border)] space-y-1.5"><div class="font-semibold text-[#6e5236]">ST Strategy (จุดแข็งรับมืออุปสรรค)</div><p class="text-[var(--muted)]">หนีสงครามราคา 17 แบรนด์ใน Mass/Entry (&lt;฿390) และใช้เทียนหอมสร้างความต่างจาก Hanky House ซึ่งไม่มีหมวดเทียนในแคตตาล็อกหลัก</p></div>
-            <div class="p-4 rounded-2xl bg-[#b42318]/5 border border-[#b42318]/25 space-y-1.5"><div class="font-semibold text-[#b42318]">WT Strategy (ลดความเสี่ยง)</div><p class="text-[var(--muted)]">ยังไม่รีบเข้า Modern Trade (GP 42% ทำให้กำไรเหลือเพียง 14.6%) และไม่รีบชน 46 แบรนด์ Luxury จนกว่าจะสร้างฐานยอดขายออนไลน์และรู้ COGS จริง</p></div>
+            <div class="p-4 rounded-2xl bg-[#b42318]/5 border border-[#b42318]/25 space-y-1.5"><div class="font-semibold text-[#b42318]">WT Strategy (ลดความเสี่ยง)</div><p class="text-[var(--muted)]">ยังไม่รีบเข้า Modern Trade (GP 42% ทำให้กำไรเหลือเพียง 14.6%) และไม่รีบชน 49 แบรนด์ Luxury จนกว่าจะสร้างฐานยอดขายออนไลน์และรู้ COGS จริง</p></div>
           </div>
         </div>
       `

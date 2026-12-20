@@ -4,15 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3. Soulmet vs. Market Comparison — Soulmet Market Intelligence</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./assets/vendor/fonts.css" />
+  <link rel="stylesheet" href="./assets/vendor/tailwind.css" />
+  <script src="./assets/vendor/three.min.js"></script>
+  <script src="./assets/vendor/chart.umd.js"></script>
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body class="antialiased min-h-screen relative overflow-x-hidden selection:bg-[#b59c82]/30">
+<a href="#main" class="skip-link">ข้ามไปเนื้อหา</a>
   <div id="readProgress" class="fixed top-0 left-0 h-[2.5px] bg-[#6e5236] z-50 transition-all duration-100" style="width: 0%;"></div>
   <canvas id="three-bg" aria-hidden="true"></canvas>
 
@@ -34,7 +33,7 @@
     </div>
   </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 md:pb-20">
+  <main id="main" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-28 md:pb-20">
 
     <!-- PAGE 3 HERO -->
     <section class="py-10 sm:py-12 space-y-4 max-w-3xl">
@@ -85,7 +84,7 @@
               <td class="p-4 font-bold text-[#26533e]">฿5.80 / ml</td>
               <td class="p-4 font-semibold text-[#26533e]">Yes (฿390 Good Prayer)</td>
               <td class="p-4 text-[#1c1916]">มีเทียนน้ำอบ+กุหลาบเด่น แต่ขวดเล็กและยังไม่มี 100ml/Refill</td>
-              <td class="p-4"><a href="https://www.instagram.com/soulmet.studio/" target="_blank" class="underline text-[#26533e]">IG ↗</a></td>
+              <td class="p-4"><a href="https://www.instagram.com/soulmet.studio/" target="_blank" class="underline text-[#26533e]" rel="noopener noreferrer">IG ↗</a></td>
             </tr>
             <tr class="bg-[#efeae0]/45">
               <td class="p-4 font-semibold text-[#6e5236]">Hanky House (Direct)</td>
@@ -94,25 +93,25 @@
               <td class="p-4">฿4.60 – ฿4.98 / ml</td>
               <td class="p-4 font-semibold text-[#b42318]">No</td>
               <td class="p-4">เก่ง Hotel scents + Choosing Guide แต่ไม่มีเทียนหอมและภาพเน้นลดราคา</td>
-              <td class="p-4"><a href="https://www.hankyhouse.com/product/reed-diffuser/11000314447002477" target="_blank" class="underline text-[#6e5236]">Link ↗</a></td>
+              <td class="p-4"><a href="https://www.hankyhouse.com/product/reed-diffuser/11000314447002477" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">Link ↗</a></td>
             </tr>
             <tr>
               <td class="p-4 font-semibold text-[#1c1916]">Copenn</td>
               <td class="p-4">Niche Avant-Garde</td>
               <td class="p-4">฿1,600 (200ml)</td>
               <td class="p-4">฿8.00 / ml</td>
-              <td class="p-4">Yes (฿1,400+)</td>
+              <td class="p-4">Yes (฿1,100+)</td>
               <td class="p-4">เด่นหน้า Scent Index และขาย Refill ฿1,100 ดึงซื้อซ้ำ</td>
-              <td class="p-4"><a href="https://www.copenn.com/products/reed-diffuser" target="_blank" class="underline text-[#6e5236]">Link ↗</a></td>
+              <td class="p-4"><a href="https://www.copenn.com/products/reed-diffuser" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">Link ↗</a></td>
             </tr>
             <tr>
               <td class="p-4 font-semibold text-[#1c1916]">Karmakamet</td>
               <td class="p-4">Heritage Apothecary</td>
               <td class="p-4">฿1,450–฿1,950 (190ml)</td>
               <td class="p-4">฿7.63 – ฿10.26 / ml</td>
-              <td class="p-4">Yes (฿375–1,550)</td>
+              <td class="p-4">Yes (฿375–1,950)</td>
               <td class="p-4">ระบุสเปกชั่วโมงเผาไหม้/ขนาดห้องชัด ช่วยปิดการขายออนไลน์</td>
-              <td class="p-4"><a href="https://karmakamet.co.th/en/main/" target="_blank" class="underline text-[#6e5236]">Link ↗</a></td>
+              <td class="p-4"><a href="https://karmakamet.co.th/en/main/" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">Link ↗</a></td>
             </tr>
             <tr>
               <td class="p-4 font-semibold text-[#1c1916]">Journal Boutique</td>
@@ -121,7 +120,7 @@
               <td class="p-4">N/A (Diffuser focus)</td>
               <td class="p-4">No</td>
               <td class="p-4">เล่าเรื่องวัฒนธรรมไทยร่วมสมัย 2 ภาษา คู่ขวดลอนดีไซน์ชัด</td>
-              <td class="p-4"><a href="https://journal-boutique.com/products/lom-rai-vine-home-fragrance-diffuser" target="_blank" class="underline text-[#6e5236]">Link ↗</a></td>
+              <td class="p-4"><a href="https://journal-boutique.com/products/lom-rai-vine-home-fragrance-diffuser" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">Link ↗</a></td>
             </tr>
             <tr>
               <td class="p-4 font-semibold text-[#1c1916]">PAÑPURI</td>
@@ -130,7 +129,7 @@
               <td class="p-4">฿26.90 / ml</td>
               <td class="p-4">Yes (฿2,100+)</td>
               <td class="p-4">วางโน้ตหลักใต้ชื่อสินค้าทันที + ประโยคบรรยายอารมณ์ 1 บรรทัด</td>
-              <td class="p-4"><a href="https://panpuri.com/product/ambience-diffuser-30/" target="_blank" class="underline text-[#6e5236]">Link ↗</a></td>
+              <td class="p-4"><a href="https://panpuri.com/product/ambience-diffuser-30/" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">Link ↗</a></td>
             </tr>
           </tbody>
         </table>
@@ -139,26 +138,26 @@
       <!-- Product Gallery View -->
       <div id="benchGallery" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5">
         <article class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-[#eae3d7] relative"><img src="./assets/copenn.jpg" alt="Copenn Reed Diffuser" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1c1916]/90 text-[#f7f4ee]">฿1,600 (200ml)</span></div>
-          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">1. Copenn</strong><a href="https://www.copenn.com/products/reed-diffuser" target="_blank" class="underline text-[#6e5236]">copenn.com ↗</a></div>
+          <div class="aspect-[16/10] bg-[#eae3d7] relative"><img loading="lazy" decoding="async" src="./assets/copenn.jpg" alt="Copenn Reed Diffuser" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1c1916]/90 text-[#f7f4ee]">฿1,600 (200ml)</span></div>
+          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">1. Copenn</strong><a href="https://www.copenn.com/products/reed-diffuser" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">copenn.com ↗</a></div>
         </article>
         <article class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-[#231f1e] relative"><img src="./assets/karmakamet.png" alt="Karmakamet" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1c1916]/90 text-[#f7f4ee]">฿1,450–1,950</span></div>
-          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">2. Karmakamet</strong><a href="https://karmakamet.co.th/en/main/" target="_blank" class="underline text-[#6e5236]">karmakamet.co.th ↗</a></div>
+          <div class="aspect-[16/10] bg-[#231f1e] relative"><img loading="lazy" decoding="async" src="./assets/karmakamet.png" alt="Karmakamet" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1c1916]/90 text-[#f7f4ee]">฿1,450–1,950</span></div>
+          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">2. Karmakamet</strong><a href="https://karmakamet.co.th/en/main/" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">karmakamet.co.th ↗</a></div>
         </article>
         <article class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-white relative"><img src="./assets/panpuri.jpg" alt="PAÑPURI" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1c1916]/90 text-[#f7f4ee]">฿2,690 (100ml)</span></div>
-          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">3. PAÑPURI</strong><a href="https://panpuri.com/product/ambience-diffuser-30/" target="_blank" class="underline text-[#6e5236]">panpuri.com ↗</a></div>
+          <div class="aspect-[16/10] bg-white relative"><img loading="lazy" decoding="async" src="./assets/panpuri.jpg" alt="PAÑPURI" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1c1916]/90 text-[#f7f4ee]">฿2,690 (100ml)</span></div>
+          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">3. PAÑPURI</strong><a href="https://panpuri.com/product/ambience-diffuser-30/" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">panpuri.com ↗</a></div>
         </article>
         <article class="editorial-surface rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-[#f5f0e6] relative"><img src="./assets/journal.png" alt="Journal Boutique" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1c1916]/90 text-[#f7f4ee]">฿1,490–1,790</span></div>
-          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">4. Journal Boutique</strong><a href="https://journal-boutique.com/products/lom-rai-vine-home-fragrance-diffuser" target="_blank" class="underline text-[#6e5236]">journal-boutique.com ↗</a></div>
+          <div class="aspect-[16/10] bg-[#f5f0e6] relative"><img loading="lazy" decoding="async" src="./assets/journal.png" alt="Journal Boutique" class="w-full h-full object-cover" /><span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#1c1916]/90 text-[#f7f4ee]">฿1,490–1,790</span></div>
+          <div class="p-4 flex justify-between items-center text-xs"><strong class="font-editorial text-lg">4. Journal Boutique</strong><a href="https://journal-boutique.com/products/lom-rai-vine-home-fragrance-diffuser" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">journal-boutique.com ↗</a></div>
         </article>
         <article class="md:col-span-2 editorial-surface rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border-[#6e5236]/45">
-          <div class="md:col-span-5 aspect-[16/10] md:aspect-auto bg-[#eae3d7] relative"><img src="./assets/hankyhouse.webp" alt="Hanky House Reed Diffuser" class="w-full h-full object-cover" /><span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#6e5236] text-white">Direct Benchmark</span></div>
+          <div class="md:col-span-5 aspect-[16/10] md:aspect-auto bg-[#eae3d7] relative"><img loading="lazy" decoding="async" src="./assets/hankyhouse.webp" alt="Hanky House Reed Diffuser" class="w-full h-full object-cover" /><span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#6e5236] text-white">Direct Benchmark</span></div>
           <div class="md:col-span-7 p-5 flex flex-col justify-between text-xs space-y-2">
             <div><strong class="font-editorial text-xl">5. Hanky House — Reed Diffuser (฿249–฿1,290)</strong><p class="text-[var(--muted)] mt-1">คู่แข่งตรงที่สุดด้านราคาและการเข้าถึง Modern Trade แต่ไม่มีเทียนหอมไขถั่วเหลืองในแคตตาล็อกหลัก</p></div>
-            <div class="pt-2 border-t border-[var(--border)] flex justify-between"><span class="text-[var(--muted)]">Official Reference</span><a href="https://www.hankyhouse.com/product/reed-diffuser/11000314447002477" target="_blank" class="underline text-[#6e5236]">hankyhouse.com ↗</a></div>
+            <div class="pt-2 border-t border-[var(--border)] flex justify-between"><span class="text-[var(--muted)]">Official Reference</span><a href="https://www.hankyhouse.com/product/reed-diffuser/11000314447002477" target="_blank" class="underline text-[#6e5236]" rel="noopener noreferrer">hankyhouse.com ↗</a></div>
           </div>
         </article>
       </div>
@@ -182,16 +181,16 @@
             <div class="font-semibold text-xs sm:text-sm text-[#1c1916]">ความหนาแน่นคู่แข่งแยกตาม Price Tier × สัญชาติ</div>
             <span class="px-2 py-0.5 rounded-full badge-verified text-[11px]">100 Brands</span>
           </div>
-          <div class="relative h-[270px] sm:h-[300px] w-full"><canvas id="brandTierOriginChart"></canvas></div>
-          <p class="text-xs text-[var(--muted)]">Luxury แออัดถึง 46 แบรนด์ (สากลนำ) ส่วนแบรนด์ไทยใน Mid-tier (24 แบรนด์) ส่วนใหญ่เน้นสปาสมุนไพร เปิดช่องว่างให้ Warm Editorial</p>
+          <div class="relative h-[270px] sm:h-[300px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="brandTierOriginChart"></canvas></div>
+          <p class="text-xs text-[var(--muted)]">Luxury แออัดถึง 49 แบรนด์ (สากลนำ) ส่วนแบรนด์ไทยใน Mid-tier (26 แบรนด์) ส่วนใหญ่เน้นสปาสมุนไพร เปิดช่องว่างให้ Warm Editorial</p>
         </div>
         <div class="lg:col-span-7 editorial-surface rounded-3xl p-5 space-y-3">
           <div class="flex justify-between items-center gap-2">
             <div class="font-semibold text-xs sm:text-sm text-[#1c1916]">แผนที่ 100 แบรนด์ในไทย (ราคาเฉลี่ย vs. ระดับ Design/Editorial)</div>
             <span class="px-2 py-0.5 rounded-full badge-assumption text-[11px]">Interactive Scatter</span>
           </div>
-          <div class="relative h-[270px] sm:h-[300px] w-full"><canvas id="allBrandsScatterChart"></canvas></div>
-          <p class="text-xs text-[var(--muted)]">จุดสีส้มทองคือ Soulmet ปัจจุบัน (฿340) และเป้าหมาย (฿690) ซึ่งหลบความแออัดของทั้ง Mass (&lt;฿250) และ Luxury (46 แบรนด์)</p>
+          <div class="relative h-[270px] sm:h-[300px] w-full"><canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="allBrandsScatterChart"></canvas></div>
+          <p class="text-xs text-[var(--muted)]">จุดสีเขียวเข้มคือ Soulmet ปัจจุบัน (฿340) และเป้าหมาย (฿690) ซึ่งหลบความแออัดของทั้ง Mass (&lt;฿300) และ Luxury (49 แบรนด์)</p>
         </div>
       </div>
 
@@ -267,7 +266,7 @@
             <div class="font-semibold text-sm text-[#1c1916]">2D Perceptual &amp; Segment Bubble Map (แสดงจริงครบทั้ง 100 แบรนด์ + ฟองความหนาแน่น 5 Tier)</div>
             <p class="bubble-status-text text-xs text-[var(--muted)]">กำลังแสดง 100 แบรนด์จริงบนกราฟ (+ เป้าหมาย Soulmet ฿690) · ชี้หรือแตะที่จุดใดก็ได้เพื่อดูชื่อและราคา</p>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full badge-verified text-xs font-medium">100 Real Brands Plotted</span>
+          <span class="px-2.5 py-0.5 rounded-full badge-assumption text-xs font-medium">100 แบรนด์ (6 Verified · 94 Market Estimate)</span>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap gap-1">
@@ -280,27 +279,29 @@
           <button type="button" class="bubble-density-btn px-2.5 py-1 rounded-full bg-[#efeae0] text-[#6e5236] border border-[#6e5236]/30 font-medium">ฟอง 5 Tier: ON</button>
         </div>
         <div class="relative h-[380px] sm:h-[450px] w-full">
-          <canvas id="compareBubbleChart"></canvas>
+          <canvas role="img" aria-label="กราฟข้อมูล (ดูตารางหรือคำอธิบายใต้กราฟ)" id="compareBubbleChart"></canvas>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div class="lg:col-span-7 editorial-surface rounded-3xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3 text-xs tabular-nums">
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">PAÑPURI (Luxury)</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#881337]" style="width:100%"></div></div><div class="col-span-3 text-right">฿2,690–4,950</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">Karmakamet / Copenn</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#575047]" style="width:48%"></div></div><div class="col-span-3 text-right">฿1,450–1,950</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">Journal Boutique</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#78716c]" style="width:42%"></div></div><div class="col-span-3 text-right">฿1,490–1,790</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-bold text-[#6e5236]">Hanky House (Direct)</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#9a7b5c]" style="width:30%"></div></div><div class="col-span-3 text-right font-bold text-[#6e5236]">฿249–1,290</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-bold text-[var(--sage)]">Target White Space</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] border border-dashed border-[#26533e] overflow-hidden"><div class="h-full rounded-full bg-[#26533e]/85" style="width:24%"></div></div><div class="col-span-3 text-right font-bold text-[var(--sage)]">฿590–฿890</div></div>
-            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-bold text-[#1c1916]">Soulmet (ปัจจุบัน)</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#1c1916]" style="width:14%"></div></div><div class="col-span-3 text-right font-bold">฿290–฿390</div></div>
+            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">PAÑPURI (Luxury)</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#881337]" style="width:100%"></div></div><div class="col-span-3 text-right">฿2,100–4,950</div></div>
+            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">Copenn</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#575047]" style="width:85%"></div></div><div class="col-span-3 text-right">฿1,100–4,200</div></div>
+            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">Karmakamet</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#575047]" style="width:39%"></div></div><div class="col-span-3 text-right">฿375–1,950</div></div>
+            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-medium">Journal Boutique</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#78716c]" style="width:36%"></div></div><div class="col-span-3 text-right">฿1,490–1,790</div></div>
+            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-bold text-[#6e5236]">Hanky House (Direct)</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#9a7b5c]" style="width:26%"></div></div><div class="col-span-3 text-right font-bold text-[#6e5236]">฿249–1,290</div></div>
+            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-bold text-[var(--sage)]">Target White Space</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] border border-dashed border-[#26533e] overflow-hidden"><div class="h-full rounded-full bg-[#26533e]/85" style="width:18%"></div></div><div class="col-span-3 text-right font-bold text-[var(--sage)]">฿590–฿890</div></div>
+            <div class="grid grid-cols-12 items-center gap-3"><div class="col-span-5 sm:col-span-4 font-bold text-[#1c1916]">Soulmet (ปัจจุบัน)</div><div class="col-span-4 sm:col-span-5 h-3.5 rounded-full bg-[#efeae0] overflow-hidden"><div class="h-full rounded-full bg-[#1c1916]" style="width:8%"></div></div><div class="col-span-3 text-right font-bold">฿290–฿390</div></div>
           </div>
           <p class="text-xs text-[var(--muted)] pt-3 border-t border-[var(--border)]">
-            ช่วงราคา ฿590–฿890 มีช่องว่างระหว่างสินค้าลดราคา Mass (&lt;฿290) กับแบรนด์ Niche ขึ้นห้าง (฿1,450+) ซึ่งช่วยให้ Soulmet มีกำไรเพียงพอรับค่าธรรมเนียม Shopee/TikTok 14%–22% และงบ KOL
+            ความยาวแถบ = ราคาสูงสุดของช่วง ÷ ฿4,950 (สเกลเดียวกันทุกแถว) · ช่วงราคาอ้างอิง <code>brands-db.js</code><br>
+            ช่วงราคา ฿590–฿890 มีช่องว่างระหว่างสินค้าลดราคา Mass (ราคากลาง &lt;฿300) กับแบรนด์ Niche ขึ้นห้าง (ราคากลาง ฿1,600+) ซึ่งช่วยให้ Soulmet มีกำไรเพียงพอรับค่าธรรมเนียม Shopee/TikTok (สมมติฐาน ~18% + ฿35/ชิ้น) และงบ KOL
           </p>
         </div>
 
         <figure class="lg:col-span-5 editorial-surface rounded-3xl overflow-hidden flex flex-col">
-          <div class="aspect-[4/3] bg-[#eae3d7]"><img src="./assets/soulmet-giftset.jpg" alt="Good Prayer Ritual Gift Box Concept" class="w-full h-full object-cover" /></div>
+          <div class="aspect-[4/3] bg-[#eae3d7]"><img loading="lazy" decoding="async" src="./assets/soulmet-giftset.jpg" alt="Good Prayer Ritual Gift Box Concept" class="w-full h-full object-cover" /></div>
           <figcaption class="p-5 text-xs bg-[#fffdf9] flex-1">
             <span class="px-2.5 py-0.5 rounded-full bg-[#efeae0] text-[#6e5236] font-semibold">Nano Banana · Upgrade Concept</span>
             <div class="font-editorial text-xl font-semibold text-[#1c1916] mt-2">Good Prayer Ritual Gift Box (฿690–฿890)</div>
@@ -319,7 +320,7 @@
         </div>
         <div class="flex flex-wrap gap-1.5 text-xs">
           <button class="preset-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] hover:bg-[#efeae0]" data-p="390" data-c="130" data-m="15" data-ch="direct">Preset: ปัจจุบัน ฿390</button>
-          <button class="preset-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] hover:bg-[#efeae0]" data-p="690" data-c="190" data-m="18" data-ch="th_mkt">Preset: Gift Box ฿690</button>
+          <button class="preset-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] hover:bg-[#efeae0]" data-p="690" data-c="195" data-m="15" data-ch="th_mkt">Preset: Gift Box ฿690</button>
           <button class="preset-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[#fffdf9] hover:bg-[#efeae0]" data-p="1190" data-c="240" data-m="22" data-ch="cbec">Preset: China CBEC ฿1,190</button>
         </div>
       </div>
@@ -331,12 +332,12 @@
               <label for="simChannel" class="block text-[var(--muted)] font-medium mb-1.5">ช่องทางจัดจำหน่าย</label>
               <select id="simChannel" class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[#f7f4ee] text-[#1c1916]">
                 <option value="direct">IG / Line OA Direct (GP 0%, ค่าส่ง ~45฿)</option>
-                <option value="th_mkt">Shopee / TikTok Shop TH (GP+ค่าส่ง ~14%+35฿)</option>
+                <option value="th_mkt">Shopee / TikTok Shop TH (ค่าธรรมเนียม ~18%+35฿ · สมมติฐาน)</option>
                 <option value="cbec">China CBEC / SEA Cross-border (25%+140฿ DG)</option>
               </select>
             </div>
             <div><div class="flex justify-between mb-1.5"><label for="simPrice" class="text-[var(--muted)]">ราคาขายปลีก (THB)</label><span id="simPriceVal" class="font-semibold tabular-nums">390 ฿</span></div><input id="simPrice" type="range" min="250" max="1950" step="10" value="390" class="w-full" /></div>
-            <div><div class="flex justify-between mb-1.5"><label for="simCogs" class="text-[var(--muted)]">ต้นทุนผลิต + บรรจุภัณฑ์ COGS (THB)</label><span id="simCogsVal" class="font-semibold tabular-nums">130 ฿</span></div><input id="simCogs" type="range" min="60" max="600" step="10" value="130" class="w-full" /></div>
+            <div><div class="flex justify-between mb-1.5"><label for="simCogs" class="text-[var(--muted)]">ต้นทุนผลิต + บรรจุภัณฑ์ COGS (THB)</label><span id="simCogsVal" class="font-semibold tabular-nums">130 ฿</span></div><input id="simCogs" type="range" min="60" max="600" step="5" value="130" class="w-full" /></div>
             <div><div class="flex justify-between mb-1.5"><label for="simMkt" class="text-[var(--muted)]">งบการตลาด / KOL / Ads (%)</label><span id="simMktVal" class="font-semibold tabular-nums">15%</span></div><input id="simMkt" type="range" min="0" max="40" step="1" value="15" class="w-full" /></div>
           </div>
 
@@ -395,7 +396,7 @@
             <li>ออก Diffuser 100ml (฿590–690) พร้อม Refill และ Good Prayer Gift Box (฿690–890)</li>
             <li>เปิดหน้าร้าน Shopee + TikTok Shop เจาะคำค้น เทียนหอมของขวัญ</li>
           </ul>
-          <div class="p-3 rounded-xl bg-[#f7f4ee] border border-[var(--border)] text-[#1c1916]"><strong>Gate วัดผล:</strong> Net Contribution Margin ≥25% หลังหักค่าธรรมเนียม Shopee/TikTok และ Ads</div>
+          <div class="p-3 rounded-xl bg-[#f7f4ee] border border-[var(--border)] text-[#1c1916]"><strong>Gate วัดผล:</strong> Net Contribution Margin ≥25% (Gate เดียวกับตัวจำลองด้านล่าง) หลังหักค่าธรรมเนียม Shopee/TikTok และ Ads</div>
         </div>
         <div class="editorial-surface rounded-2xl p-6 space-y-3">
           <span class="inline-block px-3 py-1 rounded-full bg-[#26533e] text-[#fffdf9] font-medium">Phase 3 · เดือนที่ 3–6</span>
@@ -424,6 +425,7 @@
     </div>
   </nav>
 
+  <script src="./assets/assumptions.js"></script>
   <script src="./assets/three-bg.js"></script>
   <script src="./assets/brands-db.js"></script>
   <script src="./assets/charts.js"></script>
@@ -456,9 +458,9 @@
       const cogs = Number(simCogs.value);
       const mktPct = Number(simMkt.value) / 100;
       const ch = simChannel.value;
-      let chanCost = 45;
-      if (ch === 'th_mkt') chanCost = Math.round(price * 0.14 + 35);
-      if (ch === 'cbec') chanCost = Math.round(price * 0.25 + 140);
+      const { gatePct: GATE_PCT, fees: FEES } = window.SOULMET_ASSUMPTIONS; // ค่าเดียวกับ Waterfall ใน charts.js (assets/assumptions.js)
+      const [feeRate, feeFixed] = FEES[ch] || FEES.direct;
+      const chanCost = Math.round(price * feeRate + feeFixed);
       const mktCost = Math.round(price * mktPct);
       const net = price - cogs - chanCost - mktCost;
       const marginPct = ((net / price) * 100).toFixed(1);
@@ -481,8 +483,11 @@
       outNet.className = net > 0 ? 'text-xl font-bold text-[var(--sage)]' : 'text-xl font-bold text-[var(--error)]';
       const advice = document.getElementById('simAdvice');
       if (net <= 0) advice.textContent = 'คำเตือน: ราคานี้ขาดทุนในช่องทางที่เลือก ควรปรับราคาขึ้นสู่ Tier ฿590+ หรือขายเป็น Gift Set';
-      else if (Number(marginPct) < 20) advice.textContent = 'ข้อสังเกต: กำไรต่อชิ้นต่ำกว่า 20% เสี่ยงจมเมื่อทำโปรโมชันส่งฟรีหรือเพิ่มงบ KOL';
-      else advice.textContent = 'เกณฑ์ผ่าน: โครงสร้างกำไรแข็งแรงพอสำหรับขยายแอดและจัดโปรโมชัน';
+      else if (Number(marginPct) < GATE_PCT) {
+        const denom = 1 - feeRate - mktPct - GATE_PCT / 100;
+        const minPrice = denom > 0 ? Math.ceil((cogs + feeFixed) / denom) : null;
+        advice.textContent = `ยังไม่ผ่าน Gate ${GATE_PCT}%: กำไรสุทธิ ${marginPct}%` + (minPrice ? ` · ราคาขั้นต่ำที่ผ่านด้วยต้นทุนนี้ ≈ ฿${minPrice}` : ' · ลดค่าแอดหรือต้นทุนก่อน เพราะขึ้นราคาอย่างเดียวไม่พอ');
+      } else advice.textContent = `ผ่าน Gate ${GATE_PCT}%: โครงสร้างกำไรพอสำหรับขยายแอดและจัดโปรโมชัน (ยังไม่รวม VAT/ส่วนลด/ต้นทุนคงที่)`;
     }
     [simPrice, simCogs, simMkt, simChannel].forEach(el => el.addEventListener('input', updateSim));
     document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {

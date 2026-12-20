@@ -1,7 +1,16 @@
 // Modular Chart.js 4.x Visualizations for Soulmet Market Intelligence
 // Palette aligned with Warm Editorial Style #1
 (function () {
-  if (typeof Chart === 'undefined') return;
+  if (typeof Chart === 'undefined') {
+    document.querySelectorAll('canvas').forEach((cv) => {
+      if (cv.id === 'three-bg') return;
+      const note = document.createElement('p');
+      note.className = 'text-xs text-[var(--muted)] p-4';
+      note.textContent = 'โหลดกราฟไม่สำเร็จ (ต้องมีอินเทอร์เน็ตเพื่อโหลด Chart.js) · กรุณารีเฟรชหน้า';
+      cv.replaceWith(note);
+    });
+    return;
+  }
 
   Chart.defaults.font.family = '"Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif';
   Chart.defaults.font.size = 11;
@@ -582,9 +591,9 @@
       data: {
         labels: ['Product Craft', 'Margin Headroom', 'Channel Reach', 'Storytelling / Reels'],
         datasets: [
-          { label: 'Entry SME (฿250–390)', data: [5, 4, 8, 6], backgroundColor: C.soft, borderRadius: 6 },
+          { label: 'Entry SME (฿300–449)', data: [5, 4, 8, 6], backgroundColor: C.soft, borderRadius: 6 },
           { label: 'Target Mid-SME (฿590–890)', data: [8, 7.5, 8, 9], backgroundColor: C.sage, borderRadius: 6 },
-          { label: 'Niche / Luxury (฿1,450+)', data: [9.5, 9, 6, 9.5], backgroundColor: C.ink, borderRadius: 6 },
+          { label: 'Niche / Luxury (฿1,600+)', data: [9.5, 9, 6, 9.5], backgroundColor: C.ink, borderRadius: 6 },
         ],
       },
       options: {
@@ -603,11 +612,13 @@
   function renderValueChainWaterfall(channel = 'shopee') {
     const retail = 690;
     const frag = 95, pack = 70, oem = 30;
-    const mkt = Math.round(retail * 0.15); // 104
+    const A = window.SOULMET_ASSUMPTIONS || { gatePct: 25, fees: { direct: [0, 45], th_mkt: [0.18, 35] }, modernTradeGp: 0.42, adsPct: 0.15 };
+    const feeOf = (k) => Math.round(retail * A.fees[k][0] + A.fees[k][1]);
+    const mkt = Math.round(retail * A.adsPct); // 104
     const gpMap = {
-      direct: { label: 'IG / Line Direct (~฿45 Ship)', cost: 45 },
-      shopee: { label: 'Shopee / TikTok (~18% + Ship)', cost: 145 },
-      modern: { label: 'Modern Trade (~42% GP)', cost: 290 },
+      direct: { label: 'IG / Line Direct (~฿45 Ship)', cost: feeOf('direct') },
+      shopee: { label: 'Shopee / TikTok (~18% + ฿35)', cost: feeOf('th_mkt') },
+      modern: { label: 'Modern Trade (~42% GP)', cost: Math.round(retail * A.modernTradeGp) },
     };
     const chan = gpMap[channel] || gpMap.shopee;
     const s1 = retail - frag;
@@ -623,7 +634,7 @@
         <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">COGS รวม (หัวน้ำหอม+ขวด+OEM)</div><div class="font-bold text-[#1c1916]">฿${frag + pack + oem} (${(((frag + pack + oem) / retail) * 100).toFixed(1)}%)</div></div>
         <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">Channel GP &amp; ขนส่ง</div><div class="font-bold text-[#6e5236]">-฿${chan.cost} (${((chan.cost / retail) * 100).toFixed(1)}%)</div></div>
         <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">งบ Ads / KOL (15%)</div><div class="font-bold text-[#1c1916]">-฿${mkt} (15.0%)</div></div>
-        <div class="p-3 rounded-xl ${net >= 140 ? 'bg-[#26533e]/10 border-[#26533e]/30 text-[#1b3a2b]' : 'bg-[#b42318]/10 border-[#b42318]/30 text-[#b42318]'} border"><div class="text-[11px]">Net Contribution Margin</div><div class="font-bold text-sm">฿${net} (${pct}%)</div></div>
+        <div class="p-3 rounded-xl ${(net / retail) * 100 >= (A.gatePct || 25) ? 'bg-[#26533e]/10 border-[#26533e]/30 text-[#1b3a2b]' : 'bg-[#b42318]/10 border-[#b42318]/30 text-[#b42318]'} border"><div class="text-[11px]">Net Contribution Margin</div><div class="font-bold text-sm">฿${net} (${pct}%)</div></div>
       `;
     }
 
@@ -696,7 +707,7 @@
     ];
     const avoidDefer = [
       { num: 7, x: 8.2, y: 3.6, short: '[WT] Modern Trade (GP 42% · กำไร 14.6%)', name: '[WT] ยังไม่รีบเข้า Modern Trade (GP 42% ทำให้กำไรสุทธิเหลือเพียง 14.6%)', dx: -10, dy: 2, align: 'right' },
-      { num: 8, x: 9.2, y: 2.1, short: '[WT] ชน 46 แบรนด์ Luxury ในห้างใหญ่', name: '[WT] เลี่ยงการชน 46 แบรนด์ Luxury ในห้างใหญ่และสงครามราคา Mass (<฿250)', dx: -10, dy: 2, align: 'right' },
+      { num: 8, x: 9.2, y: 2.1, short: '[WT] ชน 49 แบรนด์ Luxury ในห้างใหญ่', name: '[WT] เลี่ยงการชน 49 แบรนด์ Luxury ในห้างใหญ่และสงครามราคา Mass (<฿300)', dx: -10, dy: 2, align: 'right' },
     ];
 
     const swotMatrixPlugin = {
