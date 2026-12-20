@@ -5,15 +5,16 @@
 // editorial = team-assigned 0-10 subjective design/story score (not measured); use it for relative positioning only
 // Provenance counts: Verified 6 · Market Estimate 94 (run `node scripts/check-data.mjs`)
 // Optional fields for Verified rows: source (URL), checkedAt (YYYY-MM-DD)
+// NOTE: source/checkedAt for the 6 current Verified rows were copied from the original author's notes (survey dated 2026-12-15); they were NOT re-checked in the audit.
 // Provenance: "Verified" = prices directly observed on live websites/IG; "Market Estimate" = typical TH retail range
 window.TH_BRANDS_DB = [
   // ==================== THAI BRANDS (53) ====================
-  { name: 'Soulmet', origin: 'Thai', tier: 'Entry SME', priceMin: 290, priceMax: 390, category: 'Home Fragrance', editorial: 6.8, channels: 'IG (@soulmet.studio), Line OA', signature: 'Warm Editorial + เทียน Good Prayer น้ำอบไทย+กุหลาบ (Target ฿590–890)', provenance: 'Verified', highlight: true },
-  { name: 'Hanky House', origin: 'Thai', tier: 'Mid / Modern Trade', priceMin: 249, priceMax: 1290, category: 'Home Fragrance', editorial: 5.6, channels: 'Shopee, HomePro, Central, Tops', signature: 'Hotel Collection 6 กลิ่น, ไร้แอลกอฮอล์, บริจาค 1% สุขภาพจิต (ไม่มีเทียน)', provenance: 'Verified' },
-  { name: 'Copenn', origin: 'Thai', tier: 'Luxury', priceMin: 1100, priceMax: 4200, category: 'Both', editorial: 9.2, channels: 'Flagship Songwat/Sukhumvit, Web', signature: 'Swiss-brutalist minimalism, ขวดสีชา/สเตนเลส, Refill ฿1,100', provenance: 'Verified' },
-  { name: 'Karmakamet', origin: 'Thai', tier: 'Mid / Modern Trade', priceMin: 375, priceMax: 1950, category: 'Both', editorial: 8.4, channels: 'Flagship, Central, Web', signature: 'Heritage Apothecary Est. 1971, ถุงหอม/ก้านไม้/เทียนสเปกครบ', provenance: 'Verified' },
-  { name: 'PAÑPURI', origin: 'Thai', tier: 'Luxury', priceMin: 2100, priceMax: 4950, category: 'Both', editorial: 9.6, channels: 'Gaysorn, Siam Paragon, Central Embassy', signature: 'Ultra-luxury holistic organic wellness & spa heritage', provenance: 'Verified' },
-  { name: 'Journal Boutique', origin: 'Thai', tier: 'Niche', priceMin: 1490, priceMax: 1790, category: 'Both', editorial: 7.8, channels: 'Flagship, Central, Web', signature: 'Memory in a Bottle, Oil-based perfume & ขวดลอนดำคอทอง', provenance: 'Verified' },
+  { name: 'Soulmet', origin: 'Thai', tier: 'Entry SME', priceMin: 290, priceMax: 390, category: 'Home Fragrance', editorial: 6.8, channels: 'IG (@soulmet.studio), Line OA', signature: 'Warm Editorial + เทียน Good Prayer น้ำอบไทย+กุหลาบ (Target ฿590–890)', provenance: 'Verified', source: 'https://www.instagram.com/soulmet.studio/', checkedAt: '2026-12-15', highlight: true },
+  { name: 'Hanky House', origin: 'Thai', tier: 'Mid / Modern Trade', priceMin: 249, priceMax: 1290, category: 'Home Fragrance', editorial: 5.6, channels: 'Shopee, HomePro, Central, Tops', signature: 'Hotel Collection 6 กลิ่น, ไร้แอลกอฮอล์, บริจาค 1% สุขภาพจิต (ไม่มีเทียน)', provenance: 'Verified', source: 'https://www.hankyhouse.com/product/reed-diffuser/11000314447002477', checkedAt: '2026-12-15' },
+  { name: 'Copenn', origin: 'Thai', tier: 'Luxury', priceMin: 1100, priceMax: 4200, category: 'Both', editorial: 9.2, channels: 'Flagship Songwat/Sukhumvit, Web', signature: 'Swiss-brutalist minimalism, ขวดสีชา/สเตนเลส, Refill ฿1,100', provenance: 'Verified', source: 'https://www.copenn.com/products/reed-diffuser', checkedAt: '2026-12-15' },
+  { name: 'Karmakamet', origin: 'Thai', tier: 'Mid / Modern Trade', priceMin: 375, priceMax: 1950, category: 'Both', editorial: 8.4, channels: 'Flagship, Central, Web', signature: 'Heritage Apothecary Est. 1971, ถุงหอม/ก้านไม้/เทียนสเปกครบ', provenance: 'Verified', source: 'https://karmakamet.co.th/en/main/', checkedAt: '2026-12-15' },
+  { name: 'PAÑPURI', origin: 'Thai', tier: 'Luxury', priceMin: 2100, priceMax: 4950, category: 'Both', editorial: 9.6, channels: 'Gaysorn, Siam Paragon, Central Embassy', signature: 'Ultra-luxury holistic organic wellness & spa heritage', provenance: 'Verified', source: 'https://panpuri.com/product/ambience-diffuser-30/', checkedAt: '2026-12-15' },
+  { name: 'Journal Boutique', origin: 'Thai', tier: 'Niche', priceMin: 1490, priceMax: 1790, category: 'Both', editorial: 7.8, channels: 'Flagship, Central, Web', signature: 'Memory in a Bottle, Oil-based perfume & ขวดลอนดำคอทอง', provenance: 'Verified', source: 'https://journal-boutique.com/products/lom-rai-vine-home-fragrance-diffuser', checkedAt: '2026-12-15' },
   { name: 'HARNN', origin: 'Thai', tier: 'Luxury', priceMin: 1800, priceMax: 3200, category: 'Both', editorial: 8.8, channels: 'Paragon, CentralwOrld, Tourist Hubs', signature: 'สมุนไพรไทยและรำข้าวระดับสปาหรู ยอดนิยมในกลุ่มนักท่องเที่ยวจีน', provenance: 'Market Estimate' },
   { name: 'THANN', origin: 'Thai', tier: 'Niche', priceMin: 1200, priceMax: 2400, category: 'Home Fragrance', editorial: 8.3, channels: 'Gaysorn, Paragon, Central', signature: 'Aromatic Wood (ส้ม+จันทน์หอม) และ Aromatherapy ร่วมสมัย', provenance: 'Market Estimate' },
   { name: 'Erb', origin: 'Thai', tier: 'Niche', priceMin: 1290, priceMax: 2200, category: 'Both', editorial: 8.1, channels: 'Central, Gaysorn, Online', signature: 'เครื่องหอมไทยโมเดิร์นขี้เล่น เด่นคอลเลกชันตามเทศกาลและสเปรย์หมอน', provenance: 'Market Estimate' },
@@ -276,7 +277,7 @@ window.getBrandsSummary = function () {
         <td class="p-3.5">${b.category}</td>
         <td class="p-3.5">${b.channels}</td>
         <td class="p-3.5 text-[var(--muted)]">${b.signature}</td>
-        <td class="p-3.5"><span class="px-2 py-0.5 rounded-full ${b.provenance === 'Verified' ? 'badge-verified' : 'badge-assumption'}">${b.provenance}</span></td>
+        <td class="p-3.5"><span class="px-2 py-0.5 rounded-full ${b.provenance === 'Verified' ? 'badge-verified' : 'badge-assumption'}">${b.provenance}</span>${b.source ? `<div class="mt-1 text-[11px]"><a href="${b.source}" target="_blank" rel="noopener noreferrer" class="underline text-[#7c3aed]" aria-label="แหล่งอ้างอิงของ ${b.name}">แหล่งที่มา ↗</a>${b.checkedAt ? ` · ${b.checkedAt}` : ''}</div>` : ''}</td>
       </tr>
     `).join('');
   }
