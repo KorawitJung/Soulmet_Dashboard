@@ -612,11 +612,13 @@
   function renderValueChainWaterfall(channel = 'shopee') {
     const retail = 690;
     const frag = 95, pack = 70, oem = 30;
-    const mkt = Math.round(retail * 0.15); // 104
+    const A = window.SOULMET_ASSUMPTIONS || { gatePct: 25, fees: { direct: [0, 45], th_mkt: [0.18, 35] }, modernTradeGp: 0.42, adsPct: 0.15 };
+    const feeOf = (k) => Math.round(retail * A.fees[k][0] + A.fees[k][1]);
+    const mkt = Math.round(retail * A.adsPct); // 104
     const gpMap = {
-      direct: { label: 'IG / Line Direct (~฿45 Ship)', cost: 45 },
-      shopee: { label: 'Shopee / TikTok (~18% + Ship)', cost: 145 },
-      modern: { label: 'Modern Trade (~42% GP)', cost: 290 },
+      direct: { label: 'IG / Line Direct (~฿45 Ship)', cost: feeOf('direct') },
+      shopee: { label: 'Shopee / TikTok (~18% + ฿35)', cost: feeOf('th_mkt') },
+      modern: { label: 'Modern Trade (~42% GP)', cost: Math.round(retail * A.modernTradeGp) },
     };
     const chan = gpMap[channel] || gpMap.shopee;
     const s1 = retail - frag;
@@ -632,7 +634,7 @@
         <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">COGS รวม (หัวน้ำหอม+ขวด+OEM)</div><div class="font-bold text-[#1c1916]">฿${frag + pack + oem} (${(((frag + pack + oem) / retail) * 100).toFixed(1)}%)</div></div>
         <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">Channel GP &amp; ขนส่ง</div><div class="font-bold text-[#6e5236]">-฿${chan.cost} (${((chan.cost / retail) * 100).toFixed(1)}%)</div></div>
         <div class="p-3 rounded-xl bg-[#fffdf9] border border-[var(--border)]"><div class="text-[11px] text-[var(--muted)]">งบ Ads / KOL (15%)</div><div class="font-bold text-[#1c1916]">-฿${mkt} (15.0%)</div></div>
-        <div class="p-3 rounded-xl ${net >= 140 ? 'bg-[#26533e]/10 border-[#26533e]/30 text-[#1b3a2b]' : 'bg-[#b42318]/10 border-[#b42318]/30 text-[#b42318]'} border"><div class="text-[11px]">Net Contribution Margin</div><div class="font-bold text-sm">฿${net} (${pct}%)</div></div>
+        <div class="p-3 rounded-xl ${(net / retail) * 100 >= (A.gatePct || 25) ? 'bg-[#26533e]/10 border-[#26533e]/30 text-[#1b3a2b]' : 'bg-[#b42318]/10 border-[#b42318]/30 text-[#b42318]'} border"><div class="text-[11px]">Net Contribution Margin</div><div class="font-bold text-sm">฿${net} (${pct}%)</div></div>
       `;
     }
 
